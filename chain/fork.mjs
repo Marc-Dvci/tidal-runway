@@ -1,0 +1,315 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
+import * as phoenix from "@ellipsis-labs/rise";
+import {
+  AddressLookupTableProgram,
+  ComputeBudgetProgram,
+  Connection,
+  PublicKey,
+  SystemProgram,
+  TransactionInstruction,
+  TransactionMessage,
+  VersionedTransaction,
+} from "@solana/web3.js";
+import * as squads from "@sqds/multisig";
+
+export const forkUrl = "http://127.0.0.1:18899";
+export const mainnetUrl = "https://api.mainnet-beta.solana.com";
+export const connection = new Connection(forkUrl, "confirmed");
+export const stringify = (value) =>
+  JSON.stringify(value, (_, field) => (typeof field === "bigint" ? field.toString() : field), 2);
+
+export async function rpc(url, method, params = []) {
+  assert(url === forkUrl || (url === mainnetUrl && ["getSlot", "getMultipleAccounts"].includes(method)));
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    signal: AbortSignal.timeout(15_000),
+    redirect: "error",
+  });
+  if (!response.ok) throw new Error(`${method}: HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.error) throw new Error(`${method}: ${JSON.stringify(data.error)}`);
+  return data.result;
+}
+
+export const local = (method, params) => rpc(forkUrl, method, params);
+export const toAddress = (key) => key.toBase58();
+export const toKey = (address) => new PublicKey(address);
+export const asWeb3 = (ix) =>
+  new TransactionInstruction({
+    programId: toKey(ix.programAddress),
+    keys: ix.accounts.map(({ address, role }) => ({
+      pubkey: toKey(address),
+      isSigner: (role & 2) !== 0,
+      isWritable: (role & 1) !== 0,
+    })),
+    data: Buffer.from(ix.data),
+  });
+
+export async function fund(key, lamports) {
+  await local("surfnet_setAccount", [
+    toAddress(key),
+    {
+      lamports,
+      owner: toAddress(SystemProgram.programId),
+      data: "",
+      executable: false,
+    },
+  ]);
+}
+
+export function readData(rpcAccount) {
+  assert(rpcAccount?.data?.[1] === "base64");
+  return Buffer.from(rpcAccount.data[0], "base64");
+}
+
+export async function account(address) {
+  return (await local("getAccountInfo", [address, { encoding: "base64" }])).value;
+}
+
+export function createLocalChain(evidence) {
+  async function send(
+    label,
+    payer,
+    instructions,
+    extraSigners = [],
+    lookupTables = [],
+    acceptFailure = false,
+  ) {
+    const { blockhash } = await connection.getLatestBlockhash();
+    const message = new TransactionMessage({
+      payerKey: payer.publicKey,
+      recentBlockhash: blockhash,
+      instructions: [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ...instructions],
+    }).compileToV0Message(lookupTables);
+    const tx = new VersionedTransaction(message);
+    tx.sign([payer, ...extraSigners]);
+    const signature = await connection.sendRawTransaction(tx.serialize(), {
+      skipPreflight: true,
+      maxRetries: 0,
+    });
+    const entry = { label, signature };
+    evidence.transactions.push(entry);
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      const result = await connection.getTransaction(signature, {
+        commitment: "confirmed",
+        maxSupportedTransactionVersion: 0,
+      });
+      if (result?.meta) {
+        Object.assign(entry, {
+          slot: result.slot,
+          unixTime: result.blockTime,
+          error: result.meta.err,
+          logs: result.meta.logMessages,
+        });
+        console.log(label, signature, result.meta.err ? stringify(result.meta.err) : "ok");
+        if (result.meta.err && !acceptFailure) {
+          throw new Error(`${label}: ${stringify(result.meta.err)}\n${entry.logs.join("\n")}`);
+        }
+        return entry;
+      }
+      await delay(200);
+    }
+    throw new Error(`${label}: no local transaction receipt for ${signature}`);
+  }
+
+  async function traderState(label, address) {
+    const raw = await account(address);
+    assert.equal(raw?.owner, phoenix.PHOENIX_PROGRAM_ADDRESS);
+    const t = phoenix.decodeTrader(readData(raw));
+    const state = {
+      address,
+      authority: t.authority,
+      positionAuthority: t.positionAuthority,
+      disablePositionAuthoritySwap: t.disablePositionAuthoritySwap,
+      traderState: t.state,
+      nativeSolLamports: t.nativeSolCollateral,
+      positions: t.positions,
+    };
+    evidence.states[label] = state;
+    return state;
+  }
+
+  async function grantLocalOnboarding(exchange, onboarderKey) {
+    const riskAuthority = exchange.currentAuthorities.riskAuthority;
+    const delegatedKey = toAddress(onboarderKey);
+    const permissionAccount = await phoenix.getPhoenixPermissionAddress(
+      riskAuthority,
+      delegatedKey,
+      exchange.programId,
+    );
+    const data = Buffer.alloc(168);
+    createHash("sha256").update("account:permission_account").digest().copy(data, 0, 0, 8);
+    toKey(riskAuthority).toBuffer().copy(data, 8);
+    onboarderKey.toBuffer().copy(data, 40);
+    data.writeBigUInt64LE(phoenix.TRADER_ONBOARDING_PERMISSION, 80);
+    data.writeBigInt64LE(-1n, 96);
+    const decoded = phoenix.decodePermission(data);
+    assert.equal(decoded.permissionAuthority, riskAuthority);
+    assert.equal(decoded.delegatedKey, delegatedKey);
+    assert.equal(decoded.permission, phoenix.TRADER_ONBOARDING_PERMISSION);
+    assert.equal(decoded.allowedSignerActions, -1n);
+    await local("surfnet_setAccount", [
+      permissionAccount,
+      {
+        owner: exchange.programId,
+        lamports: await connection.getMinimumBalanceForRentExemption(data.length),
+        executable: false,
+        data: data.toString("hex"),
+      },
+    ]);
+    evidence.states.onboardingPermission = { address: permissionAccount, ...decoded };
+    return permissionAccount;
+  }
+
+  async function createMultisig(members, vaultLamports = 15_000_000_000) {
+    const creator = members[0];
+    const [multisigPda] = squads.getMultisigPda({ createKey: creator.publicKey });
+    const [vaultPda] = squads.getVaultPda({ multisigPda, index: 0 });
+    const [configAddress] = squads.getProgramConfigPda({});
+    const config = await squads.accounts.ProgramConfig.fromAccountAddress(connection, configAddress);
+    const create = squads.instructions.multisigCreateV2({
+      treasury: config.treasury,
+      creator: creator.publicKey,
+      multisigPda,
+      configAuthority: null,
+      threshold: 3,
+      members: members.map(({ publicKey }) => ({
+        key: publicKey,
+        permissions: squads.types.Permissions.all(),
+      })),
+      timeLock: 0,
+      createKey: creator.publicKey,
+      rentCollector: null,
+    });
+    await send("squads.create", creator, [create]);
+    await fund(vaultPda, vaultLamports);
+    const m = await squads.accounts.Multisig.fromAccountAddress(connection, multisigPda);
+    assert.equal(m.threshold, 3);
+    assert.equal(m.members.length, 5);
+    evidence.states.multisig = {
+      address: toAddress(multisigPda),
+      vault: toAddress(vaultPda),
+      threshold: m.threshold,
+      members: m.members.map(({ key }) => toAddress(key)),
+    };
+    return { multisigPda, vaultPda, members };
+  }
+
+  async function propose(label, multisig, instructions, lookupTables = []) {
+    const { multisigPda, vaultPda, members } = multisig;
+    const creator = members[0];
+    const state = await squads.accounts.Multisig.fromAccountAddress(connection, multisigPda);
+    const transactionIndex = BigInt(state.transactionIndex.toString()) + 1n;
+    const tableKeys = new Set(lookupTables.flatMap((table) => table.state.addresses.map(toAddress)));
+    const uniqueKeys = new Map(
+      instructions
+        .flatMap(({ keys }) => keys)
+        .filter(({ isSigner, pubkey }) => !isSigner && !tableKeys.has(toAddress(pubkey)))
+        .map(({ pubkey }) => [toAddress(pubkey), pubkey]),
+    );
+    let activeTables = lookupTables;
+    if (uniqueKeys.size > 10) {
+      const recentSlot = await connection.getSlot();
+      const [create, table] = AddressLookupTableProgram.createLookupTable({
+        authority: creator.publicKey,
+        payer: creator.publicKey,
+        recentSlot,
+      });
+      await send(`${label}.table`, creator, [create]);
+      const addresses = [...uniqueKeys.values()];
+      for (let offset = 0; offset < addresses.length; offset += 20) {
+        await send(`${label}.table.extend`, creator, [
+          AddressLookupTableProgram.extendLookupTable({
+            authority: creator.publicKey,
+            payer: creator.publicKey,
+            lookupTable: table,
+            addresses: addresses.slice(offset, offset + 20),
+          }),
+        ]);
+      }
+      const { value } = await connection.getAddressLookupTable(table);
+      assert(value?.isActive(), "Local Squads lookup table is unavailable");
+      for (let attempt = 0; (await connection.getSlot()) <= value.state.lastExtendedSlot; attempt += 1) {
+        assert(attempt < 40, "Local lookup table did not activate");
+        await delay(200);
+      }
+      activeTables = [...lookupTables, value];
+    }
+    const { blockhash } = await connection.getLatestBlockhash();
+    const transactionMessage = new TransactionMessage({
+      payerKey: vaultPda,
+      recentBlockhash: blockhash,
+      instructions,
+    });
+    const transaction = squads.instructions.vaultTransactionCreate({
+      multisigPda,
+      transactionIndex,
+      creator: creator.publicKey,
+      vaultIndex: 0,
+      ephemeralSigners: 0,
+      transactionMessage,
+      addressLookupTableAccounts: activeTables,
+    });
+    const proposal = squads.instructions.proposalCreate({
+      multisigPda,
+      transactionIndex,
+      creator: creator.publicKey,
+    });
+    await send(`${label}.propose`, creator, [transaction, proposal]);
+    return { label, multisig, transactionIndex, threshold: state.threshold };
+  }
+
+  async function approve(proposal, index) {
+    const {
+      label,
+      multisig: { multisigPda, members },
+      transactionIndex,
+    } = proposal;
+    const member = members[index];
+    assert(member, "Unknown Squads member");
+    return send(`${label}.approve.${index + 1}`, member, [
+      squads.instructions.proposalApprove({
+        multisigPda,
+        transactionIndex,
+        member: member.publicKey,
+      }),
+    ]);
+  }
+
+  async function execute(
+    proposal,
+    { signer = proposal.multisig.members[0], allowError = false, suffix = "execute" } = {},
+  ) {
+    const {
+      label,
+      multisig: { multisigPda },
+      transactionIndex,
+    } = proposal;
+    const execute = await squads.instructions.vaultTransactionExecute({
+      connection,
+      multisigPda,
+      transactionIndex,
+      member: signer.publicKey,
+    });
+    return send(
+      `${label}.${suffix}`,
+      signer,
+      [execute.instruction],
+      [],
+      execute.lookupTableAccounts,
+      allowError,
+    );
+  }
+
+  async function vote(label, multisig, instructions, acceptFailure = false, lookupTables = []) {
+    const proposal = await propose(label, multisig, instructions, lookupTables);
+    for (let index = 0; index < proposal.threshold; index += 1) await approve(proposal, index);
+    return execute(proposal, { allowError: acceptFailure });
+  }
+
+  return { send, traderState, grantLocalOnboarding, createMultisig, vote, propose, approve, execute };
+}

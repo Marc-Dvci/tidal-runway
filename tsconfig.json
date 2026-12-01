@@ -5,8 +5,10 @@
     "moduleResolution": "NodeNext",
     "allowImportingTsExtensions": true,
     "strict": true,
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
     "noEmit": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["engine/**/*.ts", "vitest.config.ts"]
+  "include": ["engine/**/*.ts", "chain/**/*.ts", "tools/**/*.ts", "web/src/**/*.tsx", "vitest.config.ts"]
 }

@@ -1,0 +1,44 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { forkUrl, stringify } from "../chain/fork.mjs";
+import { newDemo } from "../chain/demo.mjs";
+
+const evidence = { startedAt: new Date().toISOString(), forkUrl, transactions: [], states: {}, actions: {} };
+const approve = async (chain, proposal) => {
+  for (let index = 0; index < proposal.threshold; index += 1) await chain.approve(proposal, index);
+};
+let demo;
+try {
+  demo = await newDemo(evidence);
+  const { chain } = demo;
+  const plan = await demo.plan();
+  evidence.plan = plan;
+  const lock = await demo.proposeLock(plan);
+  await approve(chain, lock);
+  evidence.actions.lock = await demo.open(plan, lock);
+  for (const payday of plan.decision.paydays.slice(0, 2)) {
+    const pending = await demo.proposePayday(payday);
+    await approve(chain, pending.proposal);
+    evidence.actions[pending.label] = await demo.pay(payday, pending, true);
+  }
+  const pending = await demo.proposeUnlock();
+  await approve(chain, pending.proposal);
+  const closed = await demo.unlock(pending);
+  evidence.actions.unlock = closed;
+  if (closed.result.quoteCollateral > 0n) {
+    const proposal = await demo.sweep(closed.result.quoteCollateral);
+    await approve(chain, proposal);
+    const receipt = await chain.execute(proposal);
+    evidence.actions.releaseBuffer = { receipt, result: await demo.read("release-buffer") };
+  }
+} catch (error) {
+  evidence.failure = error.stack ?? String(error);
+  console.error(error);
+  process.exitCode = 1;
+} finally {
+  demo?.phoenix.dispose();
+  const folder = evidence.failure ? ".ballast" : "runs";
+  await mkdir(folder, { recursive: true });
+  const file = `${folder}/${evidence.startedAt.replaceAll(":", "-")}-${evidence.transactions[0]?.slot ?? "setup"}.json`;
+  await writeFile(file, `${stringify(evidence)}\n`);
+  console.log("Evidence", file);
+}

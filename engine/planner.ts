@@ -90,12 +90,19 @@ function refuse(reason: RefusalReason, availableLots?: number): Refusal {
 }
 
 function validInput(input: LockInput): boolean {
-  const { monthlyBurn, months, collateralRatio, fundingBuffer, vaultSol, vaultUsdc, impactBps, startAt } = input;
-  return [monthlyBurn, collateralRatio].every((value) => Number.isFinite(value) && value > 0) &&
+  const { monthlyBurn, months, collateralRatio, fundingBuffer, vaultSol, vaultUsdc, impactBps, startAt } =
+    input;
+  return (
+    [monthlyBurn, collateralRatio].every((value) => Number.isFinite(value) && value > 0) &&
     [fundingBuffer, vaultSol, vaultUsdc].every((value) => Number.isFinite(value) && value >= 0) &&
-    Number.isInteger(months) && months >= 1 && months <= 24 &&
-    Number.isInteger(impactBps) && impactBps >= 0 && impactBps < 10_000 &&
-    Number.isFinite(Date.parse(startAt));
+    Number.isInteger(months) &&
+    months >= 1 &&
+    months <= 24 &&
+    Number.isInteger(impactBps) &&
+    impactBps >= 0 &&
+    impactBps < 10_000 &&
+    Number.isFinite(Date.parse(startAt))
+  );
 }
 
 /** Prices are USD per SOL. Leverage is selected by base lots, independent of price. */
@@ -109,23 +116,45 @@ export function upsideThreshold(args: {
   maintenanceFactor: number;
   leverage: number;
 }): number | null {
-  const { shortSol, spotSol, entryPrice, quoteCollateral, spotWeight, indexToMark, maintenanceFactor, leverage } = args;
-  const denominator = new Decimal(shortSol).times(new Decimal(maintenanceFactor).div(leverage).plus(1))
+  const {
+    shortSol,
+    spotSol,
+    entryPrice,
+    quoteCollateral,
+    spotWeight,
+    indexToMark,
+    maintenanceFactor,
+    leverage,
+  } = args;
+  const denominator = new Decimal(shortSol)
+    .times(new Decimal(maintenanceFactor).div(leverage).plus(1))
     .minus(new Decimal(spotSol).times(spotWeight).times(indexToMark));
   if (denominator.lte(0)) return null;
   return new Decimal(shortSol).times(entryPrice).plus(quoteCollateral).div(denominator).toNumber();
 }
 
 export function marginAtMark(args: {
-  shortSol: number; spotSol: number; entryPrice: number; mark: number; index: number; quoteCollateral: number;
-  funding: number; spotWeight: number; positivePnlFactor: number; leverage: number; maintenanceFactor: number;
+  shortSol: number;
+  spotSol: number;
+  entryPrice: number;
+  mark: number;
+  index: number;
+  quoteCollateral: number;
+  funding: number;
+  spotWeight: number;
+  positivePnlFactor: number;
+  leverage: number;
+  maintenanceFactor: number;
 }): { unrealizedUsd: number; effectiveUsd: number; initialUsd: number; maintenanceUsd: number } {
   const unrealizedUsd = args.shortSol * (args.entryPrice - args.mark);
   const pnlFactor = unrealizedUsd > 0 ? args.positivePnlFactor : 1;
-  const initialUsd = args.shortSol * args.mark / args.leverage;
+  const initialUsd = (args.shortSol * args.mark) / args.leverage;
   return {
     unrealizedUsd,
-    effectiveUsd: args.quoteCollateral + args.funding + args.spotSol * args.index * args.spotWeight +
+    effectiveUsd:
+      args.quoteCollateral +
+      args.funding +
+      args.spotSol * args.index * args.spotWeight +
       unrealizedUsd * pnlFactor,
     initialUsd,
     maintenanceUsd: initialUsd * args.maintenanceFactor,
@@ -144,12 +173,21 @@ function paydayDate(startAt: string, month: number): string {
 }
 
 export function paydayDelivery(args: {
-  closeSol: number; sellSol: number; entryPrice: number; closePrice: number; spotPrice: number;
-  realizedFunding: number; fees: number;
+  closeSol: number;
+  sellSol: number;
+  entryPrice: number;
+  closePrice: number;
+  spotPrice: number;
+  realizedFunding: number;
+  fees: number;
 }): { deliveredUsd: number; unhedgedUsd: number; realizedPnlUsd: number } {
   const unhedgedUsd = args.sellSol * args.spotPrice;
   const realizedPnlUsd = args.closeSol * (args.entryPrice - args.closePrice);
-  return { deliveredUsd: unhedgedUsd + realizedPnlUsd + args.realizedFunding - args.fees, unhedgedUsd, realizedPnlUsd };
+  return {
+    deliveredUsd: unhedgedUsd + realizedPnlUsd + args.realizedFunding - args.fees,
+    unhedgedUsd,
+    realizedPnlUsd,
+  };
 }
 
 function walkBids(market: MarketParameters, shortLots: number, impactBps: number) {
@@ -173,7 +211,9 @@ function fundingEstimate(samples: readonly number[], exposure: number) {
   const quantile = (p: number) => ordered[Math.ceil(p * ordered.length) - 1] * exposure;
   return {
     fundingUsdRange: [quantile(0.05), quantile(0.95)] as [number, number],
-    recommendedBuffer: new Decimal(Math.max(0, -quantile(0.05))).toDecimalPlaces(2, Decimal.ROUND_CEIL).toNumber(),
+    recommendedBuffer: new Decimal(Math.max(0, -quantile(0.05)))
+      .toDecimalPlaces(2, Decimal.ROUND_CEIL)
+      .toNumber(),
   };
 }
 
@@ -181,7 +221,11 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   if (!validInput(input)) return refuse("input");
   const requestedUsd = new Decimal(input.monthlyBurn).times(input.months);
   if (requestedUsd.lte(input.vaultUsdc)) {
-    return { status: "covered", requestedUsd: requestedUsd.toNumber(), message: "Vault USDC covers the requested payroll." };
+    return {
+      status: "covered",
+      requestedUsd: requestedUsd.toNumber(),
+      message: "Vault USDC covers the requested payroll.",
+    };
   }
   if (market.status !== "active") return refuse("market-status");
   const age = market.slot - market.oracleSlot;
@@ -193,8 +237,10 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   if (!tier) return refuse("market-size");
 
   const shortSol = shortLots / scale;
-  const collateralSol = new Decimal(shortSol).times(input.collateralRatio)
-    .toDecimalPlaces(9, Decimal.ROUND_CEIL).toNumber();
+  const collateralSol = new Decimal(shortSol)
+    .times(input.collateralRatio)
+    .toDecimalPlaces(9, Decimal.ROUND_CEIL)
+    .toNumber();
   if (collateralSol > input.vaultSol) return refuse("vault-sol");
   if (input.fundingBuffer > input.vaultUsdc) return refuse("vault-usdc");
   if (collateralSol > market.nativeSolCap) return refuse("spot-cap");
@@ -205,9 +251,17 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   const contractedUsd = execution.quote.div(scale).toNumber();
   const entryFeeUsd = contractedUsd * market.takerFee;
   const margin = marginAtMark({
-    shortSol, spotSol: collateralSol, entryPrice: executionPrice, mark: market.mark, index: market.index,
-    quoteCollateral: input.fundingBuffer - entryFeeUsd, funding: 0, spotWeight: market.spotWeight,
-    positivePnlFactor: market.positivePnlFactor, leverage: tier.leverage, maintenanceFactor: market.maintenanceFactor,
+    shortSol,
+    spotSol: collateralSol,
+    entryPrice: executionPrice,
+    mark: market.mark,
+    index: market.index,
+    quoteCollateral: input.fundingBuffer - entryFeeUsd,
+    funding: 0,
+    spotWeight: market.spotWeight,
+    positivePnlFactor: market.positivePnlFactor,
+    leverage: tier.leverage,
+    maintenanceFactor: market.maintenanceFactor,
   });
   if (margin.effectiveUsd < margin.initialUsd) return refuse("initial-margin");
 
@@ -217,7 +271,10 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   const paydays = Array.from({ length: input.months }, (_, index): Payday => {
     const closeLots = quotient + Number(index < extraLots);
     const cumulative = (n: number) => collateralLamports.times(n).div(input.months).floor();
-    const sellSol = cumulative(index + 1).minus(cumulative(index)).div(1e9).toNumber();
+    const sellSol = cumulative(index + 1)
+      .minus(cumulative(index))
+      .div(1e9)
+      .toNumber();
     return {
       number: index + 1,
       scheduledAt: paydayDate(input.startAt, index + 1),
@@ -228,16 +285,29 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   });
 
   return {
-    status: "ready", shortLots, shortSol, collateralSol,
-    requestedUsd: requestedUsd.toNumber(), contractedUsd,
-    executionPrice, limitPrice: execution.limitPrice,
+    status: "ready",
+    shortLots,
+    shortSol,
+    collateralSol,
+    requestedUsd: requestedUsd.toNumber(),
+    contractedUsd,
+    executionPrice,
+    limitPrice: execution.limitPrice,
     impactBps: (1 - executionPrice / market.mid) * 10_000,
-    entryFeeUsd, initialMarginUsd: margin.initialUsd, maintenanceUsd: margin.maintenanceUsd,
-    effectiveCollateralUsd: margin.effectiveUsd, leverage: tier.leverage,
+    entryFeeUsd,
+    initialMarginUsd: margin.initialUsd,
+    maintenanceUsd: margin.maintenanceUsd,
+    effectiveCollateralUsd: margin.effectiveUsd,
+    leverage: tier.leverage,
     upsideThreshold: upsideThreshold({
-      shortSol, spotSol: collateralSol, entryPrice: executionPrice,
-      quoteCollateral: input.fundingBuffer - entryFeeUsd, spotWeight: market.spotWeight,
-      indexToMark: market.index / market.mark, maintenanceFactor: market.maintenanceFactor, leverage: tier.leverage,
+      shortSol,
+      spotSol: collateralSol,
+      entryPrice: executionPrice,
+      quoteCollateral: input.fundingBuffer - entryFeeUsd,
+      spotWeight: market.spotWeight,
+      indexToMark: market.index / market.mark,
+      maintenanceFactor: market.maintenanceFactor,
+      leverage: tier.leverage,
     }),
     fundingBuffer: input.fundingBuffer,
     ...fundingEstimate(market.fundingSamples, contractedUsd),

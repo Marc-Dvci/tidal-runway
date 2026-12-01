@@ -22,7 +22,8 @@ export function scoreCases(suite: "core" | "held-out") {
       for (const [field, expected] of Object.entries(row.expect)) {
         if (field === "paydays") {
           expect(decision.status).toBe("ready");
-          if (decision.status === "ready") expect(decision.paydays.map(({ closeLots }) => closeLots)).toEqual(expected);
+          if (decision.status === "ready")
+            expect(decision.paydays.map(({ closeLots }) => closeLots)).toEqual(expected);
         } else {
           const actual = Reflect.get(decision, field);
           if (typeof expected === "number") expect(actual).toBeCloseTo(expected, 9);

@@ -9,7 +9,22 @@
   },
   "scripts": {
     "probe": "node probe/run.mjs",
+    "run:fork": "node fork/run.mjs",
+    "verify:fork": "node fork/verify.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "snapshot": "node tools/snapshot.ts",
+    "census": "node tools/census.mjs",
+    "history": "node tools/fetch-history.mjs",
+    "backtest": "node tools/backtest.mjs",
+    "check:evidence": "node tools/check-evidence.mjs",
     "test": "vitest run",
+    "test:web": "playwright test",
+    "fixture:svm": "node tools/svm-fixture.mjs",
+    "test:svm": "node --test chain/litesvm.test.mjs",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit"
   },
@@ -17,13 +32,27 @@
     "@ellipsis-labs/rise": "0.10.0",
     "@solana/web3.js": "1.98.4",
     "@sqds/multisig": "2.1.4",
-    "decimal.js": "10.6.0"
+    "decimal.js": "10.6.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.57.0",
+    "@solana/kit": "8.4.0",
     "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "@vitest/coverage-v8": "^4.1.0",
     "fast-check": "^4.0.0",
+    "eslint": "^10.0.0",
+    "globals": "^17.0.0",
+    "litesvm": "1.6.3",
+    "prettier": "^3.6.0",
     "typescript": "^6.0.0",
-    "vitest": "^4.1.0"
+    "typescript-eslint": "^8.57.0",
+    "vitest": "^4.1.0",
+    "vite": "^8.0.0"
   }
 }
