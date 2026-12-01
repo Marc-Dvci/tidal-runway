@@ -1,0 +1,5 @@
+* text=auto
+*.sh text eol=lf
+data/** linguist-generated
+runs/** linguist-generated
+probe/receipt.json linguist-generated

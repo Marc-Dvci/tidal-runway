@@ -1,0 +1,12 @@
+{
+  "name": "Ballast",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "web",
+  "workspaceFolder": "/app",
+  "shutdownAction": "stopCompose",
+  "overrideCommand": false,
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": { "label": "Ballast", "onAutoForward": "notify" }
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+pnpm-lock.yaml
+dist/
+coverage/
+.ballast/
+.surfpool/
+data/
+runs/
+probe/receipt.json
+engine/cases/*.json
+docs/*.png
+test-results/

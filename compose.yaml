@@ -1,0 +1,39 @@
+services:
+  fork:
+    build:
+      context: ./fork
+    ports:
+      - "127.0.0.1:18899:18899"
+      - "127.0.0.1:4173:4173"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "-fsS",
+          "-H",
+          "Content-Type: application/json",
+          "-d",
+          '{"jsonrpc":"2.0","id":1,"method":"getHealth"}',
+          "http://127.0.0.1:18899",
+        ]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  web:
+    build:
+      context: .
+      target: fork-web
+    # The fork API connects to loopback in the shared network namespace.
+    network_mode: "service:fork"
+    depends_on:
+      fork:
+        condition: service_healthy
+    command: ["pnpm", "exec", "vite", "--host", "0.0.0.0"]
+  demo:
+    profiles: ["replay"]
+    build:
+      context: .
+      target: demo
+    ports:
+      - "127.0.0.1:4174:4173"
