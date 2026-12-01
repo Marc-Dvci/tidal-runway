@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { marginAtMark, planLock } from "../../engine/planner.ts";
 import type { LockDecision, LockInput, LockPlan, MarketParameters } from "../../engine/planner.ts";
+import type { inspectVault } from "../../chain/vault.ts";
 import "./style.css";
 
 declare const __BALLAST_FORK__: boolean;
@@ -38,11 +39,6 @@ type ForkView = {
   plan?: Plan;
   pending?: { action: string; approved: number[]; threshold: number };
   error?: string;
-};
-type Inspection = Team & {
-  sol: number;
-  usdc: number;
-  trader: { address: string; authority: string; collateral: string } | null;
 };
 type Screen = "Overview" | "Connect" | "Plan lock" | "Paydays" | "Verify";
 
@@ -184,7 +180,9 @@ function App() {
   const [screen, setScreen] = useState<Screen>("Overview");
   const [mode, setMode] = useState<"replay" | "fork">("replay");
   const [fork, setFork] = useState<ForkView>({});
-  const [inspection, setInspection] = useState<Inspection>();
+  const [inspection, setInspection] = useState<Awaited<ReturnType<typeof inspectVault>>>();
+  const [inspecting, setInspecting] = useState(false);
+  const [inspectionError, setInspectionError] = useState("");
   const [live, setLive] = useState<number>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -271,16 +269,36 @@ function App() {
         body: JSON.stringify(data ?? {}),
       });
       if (!response.headers.get("content-type")?.includes("application/json"))
-        throw new Error("Start Ballast in fork mode to use this action.");
+        throw new Error("Start Tidal Runway in fork mode to use this action.");
       const result = await response.json();
-      if (path === "inspect" && response.ok) setInspection(result);
-      else if (result.available) setFork(result);
+      if (result.available) setFork(result);
       if (!response.ok) throw new Error(result.error);
       return result;
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "The request could not be completed.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function readVault(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const address = String(new FormData(event.currentTarget).get("address"));
+    setInspecting(true);
+    setInspection(undefined);
+    setInspectionError("");
+    try {
+      const { inspectVault } = await import("../../chain/vault.ts");
+      setInspection(await inspectVault(address));
+    } catch (error) {
+      const invalid = "Enter a Squads v4 multisig address.";
+      setInspectionError(
+        error instanceof Error && error.message === invalid
+          ? invalid
+          : "The mainnet lookup could not complete. Try again.",
+      );
+    } finally {
+      setInspecting(false);
     }
   }
 
@@ -311,8 +329,8 @@ function App() {
       </a>
       <header className="top">
         <div className="shell top-row">
-          <button className="brand" onClick={() => navigate("Overview")} aria-label="Ballast overview">
-            <span className="symbol" aria-hidden="true" /> Ballast
+          <button className="brand" onClick={() => navigate("Overview")} aria-label="Tidal Runway overview">
+            <span className="symbol" aria-hidden="true" /> Tidal Runway
           </button>
           <nav aria-label="Main navigation">
             {(["Overview", "Connect", "Plan lock", "Paydays", "Verify"] as const).map((page) => (
@@ -598,21 +616,14 @@ function App() {
                 </button>
               )}
             </div>
-            {fork.available && (
-              <form
-                className="inspect"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void post("inspect", { address: new FormData(event.currentTarget).get("address") });
-                }}
-              >
-                <label>
-                  Squads multisig address{" "}
-                  <input name="address" required autoComplete="off" spellCheck={false} />
-                </label>
-                <button disabled={busy}>Read mainnet vault</button>
-              </form>
-            )}
+            <form className="inspect" onSubmit={readVault} aria-busy={inspecting}>
+              <label>
+                Squads multisig address{" "}
+                <input name="address" required autoComplete="off" spellCheck={false} />
+              </label>
+              <button disabled={inspecting}>{inspecting ? "Reading mainnet…" : "Read mainnet vault"}</button>
+            </form>
+            {inspectionError && <p role="alert">{inspectionError}</p>}
             {inspection && (
               <dl className="detail-grid">
                 <div>
@@ -637,9 +648,7 @@ function App() {
                 </div>
                 <div>
                   <dt>Phoenix trader</dt>
-                  <dd className="mono">
-                    {inspection.trader ? short(inspection.trader.address) : "Unregistered"}
-                  </dd>
+                  <dd className="mono">{inspection.trader ? short(inspection.trader) : "Unregistered"}</dd>
                 </div>
                 <div>
                   <dt>Members</dt>
@@ -842,7 +851,7 @@ function App() {
         )}
       </main>
       <footer className="shell">
-        <span>Ballast</span>
+        <span>Tidal Runway</span>
         <span>Phoenix · Squads · Solana</span>
       </footer>
     </>

@@ -1,5 +1,5 @@
 {
-  "name": "Ballast",
+  "name": "Tidal Runway",
   "dockerComposeFile": "../compose.yaml",
   "service": "web",
   "workspaceFolder": "/app",
@@ -7,6 +7,6 @@
   "overrideCommand": false,
   "forwardPorts": [4173],
   "portsAttributes": {
-    "4173": { "label": "Ballast", "onAutoForward": "notify" }
+    "4173": { "label": "Tidal Runway", "onAutoForward": "notify" }
   }
 }

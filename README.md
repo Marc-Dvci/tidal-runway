@@ -1,17 +1,17 @@
-# Ballast
+# Tidal Runway
 
-![Ballast treasury runway](web/public/cover.png)
+![Tidal Runway treasury runway](web/public/cover.png)
 
-**Ballast locks dollar runway for Solana teams that hold SOL, using a Phoenix short controlled by their Squads vault.**
+**Tidal Runway locks dollar runway for Solana teams that hold SOL, using a Phoenix short controlled by their Squads vault.**
 
 Before building on Solana I studied corporate finance and worked on audits of payment systems in a large European banking group.
 
-|                  |                                                          |
-| ---------------- | -------------------------------------------------------- |
-| Replay           | `docker compose --profile replay up demo`                |
-| Interactive fork | `docker compose up`                                      |
-| Built with       | Phoenix Rise, Squads v4, Jupiter, Surfpool, React        |
-| Recorded result  | Two monthly USDC credits and a full SOL return at unlock |
+|                  |                                                        |
+| ---------------- | ------------------------------------------------------ |
+| Replay           | `docker compose --profile replay up demo`              |
+| Interactive fork | `docker compose up`                                    |
+| Built with       | Phoenix Rise, Squads v4, Jupiter, Surfpool, React      |
+| Recorded result  | Two monthly USDC credits and 685.30 SOL back at unlock |
 
 ## For judges
 
@@ -34,9 +34,9 @@ A team can hold its treasury in SOL and still owe payroll in dollars. At the 19 
 
 ## How it works
 
-![Ballast transaction flow](docs/architecture.png)
+![Tidal Runway transaction flow](docs/architecture.png)
 
-The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. The approved order requires the full quantity. A payday closes a slice, withdraws native SOL and swaps it to USDC in the same completed proposal. The dashboard shows the USDC credit and the net delivery after the move in Phoenix quote collateral. Unlock closes the short and returns the deposited SOL. The team releases the realized quote buffer with a separate vote.
+The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. The approved order requires the full quantity. A payday closes a slice, withdraws native SOL and swaps it to USDC in the same completed proposal. The dashboard shows the USDC credit and the net delivery after the move in Phoenix quote collateral. Unlock closes the short and returns the remaining SOL. The team releases the realized quote buffer with a separate vote.
 
 | Integration | Use                                                                                |
 | ----------- | ---------------------------------------------------------------------------------- |
@@ -56,7 +56,7 @@ Every transaction in the recorded run executed against the mainnet programs and 
 docker compose up
 ```
 
-Open [Ballast locally](http://127.0.0.1:4173). Connect the demo team, set up a payroll plan and sign each approval with the member selector. To view the recorded run on its own, run `docker compose --profile replay up demo` and open [the replay](http://127.0.0.1:4174).
+Open [Tidal Runway locally](http://127.0.0.1:4173). Connect the demo team, set up a payroll plan and sign each approval with the member selector. To view the recorded run on its own, run `docker compose --profile replay up demo` and open [the replay](http://127.0.0.1:4174).
 
 On Windows with WSL, or on Linux, start the loopback Surfpool validator with the [fork command](docs/FORK.md). In a second terminal:
 

@@ -1,4 +1,4 @@
-# Reproduce a Ballast run
+# Reproduce a Tidal Runway run
 
 The transactions run against the mainnet programs and account state on a loopback Surfpool validator. Members use fresh local test keys and the vault receives test balances through Surfpool. Use Node 24, pnpm 9 and Surfpool 1.8.0.
 
@@ -15,7 +15,7 @@ The demonstration clock uses Surfpool's `absoluteSlotAt` to advance the payday d
 
 The optional G5 probe accepts a prior account snapshot file. With no file it captures a snapshot and lets it age by 1,850 mainnet slots before exercising the stale check. The probe refreshes the three market accounts, then sends a new bounded order. `pnpm probe` writes its evidence to `.ballast/`.
 
-The browser fork runs on loopback. `BALLAST_FORK=1` enables its local signing API. The replay builds as a static site and prices the recorded position with a fresh Phoenix mark when available.
+The browser fork runs on loopback. `BALLAST_FORK=1` enables its local signing API. The replay builds as a static site and prices the recorded position with a fresh Phoenix mark when available. The **Connect** screen reads the default vault for a Squads v4 multisig via a public Solana RPC. It displays the threshold, members, SOL, USDC and Phoenix trader address.
 
 On Windows PowerShell, start the interactive frontend in a second terminal with:
 

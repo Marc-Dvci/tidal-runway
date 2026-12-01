@@ -1,45 +1,8 @@
-import { Connection, PublicKey } from "@solana/web3.js";
-import * as squads from "@sqds/multisig";
-import * as rise from "@ellipsis-labs/rise";
 import { newDemo } from "../chain/demo.mjs";
 import { forkUrl, stringify } from "../chain/fork.mjs";
 
 let state;
 let sending = false;
-
-async function mainnetVault(address) {
-  const multisig = new PublicKey(address);
-  const [vault] = squads.getVaultPda({ multisigPda: multisig, index: 0 });
-  const rpc = new Connection("https://api.mainnet-beta.solana.com", "confirmed");
-  const [traderAddress, tokenAddress] = await Promise.all([
-    rise.getPhoenixTraderSubaccountAddress({
-      authority: vault.toBase58(),
-      traderPdaIndex: 0,
-      subaccountIndex: 0,
-    }),
-    rise.getPhoenixTraderTokenAccountAddress(vault.toBase58(), rise.USDC_MINT_ADDRESS),
-  ]);
-  const [s, n, u, t] = await rpc.getMultipleAccountsInfo([
-    multisig,
-    vault,
-    new PublicKey(tokenAddress),
-    new PublicKey(traderAddress),
-  ]);
-  if (!s?.owner.equals(squads.PROGRAM_ID)) throw new Error("Enter a Squads v4 multisig address.");
-  const [m] = squads.accounts.Multisig.deserialize(s.data);
-  const trader = t?.owner.toBase58() === rise.PHOENIX_PROGRAM_ADDRESS ? rise.decodeTrader(t.data) : null;
-  return {
-    address: multisig.toBase58(),
-    vault: vault.toBase58(),
-    threshold: m.threshold,
-    members: m.members.map(({ key }) => key.toBase58()),
-    sol: (n?.lamports ?? 0) / 1e9,
-    usdc: u ? Number(rise.decodeTokenAccount(u.data).amount) / 1e6 : 0,
-    trader: trader
-      ? { address: trader.key, authority: trader.authority, collateral: trader.nativeSolCollateral }
-      : null,
-  };
-}
 
 function view() {
   if (!state) return { available: true };
@@ -70,7 +33,7 @@ export async function handleFork(req, res) {
     );
     if (req.method !== "POST" || !sameOrigin) {
       res.statusCode = 403;
-      res.end('{"error":"Use the local Ballast application."}');
+      res.end('{"error":"Use the local Tidal Runway application."}');
       return;
     }
     let raw = "";
@@ -79,10 +42,6 @@ export async function handleFork(req, res) {
       if (raw.length > 10_000) throw new Error("Request is too large.");
     }
     const body = JSON.parse(raw || "{}");
-    if (path === "/inspect") {
-      res.end(stringify(await mainnetVault(body.address)));
-      return;
-    }
     if (sending) throw new Error("Wait for the current fork action to finish.");
     sending = true;
     try {
