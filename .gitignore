@@ -1,0 +1,6 @@
+node_modules/
+.ballast/
+.surfpool/
+coverage/
+dist/
+*.local
