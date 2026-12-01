@@ -1,0 +1,34 @@
+{
+  "input": {
+    "monthlyBurn": 100,
+    "months": 12,
+    "collateralRatio": 1,
+    "fundingBuffer": 0,
+    "vaultSol": 100,
+    "vaultUsdc": 0,
+    "impactBps": 10,
+    "startAt": "2026-01-31T12:00:00.000Z"
+  },
+  "market": {
+    "status": "active",
+    "mark": 100,
+    "index": 100,
+    "mid": 100,
+    "slot": 1000,
+    "oracleSlot": 1000,
+    "oracleMaxAgeSlots": 50,
+    "baseLotDecimals": 2,
+    "priceTick": 0.01,
+    "spotWeight": 0.8,
+    "maintenanceFactor": 0.5,
+    "positivePnlFactor": 1,
+    "takerFee": 0,
+    "nativeSolCap": 5000,
+    "leverageTiers": [
+      {"maxLots": 10000, "leverage": 25, "orderFactor": 1},
+      {"maxLots": 100000, "leverage": 10, "orderFactor": 1}
+    ],
+    "bids": [[100, 1000]],
+    "fundingSamples": []
+  }
+}
