@@ -70,4 +70,4 @@ jobs:
           docker compose up --build --wait --wait-timeout 90 fork web || { docker compose logs; exit 1; }
           response="$RUNNER_TEMP/tidal-runway-fork.json"
           curl --retry 12 --retry-all-errors --retry-delay 1 --max-time 5 -fsS -o "$response" http://127.0.0.1:4173/api/fork/ || { docker compose logs; exit 1; }
-          grep -Fq '"available":true' "$response"
+          jq -e '.available == true' "$response" || { docker compose logs; exit 1; }
