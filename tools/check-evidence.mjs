@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import { simulate } from "./backtest.mjs";
+
+const load = async (path) => JSON.parse(await readFile(path, "utf8"));
+const history = await load("data/history.json");
+const backtest = await load("data/backtest.json");
+assert.deepEqual(simulate(history.rows), backtest);
+for (let index = 1; index < history.rows.length; index += 1) {
+  assert.equal(
+    (Date.parse(history.rows[index].date) - Date.parse(history.rows[index - 1].date)) / 86_400_000,
+    1,
+  );
+}
+const censusFiles = (await readdir("data")).filter((file) => file.startsWith("census-"));
+assert(censusFiles.length, "Census evidence is required");
+for (const name of censusFiles) {
+  const census = await load(`data/${name}`);
+  assert.equal(census.eligibleVaults, census.matches.length);
+  assert.equal(new Set(census.matches.map(([key]) => key)).size, census.eligibleVaults);
+  assert(census.matches.every(([, amount]) => amount >= census.minLamports));
+  assert.equal(
+    census.totalLamports,
+    census.matches.reduce((acc, [, value]) => acc + BigInt(value), 0n).toString(),
+  );
+  assert.equal(census.valuations.januaryHigh.usdPerSol, history.rows[0].high);
+  for (const { usdPerSol, valueUsd } of Object.values(census.valuations)) {
+    assert.equal(valueUsd, (Number(census.totalLamports) / 1e9) * usdPerSol);
+  }
+}
+for (const name of (await readdir("runs")).filter((file) => file.endsWith(".json"))) {
+  const run = await load(`runs/${name}`);
+  const { lock, unlock, releaseBuffer } = run.actions;
+  assert.equal(run.states.lock.authority, run.states.multisig.vault);
+  assert.equal(lock.result.baseLots, String(-run.plan.decision.shortLots));
+  assert.equal(unlock.result.baseLots, "0");
+  assert.equal(unlock.result.nativeSolLamports, "0");
+  assert.equal((releaseBuffer ?? unlock).result.quoteCollateral, "0");
+  for (const index of [1, 2]) {
+    const label = `payday-${index}`;
+    const action = run.actions[label];
+    const before = index === 1 ? lock.result : run.actions[`payday-${index - 1}`].result;
+    const paid = BigInt(action.result.vaultUsdc) - BigInt(before.vaultUsdc);
+    const quote = BigInt(action.result.quoteCollateral) - BigInt(before.quoteCollateral);
+    assert.equal(action.usdcToVault, Number(paid) / 1e6);
+    assert.equal(action.netDeliveredUsd, Number(paid + quote) / 1e6);
+    assert(paid >= BigInt(action.sale.minMicroUsdc) && action.receipt.error === null);
+    assert.equal(
+      BigInt(action.result.baseLots) - BigInt(before.baseLots),
+      BigInt(run.plan.decision.paydays[index - 1].closeLots),
+    );
+    assert(run.transactions.some((tx) => tx.signature === action.receipt.signature));
+  }
+}
+console.log("Verified the historical result, census totals and recorded fork balance deltas.");
