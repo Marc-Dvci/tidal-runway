@@ -21,10 +21,10 @@ jobs:
       - run: npm install --global pnpm@9.15.9
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint && pnpm format:check && pnpm typecheck
-      - run: pnpm coverage && pnpm check:evidence
+      - run: pnpm coverage && pnpm check:evidence && node --test chain/recovery.test.mjs
       - name: Score prewritten cases
         run: |
-          pnpm exec vitest run engine/planner.test.ts engine/held-out.test.ts --reporter=json --outputFile=/tmp/ballast-tests.json
+          pnpm exec vitest run engine --reporter=json --outputFile=/tmp/ballast-tests.json
           node --input-type=module -e 'import fs from "node:fs"; const result=JSON.parse(fs.readFileSync("/tmp/ballast-tests.json")); const cases=JSON.parse(fs.readFileSync("engine/cases/core.json")).length+JSON.parse(fs.readFileSync("engine/cases/held-out.json")).length; fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Case score\n\n${cases} / ${cases} prewritten cases passed. ${result.numPassedTests} engine tests passed.\n`);'
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium && pnpm test:web

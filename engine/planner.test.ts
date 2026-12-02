@@ -1,13 +1,32 @@
 import fc from "fast-check";
 import { expect, test } from "vitest";
 import { fixture, scoreCases } from "./cases/check.ts";
-import { marginAtMark, paydayDelivery, planLock, upsideThreshold } from "./planner.ts";
+import { marginAtMark, paydayDelivery, planLock, smallerPlan, upsideThreshold } from "./planner.ts";
 
 scoreCases("core");
 
+test("suggests a smaller quoted plan at the same tenor and order tolerance", () => {
+  const input = { ...fixture.input, vaultUsdc: 0, fundingBuffer: 0, monthlyBurn: 1200 };
+  const market = { ...fixture.market, nativeSolCap: 6 };
+  const alternative = smallerPlan(input, market);
+  expect(alternative?.monthlyBurn).toBeGreaterThan(0);
+  expect(alternative?.monthlyBurn).toBeLessThan(input.monthlyBurn);
+  expect(alternative?.decision.collateralSol).toBeLessThanOrEqual(6);
+  expect(alternative?.decision.paydays).toHaveLength(input.months);
+});
+
 test.each([
-  { market: { fundingSamples: [0.01, 0.02] }, buffer: 0 },
-  { market: { fundingSamples: [-0.05, 0.02] }, buffer: 60 },
+  { market: { leverageTiers: [] }, monthlyBurn: 1200 },
+  { market: {}, monthlyBurn: 1 },
+  { market: { nativeSolCap: 6, status: "paused" }, monthlyBurn: 1200 },
+])("provides no alternate plan without executable capacity", ({ market, monthlyBurn }) => {
+  expect(smallerPlan({ ...fixture.input, monthlyBurn }, { ...fixture.market, ...market })).toBeNull();
+});
+
+test.each([
+  { market: { fundingSamples: [0.01, 0.02, 0.01, 0.02] }, buffer: 0 },
+  { market: { fundingSamples: [-0.05, 0.02, 0.01, 0.02] }, buffer: 60 },
+  { market: { fundingSamples: [0.01] }, buffer: null },
 ])("funding buffer reserves only the downside of the historical distribution", ({ market, buffer }) => {
   const result = planLock(fixture.input, { ...fixture.market, ...market });
   expect(result).toMatchObject({ status: "ready", recommendedBuffer: buffer });

@@ -51,5 +51,6 @@ export async function inspectVault(address: string) {
     sol: (native?.lamports ?? 0) / 1e9,
     usdc: usdc?.mint === USDC_MINT_ADDRESS && usdc.owner === vault ? Number(usdc.amount) / 1e6 : 0,
     trader: trader?.authority === vault ? traderAddress : null,
+    creditedSol: trader?.authority === vault ? Number(trader.nativeSolCollateral) / 1e9 : 0,
   };
 }

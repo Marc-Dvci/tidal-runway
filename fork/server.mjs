@@ -15,6 +15,12 @@ function view() {
       action: pending.action,
       approved: pending.approved,
       threshold: pending.proposal.threshold,
+      recovering: Boolean(pending.proposal.executions?.execute?.receipt),
+      amountUsd: pending.prepared?.amount === undefined ? undefined : Number(pending.prepared.amount) / 1e6,
+      transactionIndex: String(pending.proposal.transactionIndex),
+      orderFloor: pending.action === "lock" ? plan.decision.limitPrice : undefined,
+      closeLimit: pending.prepared?.closeLimit,
+      minimumVaultUsd: pending.prepared?.sale ? Number(pending.prepared.sale.minMicroUsdc) / 1e6 : undefined,
     },
   };
 }
@@ -68,6 +74,7 @@ export async function handleFork(req, res) {
         } else if (path === "/propose") {
           if (state.pending) throw new Error("A proposal is awaiting execution.");
           const action = body.action;
+          const ending = Object.values(evidence.actions).at(-1)?.result;
           let proposal, prepared, payday;
           if (action === "lock" && !evidence.actions.lock && state.plan?.decision.status === "ready") {
             proposal = await demo.proposeLock(state.plan);
@@ -79,12 +86,27 @@ export async function handleFork(req, res) {
           } else if (action === "unlock" && evidence.actions.lock && !evidence.actions.unlock) {
             prepared = await demo.proposeUnlock();
             proposal = prepared.proposal;
+          } else if (action === "payday-release" && !evidence.actions.unlock) {
+            const label = state.plan?.decision.paydays
+              ?.map(({ number }) => `payday-${number}`)
+              .findLast((key) => evidence.actions[key]);
+            if (!label || evidence.actions[`${label}-release`])
+              throw new Error("No payday release is available.");
+            prepared = await demo.proposePaydayRelease(
+              state.plan.input.monthlyBurn,
+              state.plan.input.fundingBuffer,
+              label,
+              evidence.actions[label],
+            );
+            proposal = prepared.proposal;
           } else if (
             action === "release-buffer" &&
-            evidence.actions.unlock?.result.quoteCollateral > 0n &&
+            ending?.baseLots === 0n &&
+            ending.nativeSolLamports === 0n &&
+            ending.quoteCollateral > 0n &&
             !evidence.actions.releaseBuffer
           ) {
-            proposal = await demo.sweep(evidence.actions.unlock.result.quoteCollateral);
+            proposal = await demo.sweep(ending.quoteCollateral);
           } else if (action === "delegate" && evidence.actions.lock && !evidence.actions.unlock) {
             prepared = await demo.proposeDelegate(Number(body.member));
             proposal = prepared.proposal;
@@ -115,6 +137,8 @@ export async function handleFork(req, res) {
                 true,
               );
             if (pending.action === "unlock") evidence.actions.unlock = await demo.unlock(pending.prepared);
+            if (pending.action === "payday-release")
+              evidence.actions[pending.prepared.label] = await demo.releasePayday(pending.prepared);
             if (pending.action === "delegate") {
               const receipt = await demo.chain.execute(pending.proposal);
               const result = await demo.read("delegate");
@@ -130,8 +154,11 @@ export async function handleFork(req, res) {
               const receipt = await demo.chain.execute(pending.proposal);
               evidence.actions.releaseBuffer = { receipt, result: await demo.read("release-buffer") };
             }
-          } finally {
             state.pending = undefined;
+          } catch (error) {
+            const tracked = pending.proposal.executions?.execute;
+            if (tracked?.receipt?.error || tracked?.expired) state.pending = undefined;
+            throw error;
           }
         } else {
           throw new Error("Unknown fork action.");

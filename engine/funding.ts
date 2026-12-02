@@ -14,7 +14,7 @@ export function fundingReturns(rates: readonly HourlyFundingRate[], months: numb
   const exposureHours = (holdingHours * (months + 1)) / (2 * months);
   const sorted = [...rates].sort((a, b) => a.timestamp - b.timestamp);
   const outcomes: number[] = [];
-  for (let start = 0; start + hoursPerBlock <= sorted.length; start += 24) {
+  for (let start = 0; start + hoursPerBlock <= sorted.length; start += hoursPerBlock) {
     let total = 0;
     let contiguous = true;
     for (let index = start; index < start + hoursPerBlock; index += 1) {

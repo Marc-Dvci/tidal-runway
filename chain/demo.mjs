@@ -10,7 +10,8 @@ import { createLocalChain, account, connection, forkUrl, fund, local, readData, 
 import { buildSpotSale } from "./jupiter.mjs";
 import { connectPhoenix } from "./phoenix.mjs";
 import { fetchMarket } from "./market.ts";
-import { planLock } from "../engine/planner.ts";
+import { planLock, smallerPlan } from "../engine/planner.ts";
+import { eligibleGainRelease } from "../engine/payday.ts";
 
 const lamports = (sol) => BigInt(Math.round(sol * 1e9));
 const usd = (quoteLots) => Number(quoteLots) / 1e6;
@@ -38,6 +39,7 @@ export async function newDemo(evidence) {
         baseLots: position?.baseLotPosition ?? 0n,
         virtualQuoteLots: position?.virtualQuoteLotPosition ?? 0n,
         accruedFundingQuoteLots: position?.accumulatedFundingForActivePosition ?? 0n,
+        unsettledFundingQuoteLots: await phoenix.unsettledFunding(position),
         nativeSolLamports: state.nativeSolLamports,
         quoteCollateral: state.traderState.quoteLotCollateral,
         vaultUsdc: await vaultUsdc(),
@@ -59,7 +61,13 @@ export async function newDemo(evidence) {
         vaultSol: ((await connection.getBalance(multisig.vaultPda)) - 100_000_000) / 1e9,
         vaultUsdc: usd(await vaultUsdc()),
       };
-      return { input, market, source, decision: planLock(input, market) };
+      const decision = planLock(input, market);
+      const alternative =
+        decision.status === "refused" &&
+        ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason)
+          ? smallerPlan(input, market)
+          : null;
+      return { input, market, source, decision, alternative };
     };
     const proposeLock = async (planned) => {
       const { decision } = planned;
@@ -76,7 +84,7 @@ export async function newDemo(evidence) {
       return chain.propose("lock", multisig, instructions);
     };
     const open = async (planned, proposal) => {
-      const slot = await phoenix.refresh({ newBook: true });
+      const slot = (proposal.priceSourceSlot ??= await phoenix.refresh({ newBook: true }));
       const receipt = await chain.execute(proposal);
       const result = await read("lock");
       assert.equal(result.baseLots, -BigInt(planned.decision.shortLots));
@@ -102,11 +110,17 @@ export async function newDemo(evidence) {
       return { label, proposal, sale: sale.quote, closeLimit };
     };
     const pay = async (payday, pending, travel) => {
-      const prior = await read(`${pending.label}-before`);
-      for (const pool of pending.sale.pools) {
-        await local("surfnet_resetAccount", [pool, { includeOwnedAccounts: false }]);
+      pending.prior ??= await read(`${pending.label}-before`);
+      const prior = pending.prior;
+      if (pending.priceSourceSlot === undefined) {
+        for (const pool of pending.sale.pools) {
+          await local("surfnet_resetAccount", [pool, { includeOwnedAccounts: false }]);
+        }
+        pending.priceSourceSlot = await phoenix.refresh({
+          newBook: true,
+          date: travel ? payday.scheduledAt : undefined,
+        });
       }
-      const slot = await phoenix.refresh({ newBook: true, date: travel ? payday.scheduledAt : undefined });
       const receipt = await chain.execute(pending.proposal);
       const result = await read(pending.label);
       assert.equal(result.baseLots - prior.baseLots, BigInt(payday.closeLots));
@@ -118,7 +132,7 @@ export async function newDemo(evidence) {
         receipt,
         result,
         sale: pending.sale,
-        priceSourceSlot: slot,
+        priceSourceSlot: pending.priceSourceSlot,
         usdcToVault: usd(depositedUsdc),
         realizedQuoteChange: usd(realizedQuoteChange),
         netDeliveredUsd: usd(depositedUsdc + realizedQuoteChange),
@@ -127,15 +141,20 @@ export async function newDemo(evidence) {
     };
     const proposeUnlock = async () => {
       const prior = await read("unlock-before");
-      const { market } = await fetchMarket(1);
-      const instructions = [
-        await phoenix.order(vault, Side.Bid, Number(-prior.baseLots), (market.mid * 1.005).toFixed(7)),
-        phoenix.withdrawNative(vault, trader, prior.nativeSolLamports),
-      ];
+      const instructions = [];
+      if (prior.baseLots < 0n) {
+        const { market } = await fetchMarket(1);
+        instructions.push(
+          await phoenix.order(vault, Side.Bid, Number(-prior.baseLots), (market.mid * 1.005).toFixed(7)),
+        );
+      }
+      if (prior.nativeSolLamports > 0n)
+        instructions.push(phoenix.withdrawNative(vault, trader, prior.nativeSolLamports));
+      assert(instructions.length, "The position and SOL collateral have already cleared.");
       return { prior, proposal: await chain.propose("unlock", multisig, instructions) };
     };
     const unlock = async (pending) => {
-      const slot = await phoenix.refresh();
+      const slot = (pending.priceSourceSlot ??= await phoenix.refresh({ newBook: true }));
       const receipt = await chain.execute(pending.proposal);
       const result = await read("unlock");
       assert.equal(result.baseLots, 0n);
@@ -151,6 +170,35 @@ export async function newDemo(evidence) {
         await phoenix.withdrawQuote(vault, amount),
       );
       return proposal;
+    };
+    const proposePaydayRelease = async (targetUsd, fundingBuffer, paydayLabel, payday) => {
+      const prior = await read(`${paydayLabel}-release-before`);
+      const micros = (value) => BigInt(Math.round(value * 1e6));
+      const amount = eligibleGainRelease({
+        collateral:
+          prior.quoteCollateral +
+          (prior.unsettledFundingQuoteLots < 0n ? prior.unsettledFundingQuoteLots : 0n),
+        reserve: micros(fundingBuffer),
+        gain: micros(payday.realizedQuoteChange),
+        target: micros(targetUsd),
+        credited: micros(payday.usdcToVault),
+      });
+      if (amount <= 0n) throw new Error("This payday has no payable gains above the funding buffer.");
+      const label = `${paydayLabel}-release`;
+      const proposal = await chain.propose(label, multisig, await phoenix.withdrawQuote(vault, amount));
+      return { label, prior, amount, proposal };
+    };
+    const releasePayday = async (pending) => {
+      const receipt = await chain.execute(pending.proposal);
+      const result = await read(pending.label);
+      const amount = result.vaultUsdc - pending.prior.vaultUsdc;
+      return {
+        receipt,
+        result,
+        requestedUsd: usd(pending.amount),
+        usdcToVault: usd(amount),
+        immediateCredit: amount > 0n,
+      };
     };
     const proposeDelegate = async (delegateIndex) => {
       assert(
@@ -176,6 +224,8 @@ export async function newDemo(evidence) {
       proposeUnlock,
       unlock,
       sweep,
+      proposePaydayRelease,
+      releasePayday,
       proposeDelegate,
       read,
       vault,

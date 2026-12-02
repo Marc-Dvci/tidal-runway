@@ -84,9 +84,37 @@ export function simulate(
   };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+export function windowSensitivity(rows) {
+  const windows = [];
+  for (let start = 0; start + 365 <= rows.length; start += 30) {
+    const window = rows.slice(start, start + 365);
+    const { terminal, minimum } = simulate(window);
+    windows.push({
+      from: window[0].date,
+      through: window.at(-1).date,
+      terminalDifference: terminal.capped - terminal.unhedged,
+      minimumDifference: minimum.capped - minimum.unhedged,
+    });
+  }
+  const phoenix = rows.filter(({ source }) => source === "phoenix");
+  assert(
+    phoenix.length &&
+      phoenix.every(({ date }, i) => !i || Date.parse(date) - Date.parse(phoenix[i - 1].date) === 86_400_000),
+  );
+  const { terminal, minimum } = simulate(phoenix);
+  return {
+    windows,
+    phoenixFunding: { from: phoenix[0].date, days: phoenix.length, terminal, minimum },
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const history = JSON.parse(await readFile("data/history.json", "utf8"));
-  const result = simulate(history.rows);
-  await writeFile("data/backtest.json", JSON.stringify(result) + "\n");
-  console.log(result.terminal, result.minimum);
+  if (process.argv.includes("--windows")) {
+    console.log(JSON.stringify(windowSensitivity(history.rows), null, 2));
+  } else {
+    const result = simulate(history.rows);
+    await writeFile("data/backtest.json", JSON.stringify(result) + "\n");
+    console.log(result.terminal, result.minimum);
+  }
 }

@@ -10,11 +10,20 @@ The [historical run](../data/backtest.json) starts with 100,000 SOL and spends $
 
 At the end, the baseline had 34.18 months of runway. The strategy with the 1,000 SOL cap had 35.03 months. The full-size hedge scenario had 41.96 months. The full-size line is a counterfactual using the same prices and costs. The backtest compares policy outcomes at daily closes. It treats spot and futures close prices as equal and applies the current collateral cap across the historical cap-constrained policy.
 
+I also started eleven overlapping 365-day comparisons 30 days apart. The capped policy ended 0.36 to 0.99 months ahead under the same assumptions. In the 365 consecutive days with Phoenix funding, the same model ended at 39.86 months for the capped policy and 39.50 months for the spot-sale baseline. These figures describe historical price paths.
+
+## Payroll cash at different prices
+
+The replay compares selling the same initial SOL at entry, selling it on payday, and selling it on payday while closing a matched short. All three use the same SOL quantity and a common spot and futures price. The price scenario shows balances before trading fees and lets the reader add funding owed.
+
+In the recorded first slice, a 25% price drop gives $3,748.80 of spot proceeds and $1,249.60 of realized short PnL before costs. The combined value is $4,998.40. Selling the same SOL upfront at the entry price also gives $4,998.40 before costs. The hedge uses the SOL as collateral until the team closes or reduces the position. The USDC from the spot sale reaches Squads, and eligible Phoenix gains can follow in a separate proposal. [Recorded first payday](../runs/2026-12-01T15-15-44.802Z-476212647.json)
+
 ![Historical treasury runway](backtest.png)
 
 ```sh
 pnpm history 2026-12-01
 pnpm backtest
+pnpm backtest --windows
 pnpm census
 pnpm check:evidence
 ```

@@ -206,7 +206,7 @@ function walkBids(market: MarketParameters, shortLots: number, impactBps: number
 }
 
 function fundingEstimate(samples: readonly number[], exposure: number) {
-  if (!samples.length) return { fundingUsdRange: null, recommendedBuffer: null };
+  if (samples.length < 4) return { fundingUsdRange: null, recommendedBuffer: null };
   const ordered = [...samples].sort((a, b) => a - b);
   const quantile = (p: number) => ordered[Math.ceil(p * ordered.length) - 1] * exposure;
   return {
@@ -215,6 +215,24 @@ function fundingEstimate(samples: readonly number[], exposure: number) {
       .toDecimalPlaces(2, Decimal.ROUND_CEIL)
       .toNumber(),
   };
+}
+
+export function smallerPlan(input: LockInput, market: MarketParameters) {
+  const scale = 10 ** market.baseLotDecimals;
+  const lots = Math.min(
+    Math.floor((Math.min(input.vaultSol, market.nativeSolCap) * scale) / input.collateralRatio),
+    market.leverageTiers.at(-1)?.maxLots ?? 0,
+    walkBids(market, Number.MAX_SAFE_INTEGER, input.impactBps).filledLots,
+  );
+  const monthlyBurn = new Decimal(lots)
+    .times(market.mark)
+    .div(scale * input.months)
+    .toDecimalPlaces(2, Decimal.ROUND_FLOOR)
+    .toNumber();
+  if (monthlyBurn <= 0 || monthlyBurn >= input.monthlyBurn) return null;
+  const decision = planLock({ ...input, monthlyBurn }, market);
+  if (decision.status !== "ready") return null;
+  return { monthlyBurn, decision };
 }
 
 export function planLock(input: LockInput, market: MarketParameters): LockDecision {

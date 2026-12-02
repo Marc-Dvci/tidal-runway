@@ -251,6 +251,20 @@ test("mainnet programs enforce the vault approvals, price floor and delegated wi
   assert.equal(exposure(), -20n);
   await vote([order(p.Side.Bid, "0.10", mark * 1.03, p.OrderFlags.ReduceOnly)]);
   assert.equal(exposure(), -10n);
+  const quoteBefore = state().state.quoteLotCollateral;
+  const tokenBefore = p.decodeTokenAccount(svm.getAccount(traderTokenAccount).data).amount;
+  await vote([
+    asWeb3(
+      p.buildWithdrawFundsIx({
+        ...quoteAccounts,
+        destinationTokenAccount: traderTokenAccount,
+        amount: 5_000_000n,
+      }),
+    ),
+  ]);
+  assert.equal(exposure(), -10n);
+  assert(state().state.quoteLotCollateral < quoteBefore);
+  assert(p.decodeTokenAccount(svm.getAccount(traderTokenAccount).data).amount > tokenBefore);
   const withdraw = (trader) =>
     asWeb3(
       p.buildWithdrawNativeSolIx({

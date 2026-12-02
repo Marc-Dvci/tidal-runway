@@ -552,3 +552,32 @@ footer.shell {
     padding-inline: 0.5rem;
   }
 }
+.proof-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: baseline;
+  padding: 14px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.scenario {
+  padding: 14px 0 20px;
+}
+.scenario-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: end;
+}
+.scenario-controls label {
+  display: grid;
+  gap: 6px;
+}
+.table-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.cell-note {
+  display: block;
+}

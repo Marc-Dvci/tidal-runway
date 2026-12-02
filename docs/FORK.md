@@ -25,3 +25,5 @@ pnpm dev
 ```
 
 On Linux, use `BALLAST_FORK=1 pnpm dev`. For the offline program tests on Linux or WSL, run `pnpm fixture:svm` to capture the deployed program bytes and current accounts via read-only RPC, then `pnpm test:svm`. The test restores the captured clock and last-restart-slot sysvars, checks the program hashes, and executes the vault transactions with signature verification enabled.
+
+For integrations with existing Squads vaults, Phoenix documents a no-referral registration route for off-curve trader authorities. The vault can be the trader authority and a payer signs the registration transaction. Check the vault index, payer, trader account and member permissions before handing off an integration. [Phoenix trader onboarding](https://docs.phoenix.trade/sdk/register)

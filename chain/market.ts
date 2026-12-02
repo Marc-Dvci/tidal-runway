@@ -20,14 +20,27 @@ export async function fetchMarket(months: number) {
   });
   try {
     const now = Date.now();
-    const [snapshot, stats, book, history] = await Promise.all([
+    const week = 7 * 86_400_000;
+    const funding = client.api.funding();
+    const [snapshot, stats, book, fundingWindows] = await Promise.all([
       client.exchange.ready(),
       client.api.markets().getLatestMarketStats(SOL),
       client.api.orderbook().getOrderbook(SOL),
-      client.api
-        .funding()
-        .getFundingRateHistory(SOL, { startTime: now - 28 * 86_400_000, endTime: now, limit: 1_000 }),
+      Promise.allSettled(
+        Array.from({ length: 5 }, (_, i) =>
+          funding.getFundingRateHistory(SOL, {
+            startTime: now - (i + 1) * week,
+            endTime: now - i * week - 1,
+            limit: 168,
+          }),
+        ),
+      ),
     ]);
+    const history = new Map(
+      fundingWindows
+        .flatMap((result) => (result.status === "fulfilled" ? result.value.rates : []))
+        .map((row) => [row.timestamp, row] as const),
+    );
     assert.equal(snapshot.exchange.programId, PHOENIX_PROGRAM_ADDRESS);
     const m = snapshot.markets.find(({ symbol }) => symbol === SOL);
     assert(m, "Phoenix SOL market is absent");
@@ -74,7 +87,7 @@ export async function fetchMarket(months: number) {
         orderFactor: tier.limitOrderRiskFactor / 10_000,
       })),
       bids: book.bids,
-      fundingSamples: fundingReturns(history.rates, months),
+      fundingSamples: fundingReturns([...history.values()], months),
     } satisfies MarketParameters;
     return {
       capturedAt: new Date().toISOString(),
@@ -82,7 +95,7 @@ export async function fetchMarket(months: number) {
       bookSlot: book.slot,
       market,
       asks: book.asks,
-      fundingHours: history.rates.length,
+      fundingHours: history.size,
       maxPerTraderSol: Number(spot.maxPerTraderBalance) / 1e9,
       globalSolHeadroom: Number(spotHeadroom) / 1e9,
     };

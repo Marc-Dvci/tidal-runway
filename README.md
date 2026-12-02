@@ -2,7 +2,7 @@
 
 ![Tidal Runway treasury runway](web/public/cover.png)
 
-**Tidal Runway locks dollar runway for Solana teams that hold SOL, using a Phoenix short controlled by their Squads vault.**
+**Tidal Runway helps Solana teams fund dollar payroll with a Phoenix hedge controlled by their Squads vault.**
 
 Before building on Solana I studied corporate finance and worked on audits of payment systems in a large European banking group.
 
@@ -36,7 +36,7 @@ A team can hold its treasury in SOL and still owe payroll in dollars. At the 19 
 
 ![Tidal Runway transaction flow](docs/architecture.png)
 
-The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. The approved order requires the full quantity. A payday closes a slice, withdraws native SOL and swaps it to USDC in the same completed proposal. The dashboard shows the USDC credit and the net delivery after the move in Phoenix quote collateral. Unlock closes the short and returns the remaining SOL. The team releases the realized quote buffer with a separate vote.
+The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. It offers a smaller plan when capacity is binding and shows the remaining budget gap. A payday closes a slice, withdraws native SOL and swaps it to USDC in one vote. The dashboard separates the spendable vault credit from the change in Phoenix quote collateral. A second vote can release eligible payday gains while preserving the funding buffer. Unlock closes the short and returns the remaining SOL.
 
 | Integration | Use                                                                                |
 | ----------- | ---------------------------------------------------------------------------------- |
@@ -45,6 +45,8 @@ The planner sizes the short, walks the Phoenix book and sets a price floor befor
 | Jupiter     | The payday proposal converts its SOL slice to USDC through Whirlpool               |
 
 The recorded vault posted 822.36 SOL. Its first two paydays credited $4,994.79 each in USDC. Unlock returned 685.30 SOL and closed the position. [Recorded run](runs/2026-12-01T15-15-44.802Z-476212647.json)
+
+Open Paydays to move SOL and stress funding. The replay shows the vault shortfall and the proceeds from selling the same SOL at entry. The lock and payday receipt links open the exact recorded transactions. [Price scenarios and historical comparisons](docs/EVIDENCE.md)
 
 Every transaction in the recorded run executed against the mainnet programs and state on a local fork of mainnet.
 
@@ -68,7 +70,7 @@ pnpm coverage
 pnpm check:evidence
 ```
 
-The engine suite passes 64 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
+The engine suite passes 76 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
 
 ## Claims and checks
 

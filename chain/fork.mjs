@@ -1,3 +1,4 @@
+import { getBase58Decoder } from "@solana/kit";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
@@ -70,7 +71,8 @@ export async function account(address) {
   return (await local("getAccountInfo", [address, { encoding: "base64" }])).value;
 }
 
-export function createLocalChain(evidence) {
+export function createLocalChain(evidence, transport = connection) {
+  assert.equal(transport.rpcEndpoint, forkUrl, "Transactions require the local validator");
   async function send(
     label,
     payer,
@@ -78,23 +80,26 @@ export function createLocalChain(evidence) {
     extraSigners = [],
     lookupTables = [],
     acceptFailure = false,
+    tracked,
   ) {
-    const { blockhash } = await connection.getLatestBlockhash();
-    const message = new TransactionMessage({
-      payerKey: payer.publicKey,
-      recentBlockhash: blockhash,
-      instructions: [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ...instructions],
-    }).compileToV0Message(lookupTables);
-    const tx = new VersionedTransaction(message);
-    tx.sign([payer, ...extraSigners]);
-    const signature = await connection.sendRawTransaction(tx.serialize(), {
-      skipPreflight: true,
-      maxRetries: 0,
-    });
-    const entry = { label, signature };
-    evidence.transactions.push(entry);
+    let entry = tracked?.receipt;
+    if (!entry) {
+      const { blockhash, lastValidBlockHeight } = await transport.getLatestBlockhash();
+      const message = new TransactionMessage({
+        payerKey: payer.publicKey,
+        recentBlockhash: blockhash,
+        instructions: [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ...instructions],
+      }).compileToV0Message(lookupTables);
+      const tx = new VersionedTransaction(message);
+      tx.sign([payer, ...extraSigners]);
+      entry = { label, signature: getBase58Decoder().decode(tx.signatures[0]) };
+      if (tracked) Object.assign(tracked, { receipt: entry, lastValidBlockHeight });
+      evidence.transactions.push(entry);
+      await transport.sendRawTransaction(tx.serialize(), { skipPreflight: true, maxRetries: 0 });
+    }
+    const { signature } = entry;
     for (let attempt = 0; attempt < 50; attempt += 1) {
-      const result = await connection.getTransaction(signature, {
+      const result = await transport.getTransaction(signature, {
         commitment: "confirmed",
         maxSupportedTransactionVersion: 0,
       });
@@ -103,7 +108,7 @@ export function createLocalChain(evidence) {
           slot: result.slot,
           unixTime: result.blockTime,
           error: result.meta.err,
-          logs: result.meta.logMessages,
+          logs: result.meta.logMessages ?? [],
         });
         console.log(label, signature, result.meta.err ? stringify(result.meta.err) : "ok");
         if (result.meta.err && !acceptFailure) {
@@ -112,6 +117,12 @@ export function createLocalChain(evidence) {
         return entry;
       }
       await delay(200);
+    }
+    if (tracked && (await transport.getBlockHeight("confirmed")) > tracked.lastValidBlockHeight) {
+      const { value } = await transport.getSignatureStatuses([signature], {
+        searchTransactionHistory: true,
+      });
+      if (!value[0]) tracked.expired = true;
     }
     throw new Error(`${label}: no local transaction receipt for ${signature}`);
   }
@@ -289,19 +300,25 @@ export function createLocalChain(evidence) {
       multisig: { multisigPda },
       transactionIndex,
     } = proposal;
-    const execute = await squads.instructions.vaultTransactionExecute({
-      connection,
-      multisigPda,
-      transactionIndex,
-      member: signer.publicKey,
-    });
+    proposal.executions ??= {};
+    const tracked = (proposal.executions[suffix] ??= {});
+    if (tracked.receipt?.error === null) return tracked.receipt;
+    const execute = tracked.receipt
+      ? null
+      : await squads.instructions.vaultTransactionExecute({
+          connection,
+          multisigPda,
+          transactionIndex,
+          member: signer.publicKey,
+        });
     return send(
       `${label}.${suffix}`,
       signer,
-      [execute.instruction],
+      execute ? [execute.instruction] : [],
       [],
-      execute.lookupTableAccounts,
+      execute?.lookupTableAccounts ?? [],
       allowError,
+      tracked,
     );
   }
 

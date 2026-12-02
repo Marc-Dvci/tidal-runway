@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import * as rise from "@ellipsis-labs/rise";
-import { asWeb3, connection, forkUrl, local, mainnetUrl, rpc } from "./fork.mjs";
+import { account, asWeb3, connection, forkUrl, local, mainnetUrl, readData, rpc } from "./fork.mjs";
 import { phoenixApi, SOL } from "./market.ts";
 
 export async function connectPhoenix() {
@@ -109,6 +109,17 @@ export async function connectPhoenix() {
       },
       solPosition(state) {
         return state.positions.entries.find(({ key }) => key === BigInt(market.assetId))?.value;
+      },
+      async unsettledFunding(position) {
+        if (!position?.baseLotPosition) return 0n;
+        const raw = await account(exchange.perpAssetMap);
+        assert.equal(raw?.owner, exchange.programId);
+        const asset = rise.decodePerpAssetMap(readData(raw)).metadata.entries.find(({ key }) => key === SOL);
+        assert(asset, "SOL funding accumulator is unavailable");
+        return (
+          -(asset.value.fundingAccumulator.cumulativeFundingRate - position.cumulativeFundingSnapshot) *
+          position.baseLotPosition
+        );
       },
       async refresh({ newBook = false, date } = {}) {
         const accounts = newBook

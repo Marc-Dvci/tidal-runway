@@ -1,8 +1,14 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { marginAtMark, planLock } from "../../engine/planner.ts";
-import type { LockDecision, LockInput, LockPlan, MarketParameters } from "../../engine/planner.ts";
+import {
+  marginAtMark,
+  paydayDelivery,
+  planLock,
+  smallerPlan,
+  upsideThreshold,
+} from "../../engine/planner.ts";
+import type { LockDecision, LockInput, MarketParameters } from "../../engine/planner.ts";
 import type { inspectVault } from "../../chain/vault.ts";
 import "./style.css";
 
@@ -15,8 +21,9 @@ type WalletState = {
   vaultSolLamports: string;
   positionAuthority?: string;
   accruedFundingQuoteLots?: string;
+  unsettledFundingQuoteLots?: string;
 };
-type Receipt = { label: string; signature: string; slot: number; error: unknown; logs: string[] };
+type Receipt = { label: string; signature: string; slot?: number; error: unknown; logs?: string[] };
 type Result = {
   receipt: Receipt;
   result: WalletState;
@@ -24,8 +31,16 @@ type Result = {
   netDeliveredUsd?: number;
   usdcToVault?: number;
   realizedQuoteChange?: number;
+  immediateCredit?: boolean;
 };
-type Plan = { input: LockInput; market: MarketParameters; decision: LockDecision };
+type Plan = {
+  input: LockInput;
+  market: MarketParameters;
+  decision: LockDecision;
+  alternative?: ReturnType<typeof smallerPlan>;
+  source?: SnapshotSource;
+};
+type SnapshotSource = { capturedAt: string; maxPerTraderSol?: number; globalSolHeadroom?: number };
 type Team = { address: string; vault: string; threshold: number; members: string[] };
 type Run = {
   actions: Record<string, Result>;
@@ -37,18 +52,31 @@ type ForkView = {
   available?: boolean;
   evidence?: Run;
   plan?: Plan;
-  pending?: { action: string; approved: number[]; threshold: number };
+  pending?: {
+    action: string;
+    approved: number[];
+    threshold: number;
+    recovering?: boolean;
+    amountUsd?: number;
+    transactionIndex?: string;
+    orderFloor?: number;
+    closeLimit?: number;
+    minimumVaultUsd?: number;
+  };
   error?: string;
 };
 type Screen = "Overview" | "Connect" | "Plan lock" | "Paydays" | "Verify";
 
 const runs = import.meta.glob<Run>("../../runs/*.json", { eager: true, import: "default" });
 const replay = Object.entries(runs).sort(([a], [b]) => b.localeCompare(a))[0]?.[1];
-const snapshots = import.meta.glob<{ market: MarketParameters }>("../../data/phoenix-sol-*.json", {
-  eager: true,
-  import: "default",
-});
-const snapshot = Object.entries(snapshots).sort(([a], [b]) => b.localeCompare(a))[0]?.[1]?.market;
+const snapshots = import.meta.glob<{ market: MarketParameters } & SnapshotSource>(
+  "../../data/phoenix-sol-*.json",
+  {
+    eager: true,
+    import: "default",
+  },
+);
+const snapshot = Object.entries(snapshots).sort(([a], [b]) => b.localeCompare(a))[0]?.[1];
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -68,15 +96,26 @@ const when = (date: string) =>
   });
 const phoenixMark = "https://perp-api.phoenix.trade/v1/market/SOL/stats/latest";
 
-function Chart({ plan, mark, entry }: { plan: LockPlan; mark: number; entry: number }) {
+function Chart({
+  monthlyBurn,
+  shortSol,
+  collateralSol,
+  mark,
+  entry,
+}: {
+  monthlyBurn: number;
+  shortSol: number;
+  collateralSol: number;
+  mark: number;
+  entry: number;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [picked, setPicked] = useState<number>();
-  const selected = picked ?? mark;
   const low = Math.max(1, Math.floor(entry * 0.35));
   const high = Math.ceil(Math.max(mark * 1.15, entry * 1.8));
+  const selected = Math.min(high, Math.max(low, picked ?? mark));
   const runway = (price: number, hedge: boolean) =>
-    (plan.collateralSol * price + (hedge ? plan.shortSol * (entry - price) : 0)) /
-    (plan.requestedUsd / plan.paydays.length);
+    Math.max(0, (collateralSol * price + (hedge ? shortSol * (entry - price) : 0)) / monthlyBurn);
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
@@ -138,7 +177,7 @@ function Chart({ plan, mark, entry }: { plan: LockPlan; mark: number; entry: num
     observer.observe(canvas);
     draw();
     return () => observer.disconnect();
-  }, [plan, selected, entry, low, high]);
+  }, [monthlyBurn, shortSol, collateralSol, selected, entry, low, high]);
   return (
     <section className="chart" aria-labelledby="chart-heading">
       <div className="section-heading">
@@ -177,46 +216,98 @@ function Chart({ plan, mark, entry }: { plan: LockPlan; mark: number; entry: num
 }
 
 function App() {
-  const [screen, setScreen] = useState<Screen>("Overview");
+  const [receiptFocus, setReceiptFocus] = useState(
+    () => /^#receipt-([A-Za-z0-9]+)$/.exec(window.location.hash)?.[1],
+  );
+  const [screen, setScreen] = useState<Screen>(() => (receiptFocus ? "Verify" : "Overview"));
   const [mode, setMode] = useState<"replay" | "fork">("replay");
   const [fork, setFork] = useState<ForkView>({});
   const [inspection, setInspection] = useState<Awaited<ReturnType<typeof inspectVault>>>();
   const [inspecting, setInspecting] = useState(false);
   const [inspectionError, setInspectionError] = useState("");
-  const [live, setLive] = useState<number>();
+  const [live, setLive] = useState<{ mark: number; index: number; time: number }>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [member, setMember] = useState(0);
   const [delegate, setDelegate] = useState(-1);
   const [preview, setPreview] = useState<LockDecision>();
+  const [alternative, setAlternative] = useState<ReturnType<typeof smallerPlan>>(null);
+  const [scenarioShift, setScenarioShift] = useState(-25);
+  const [scenarioFunding, setScenarioFunding] = useState(0);
+  const [previewSource, setPreviewSource] = useState("");
+  const burnField = useRef<HTMLInputElement>(null);
   const run = mode === "fork" ? fork.evidence : replay;
   const team = run?.states.multisig;
   const configured = run?.plan;
   const plan = configured?.decision.status === "ready" ? configured.decision : undefined;
   const opened = run?.actions.lock;
-  const mark = live ?? configured?.market.mark ?? snapshot?.mark ?? 0;
+  const market = configured?.market ?? snapshot?.market;
+  const mark = live?.mark ?? market?.mark ?? 0;
+  const index = live?.index ?? market?.index ?? 0;
   const stages = run ? Object.values(run.actions) : [];
   const pending = mode === "fork" ? fork.pending : undefined;
   const [stage, setStage] = useState(0);
   const current = mode === "fork" ? stages.at(-1) : (stages[stage] ?? opened);
-  const market = configured?.market ?? snapshot;
-  const source = live ? "Phoenix live mark" : "Recorded Phoenix mark";
+  const captureDate = configured?.source?.capturedAt ?? snapshot?.capturedAt;
+  const source = live
+    ? "Phoenix live mark"
+    : `Recorded Phoenix mark${captureDate ? ` · ${when(captureDate)}` : ""}`;
   const entry = opened?.entryPrice ?? plan?.executionPrice;
-  const activeLots = Math.abs(Number(current?.result.baseLots ?? 0));
+  const activeLots = Math.max(0, -Number(current?.result.baseLots ?? 0));
+  const shortSol = activeLots / 10 ** (market?.baseLotDecimals ?? 2);
+  const spotSol = Number(current?.result.nativeSolLamports ?? 0) / 1e9;
+  const closedPosition = Boolean(opened && current && !activeLots && !spotSol);
+  const quoteCollateral = Number(current?.result.quoteCollateral ?? 0) / 1e6;
+  const unsettledFunding =
+    current?.result.unsettledFundingQuoteLots === undefined
+      ? undefined
+      : Number(current.result.unsettledFundingQuoteLots) / 1e6;
+  const leverage = market?.leverageTiers.find(({ maxLots }) => activeLots <= maxLots)?.leverage;
   const markMargin =
-    plan && market && entry && current
+    activeLots && market && entry && leverage
       ? marginAtMark({
-          shortSol: activeLots / 10 ** market.baseLotDecimals,
-          spotSol: Number(current.result.nativeSolLamports) / 1e9,
+          shortSol,
+          spotSol,
           entryPrice: entry,
           mark,
-          index: mark,
-          quoteCollateral: Number(current.result.quoteCollateral) / 1e6,
-          funding: 0,
+          index,
+          quoteCollateral,
+          funding: unsettledFunding ?? 0,
           spotWeight: market.spotWeight,
           positivePnlFactor: market.positivePnlFactor,
-          leverage: plan.leverage,
+          leverage,
           maintenanceFactor: market.maintenanceFactor,
+        })
+      : undefined;
+  const threshold =
+    markMargin && market && entry && leverage
+      ? upsideThreshold({
+          shortSol,
+          spotSol,
+          entryPrice: entry,
+          quoteCollateral: quoteCollateral + (unsettledFunding ?? 0),
+          spotWeight: market.spotWeight,
+          indexToMark: index / mark,
+          maintenanceFactor: market.maintenanceFactor,
+          leverage,
+        })
+      : null;
+  const firstPayday = run?.actions["payday-1"];
+  const latestPayday = plan?.paydays.findLast(({ number }) => run?.actions[`payday-${number}`]);
+  const latestSettlement = latestPayday && run?.actions[`payday-${latestPayday.number}`];
+  const target = configured?.input.monthlyBurn ?? 0;
+  const scenarioPayday = plan?.paydays[0];
+  const scenarioPrice = entry ? entry * (1 + scenarioShift / 100) : 0;
+  const scenario =
+    scenarioPayday && market && entry
+      ? paydayDelivery({
+          closeSol: scenarioPayday.closeLots / 10 ** market.baseLotDecimals,
+          sellSol: scenarioPayday.sellSol,
+          entryPrice: entry,
+          closePrice: scenarioPrice,
+          spotPrice: scenarioPrice,
+          realizedFunding: -scenarioFunding,
+          fees: 0,
         })
       : undefined;
 
@@ -230,9 +321,11 @@ function App() {
           active &&
           response.ok &&
           data.mark_price > 0 &&
+          data.oracle_price > 0 &&
+          Date.now() - Number(data.timestamp_ms) >= -5_000 &&
           Date.now() - Number(data.timestamp_ms) < 120_000
         ) {
-          setLive(data.mark_price);
+          setLive({ mark: data.mark_price, index: data.oracle_price, time: Number(data.timestamp_ms) });
         } else if (active) setLive(undefined);
       } catch {
         if (active) setLive(undefined);
@@ -258,6 +351,17 @@ function App() {
     setMessage("");
     setScreen(next);
   }
+
+  function showReceipt(signature: string) {
+    setReceiptFocus(signature);
+    window.history.replaceState(null, "", `#receipt-${signature}`);
+    navigate("Verify");
+  }
+
+  useEffect(() => {
+    if (screen === "Verify" && receiptFocus)
+      document.getElementById(`receipt-${receiptFocus}`)?.scrollIntoView({ block: "start" });
+  }, [screen, receiptFocus]);
 
   async function post(path: string, data?: object) {
     setBusy(true);
@@ -314,10 +418,45 @@ function App() {
     };
     if (mode === "fork") {
       const result = await post("plan", input);
-      if (result?.plan) setPreview(result.plan.decision);
+      if (result?.plan) {
+        setPreview(result.plan.decision);
+        setAlternative(result.plan.alternative ?? null);
+        setPreviewSource(
+          `Fork quote · ${when(result.plan.source.capturedAt)} · ${result.plan.market.fundingSamples.length} × 7 days of funding`,
+        );
+      }
     } else if (market) {
-      setPreview(
-        planLock({ ...input, startAt: new Date().toISOString(), vaultSol: 100_000, vaultUsdc: 2000 }, market),
+      const request = {
+        ...input,
+        startAt: new Date().toISOString(),
+        vaultSol: inspection?.sol ?? 100_000,
+        vaultUsdc: inspection?.usdc ?? 2000,
+      };
+      const limits = configured?.source ?? snapshot;
+      const priced = {
+        ...market,
+        fundingSamples: input.months === configured?.input.months ? market.fundingSamples : [],
+        nativeSolCap: inspection
+          ? Math.max(
+              0,
+              Math.min(
+                limits?.globalSolHeadroom ?? market.nativeSolCap,
+                (limits?.maxPerTraderSol ?? market.nativeSolCap) - inspection.creditedSol,
+              ),
+            )
+          : market.nativeSolCap,
+      };
+      const decision = planLock(request, priced);
+      setPreview(decision);
+      setAlternative(
+        decision.status === "refused" &&
+          ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason)
+          ? smallerPlan(request, priced)
+          : null,
+      );
+      const date = run?.plan?.source?.capturedAt ?? snapshot?.capturedAt;
+      setPreviewSource(
+        `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot · ${priced.fundingSamples.length} × 7 days of funding`,
       );
     }
   }
@@ -373,6 +512,16 @@ function App() {
             <div>
               <p className="eyebrow">SQUADS PROPOSAL</p>
               <h2>{label(pending.action)}</h2>
+              {pending.amountUsd !== undefined && <p>{usd(pending.amountUsd)} requested from Phoenix</p>}
+              {pending.transactionIndex && <p>Vault transaction {pending.transactionIndex}</p>}
+              {pending.orderFloor !== undefined && <p>Minimum short fill price {usd(pending.orderFloor)}</p>}
+              {pending.closeLimit !== undefined && pending.minimumVaultUsd !== undefined && (
+                <p>
+                  Maximum close price {usd(pending.closeLimit)} · Minimum vault cash{" "}
+                  {usd(pending.minimumVaultUsd)}
+                </p>
+              )}
+              {pending.recovering && <p>Resume checking the existing transaction receipt.</p>}
             </div>
             <p>
               <strong>
@@ -405,7 +554,7 @@ function App() {
               disabled={busy || pending.approved.length < pending.threshold}
               onClick={() => {
                 void post("execute").then((view) => {
-                  if (view) setScreen(pending.action === "payday" ? "Paydays" : "Overview");
+                  if (view) setScreen(pending.action.startsWith("payday") ? "Paydays" : "Overview");
                 });
               }}
             >
@@ -442,10 +591,48 @@ function App() {
                   <div>
                     <span>SOL mark</span>
                     <strong>{usd(mark)}</strong>
-                    <small>{source}</small>
+                    <small>
+                      {source}
+                      {live ? ` · ${new Date(live.time).toISOString().slice(11, 16)} UTC` : ""}
+                    </small>
                   </div>
                 </div>
-                <Chart plan={plan} entry={entry} mark={mark} />
+                {firstPayday && opened && mode === "replay" && (
+                  <section className="proof-bar" aria-label="Recorded outcome">
+                    <span>
+                      <strong>{team?.threshold} approvals</strong> opened the hedge.
+                    </span>
+                    <span>
+                      <strong>{usd(firstPayday.usdcToVault ?? 0)}</strong> reached the vault on payday.
+                    </span>
+                    <button className="text-button" onClick={() => showReceipt(opened.receipt.signature)}>
+                      Lock receipt
+                    </button>
+                    <button
+                      className="text-button"
+                      onClick={() => showReceipt(firstPayday.receipt.signature)}
+                    >
+                      Payday receipt
+                    </button>
+                    <button className="text-button" onClick={() => navigate("Paydays")}>
+                      Stress a payday
+                    </button>
+                  </section>
+                )}
+                {current && activeLots === 0 ? (
+                  <section className="risk">
+                    <h2>Position closed</h2>
+                    <p>{usd(quoteCollateral)} in Phoenix quote collateral at this checkpoint.</p>
+                  </section>
+                ) : (
+                  <Chart
+                    monthlyBurn={target}
+                    shortSol={current ? shortSol : plan.shortSol}
+                    collateralSol={current ? spotSol : plan.collateralSol}
+                    entry={entry}
+                    mark={mark}
+                  />
+                )}
                 {mode === "replay" && stages.length > 1 && (
                   <div className="timeline" aria-label="Recorded checkpoints">
                     {stages.map((row, i) => (
@@ -463,8 +650,11 @@ function App() {
                   <section className="risk">
                     <div className="section-heading">
                       <h2>Phoenix position</h2>
-                      <button className="text-button" onClick={() => navigate("Verify")}>
-                        Verify the vote
+                      <button
+                        className="text-button"
+                        onClick={() => current && showReceipt(current.receipt.signature)}
+                      >
+                        Verify this checkpoint
                       </button>
                     </div>
                     <dl className="detail-grid">
@@ -477,7 +667,11 @@ function App() {
                         <dd>{usd(markMargin.unrealizedUsd)}</dd>
                       </div>
                       <div>
-                        <dt>Effective collateral estimate</dt>
+                        <dt>
+                          {unsettledFunding === undefined
+                            ? "Effective collateral before unsettled funding"
+                            : "Effective collateral with recorded unsettled funding"}
+                        </dt>
                         <dd>{usd(markMargin.effectiveUsd)}</dd>
                       </div>
                       <div>
@@ -489,16 +683,20 @@ function App() {
                         <dd>{usd(Number(current?.result.accruedFundingQuoteLots ?? 0) / 1e6)}</dd>
                       </div>
                       <div>
-                        <dt>Entry upside threshold</dt>
-                        <dd>{plan.upsideThreshold ? usd(plan.upsideThreshold) : "No finite threshold"}</dd>
+                        <dt>Estimated upside threshold at this checkpoint</dt>
+                        <dd>{threshold && threshold > 0 ? usd(threshold) : "No finite upside crossing"}</dd>
                       </div>
-                      {plan.upsideThreshold && (
+                      {threshold !== null && threshold > 0 && (
                         <div>
-                          <dt>Distance to entry threshold</dt>
-                          <dd>{number.format((plan.upsideThreshold / mark - 1) * 100)}%</dd>
+                          <dt>Distance to estimated threshold</dt>
+                          <dd>{number.format((threshold / mark - 1) * 100)}%</dd>
                         </div>
                       )}
                     </dl>
+                    <p className="chart-caption">
+                      SOL index {usd(index)}. The scenario holds the index-to-mark ratio, quote balance and
+                      position size fixed.
+                    </p>
                   </section>
                 )}
               </>
@@ -510,7 +708,7 @@ function App() {
                 </button>
               </section>
             )}
-            {mode === "fork" && opened && !run?.actions.unlock && !pending && (
+            {mode === "fork" && opened && !closedPosition && !pending && (
               <button
                 className="primary"
                 disabled={busy}
@@ -521,7 +719,7 @@ function App() {
                 Propose unlock
               </button>
             )}
-            {mode === "fork" && opened && !run?.actions.unlock && team && (
+            {mode === "fork" && opened && !closedPosition && team && (
               <details className="trade-authority spaced">
                 <summary>Trading authority</summary>
                 <p>
@@ -559,9 +757,9 @@ function App() {
               </details>
             )}
             {mode === "fork" &&
-              run?.actions.unlock &&
-              !run.actions.releaseBuffer &&
-              Number(run.actions.unlock.result.quoteCollateral) > 0 &&
+              closedPosition &&
+              !run?.actions.releaseBuffer &&
+              quoteCollateral > 0 &&
               !pending && (
                 <button
                   className="primary"
@@ -671,7 +869,15 @@ function App() {
             <form className="planner" onSubmit={calculate}>
               <label>
                 Monthly payroll (USD)
-                <input name="burn" type="number" defaultValue="5000" min=".01" step=".01" required />
+                <input
+                  ref={burnField}
+                  name="burn"
+                  type="number"
+                  defaultValue="5000"
+                  min=".01"
+                  step=".01"
+                  required
+                />
               </label>
               <label>
                 Months
@@ -695,6 +901,7 @@ function App() {
             </form>
             {preview && (
               <section className="plan-result" aria-live="polite">
+                <p className="chart-caption">{previewSource}</p>
                 {preview.status === "ready" ? (
                   <>
                     <h2>{usd(preview.contractedUsd)} in projected payroll</h2>
@@ -706,6 +913,10 @@ function App() {
                       <div>
                         <dt>Collateral</dt>
                         <dd>{number.format(preview.collateralSol)} SOL</dd>
+                      </div>
+                      <div>
+                        <dt>Residual SOL exposure</dt>
+                        <dd>{number.format(preview.collateralSol - preview.shortSol)} SOL</dd>
                       </div>
                       <div>
                         <dt>Order floor</dt>
@@ -753,7 +964,30 @@ function App() {
                     )}
                   </>
                 ) : (
-                  <p>{preview.message}</p>
+                  <>
+                    <p>{preview.message}</p>
+                    {alternative && (
+                      <div>
+                        <p>
+                          The captured book supports {usd(alternative.monthlyBurn)} per month at these
+                          settings. That leaves{" "}
+                          {usd(Math.max(0, Number(burnField.current?.value) - alternative.monthlyBurn))} per
+                          month to cover.
+                        </p>
+                        <button
+                          onClick={() => {
+                            const field = burnField.current;
+                            if (field) {
+                              field.value = alternative.monthlyBurn.toFixed(2);
+                              field.form?.requestSubmit();
+                            }
+                          }}
+                        >
+                          Use {usd(alternative.monthlyBurn)} per month
+                        </button>
+                      </div>
+                    )}
+                  </>
                 )}
               </section>
             )}
@@ -763,35 +997,128 @@ function App() {
           <section className="subpage">
             <p className="eyebrow">PAYROLL SCHEDULE</p>
             <h1>Paydays.</h1>
+            {scenario && scenarioPayday && entry && (
+              <section className="scenario" aria-labelledby="scenario-heading">
+                <h2 id="scenario-heading">First payday price scenario</h2>
+                <div className="scenario-controls">
+                  <label>
+                    SOL move{" "}
+                    <strong>
+                      {scenarioShift}% · {usd(scenarioPrice)}
+                    </strong>
+                    <input
+                      type="range"
+                      min="-60"
+                      max="60"
+                      step="5"
+                      value={scenarioShift}
+                      onChange={(event) => setScenarioShift(Number(event.target.value))}
+                    />
+                  </label>
+                  <label>
+                    Funding owed
+                    <select
+                      value={scenarioFunding}
+                      onChange={(event) => setScenarioFunding(Number(event.target.value))}
+                    >
+                      {[0, 25, 100].map((amount) => (
+                        <option value={amount} key={amount}>
+                          {usd(amount)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <dl className="detail-grid">
+                  <div>
+                    <dt>Spot sale to vault</dt>
+                    <dd>{usd(scenario.unhedgedUsd)}</dd>
+                  </div>
+                  <div>
+                    <dt>Phoenix quote change</dt>
+                    <dd>{usd(scenario.realizedPnlUsd - scenarioFunding)}</dd>
+                  </div>
+                  <div>
+                    <dt>Combined value</dt>
+                    <dd>{usd(scenario.deliveredUsd)}</dd>
+                  </div>
+                  <div>
+                    <dt>Vault cash shortfall</dt>
+                    <dd>{usd(Math.max(0, target - scenario.unhedgedUsd))}</dd>
+                  </div>
+                  <div>
+                    <dt>Upfront conversion of same SOL</dt>
+                    <dd>{usd(scenarioPayday.sellSol * entry)}</dd>
+                  </div>
+                </dl>
+                <p className="chart-caption">
+                  Price scenario before trading fees. Spot and perp move together. A separate vote can release
+                  eligible Phoenix gains.
+                </p>
+              </section>
+            )}
             {plan ? (
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    <th scope="col">SOL slice</th>
-                    <th scope="col">Vault USDC</th>
-                    <th scope="col">Net delivery</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {plan.paydays.map((day) => {
-                    const result = run?.actions[`payday-${day.number}`];
-                    return (
-                      <tr key={day.number}>
-                        <th scope="row">{when(day.scheduledAt)}</th>
-                        <td>{number.format(day.sellSol)}</td>
-                        <td>{result?.usdcToVault === undefined ? "Scheduled" : usd(result.usdcToVault)}</td>
-                        <td>
-                          {result?.netDeliveredUsd === undefined ? "Pending" : usd(result.netDeliveredUsd)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+              <div className="table-scroll" tabIndex={0} role="region" aria-label="Recorded payroll schedule">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">SOL slice</th>
+                      <th scope="col">Vault cash</th>
+                      <th scope="col">Phoenix quote change</th>
+                      <th scope="col">Vault shortfall</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {plan.paydays.map((day) => {
+                      const result = run?.actions[`payday-${day.number}`];
+                      const release = run?.actions[`payday-${day.number}-release`];
+                      const cash =
+                        result?.usdcToVault === undefined
+                          ? undefined
+                          : result.usdcToVault + (release?.usdcToVault ?? 0);
+                      return (
+                        <tr key={day.number}>
+                          <th scope="row">{when(day.scheduledAt)}</th>
+                          <td>{number.format(day.sellSol)}</td>
+                          <td>
+                            {cash === undefined ? "Scheduled" : usd(cash)}
+                            {release && !release.immediateCredit && (
+                              <small className="cell-note">No immediate release credit</small>
+                            )}
+                          </td>
+                          <td>
+                            {result?.realizedQuoteChange === undefined
+                              ? "Pending"
+                              : usd(result.realizedQuoteChange)}
+                          </td>
+                          <td>{cash === undefined ? "Pending" : usd(Math.max(0, target - cash))}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             ) : (
               <p>Plan a lock to see the schedule.</p>
             )}
+            {mode === "fork" &&
+              latestPayday &&
+              latestSettlement &&
+              !run?.actions.unlock &&
+              !pending &&
+              (latestSettlement.realizedQuoteChange ?? 0) > 0 &&
+              (latestSettlement.usdcToVault ?? target) < target &&
+              quoteCollateral > (configured?.input.fundingBuffer ?? 0) &&
+              !run?.actions[`payday-${latestPayday.number}-release`] && (
+                <button
+                  className="primary spaced"
+                  disabled={busy}
+                  onClick={() => void post("propose", { action: "payday-release" })}
+                >
+                  Propose payday gain release
+                </button>
+              )}
             {mode === "fork" &&
               opened &&
               !run?.actions.unlock &&
@@ -825,10 +1152,18 @@ function App() {
             )}
             <div className="receipts">
               {run?.transactions.map((row) => (
-                <details key={row.signature}>
+                <details
+                  key={row.signature}
+                  id={`receipt-${row.signature}`}
+                  open={receiptFocus === row.signature || undefined}
+                >
                   <summary>
                     <span>{label(row.label)}</span>
-                    <span>Slot {row.slot.toLocaleString("en-US")}</span>
+                    <span>
+                      {row.slot === undefined
+                        ? "Awaiting receipt"
+                        : `Slot ${row.slot.toLocaleString("en-US")}`}
+                    </span>
                   </summary>
                   <code>{row.signature}</code>
                   {stages
@@ -842,8 +1177,8 @@ function App() {
                           : ` · ${usd(action.usdcToVault)} credited to vault`}
                       </p>
                     ))}
-                  {row.error !== null && <pre>{JSON.stringify(row.error, null, 2)}</pre>}
-                  <pre>{row.logs.filter((log) => log.includes("Program log:")).join("\n")}</pre>
+                  {row.error != null && <pre>{JSON.stringify(row.error, null, 2)}</pre>}
+                  {row.logs && <pre>{row.logs.filter((log) => log.includes("Program log:")).join("\n")}</pre>}
                 </details>
               ))}
             </div>
