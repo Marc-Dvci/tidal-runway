@@ -77,9 +77,9 @@ test("the verified replay exposes the chart, planner, paydays and receipts", asy
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Runway at each SOL price" })).toBeVisible();
   await page.getByRole("button", { name: "Payday receipt", exact: true }).click();
-  await expect(page.locator("details[open]")).toContainText("$9,983.03");
+  await expect(page.locator("details[open]")).toContainText("$9,970.77");
   await page.reload();
-  await expect(page.locator("details[open]")).toContainText("$9,983.03");
+  await expect(page.locator("details[open]")).toContainText("$9,970.77");
   await page.getByRole("button", { name: "Overview", exact: true }).click();
   await page.getByRole("slider", { name: /SOL price/ }).press("ArrowLeft");
   await page.getByRole("button", { name: "Use mark" }).click();
@@ -115,9 +115,12 @@ test("the verified replay exposes the chart, planner, paydays and receipts", asy
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Paydays", exact: true }).click();
   await expect(page.getByRole("heading", { name: "First payday price scenario" })).toBeVisible();
-  await expect(page.getByText("$7,497.67", { exact: true })).toBeVisible();
+  await expect(page.getByText("$7,498.63", { exact: true })).toBeVisible();
+  await expect(page.getByText("Short gain withdrawn to vault", { exact: true })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "$9,998.20" })).toBeVisible();
   await page.getByLabel("Funding owed").selectOption("100");
-  await expect(page.getByText("$9,896.89", { exact: true })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "$100.00" })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "$9,998.20" })).toBeVisible();
   await expect(page.getByRole("table").getByRole("row")).toHaveCount(7);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Verify", exact: true }).click();

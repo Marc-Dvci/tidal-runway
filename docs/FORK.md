@@ -9,6 +9,8 @@ pnpm run:fork
 pnpm verify:fork
 ```
 
+`pnpm run:fork` settles each step within seconds. To settle real Phoenix funding on the position, run `BALLAST_HOLD=funding pnpm run:fork`. The vault then holds the short until Phoenix starts its next hourly funding interval on mainnet before each payday, and the refreshed funding accumulator settles on each close.
+
 In the recorded run, `RegisterTrader` creates the vault-owned trader and `OnboardTraderDelegated` activates it in the lock proposal. The fork setup provisions the vault's Phoenix onboarding permission with Surfpool's `surfnet_setAccount`. It uses the SDK's decoded risk authority, the documented permission PDA and the onboarding bit from the protocol SDK. The permission is test setup. Phoenix's deployed program verifies every instruction and Squads verifies every approval. [Trader onboarding](https://docs.phoenix.trade/sdk/register) · [Surfpool cheatcodes](https://solana.com/developers/docs/tools/surfpool/rpc/cheatcodes)
 
 The demonstration clock uses Surfpool's `absoluteSlotAt` to advance the payday date and follow the current mainnet slot. Each step reads the mark account from mainnet. The demo also refreshes the SOL book and spline accounts before lock and the scheduled closes, and refreshes the Whirlpool pool before each swap. The clock date in a receipt is the team's payday date. The execution market is the mainnet state captured on the day of the run. [Surfpool clock arguments](https://github.com/solana-foundation/surfpool/blob/v1.8.0/crates/sdk/src/cheatcodes/mod.rs)
