@@ -6,12 +6,36 @@ import {
   decodePerpAssetMap,
 } from "@ellipsis-labs/rise";
 import { Connection, PublicKey } from "@solana/web3.js";
-import { fundingReturns } from "../engine/funding.ts";
+import { fundingSamples } from "../engine/funding.ts";
 import type { MarketParameters } from "../engine/planner.ts";
 
 const publicRpc = new Connection("https://api.mainnet-beta.solana.com", "confirmed");
 export const phoenixApi = "https://perp-api.phoenix.trade";
 export const SOL = "SOL";
+
+type Client = ReturnType<typeof createPhoenixClient>;
+type FundingRow = Awaited<
+  ReturnType<ReturnType<Client["api"]["funding"]>["getFundingRateHistory"]>
+>["rates"][number];
+let fundingCache: { at: number; rows: FundingRow[] } | undefined;
+
+/** The last 364 days of hourly funding, read as thirteen 28-day pages and kept for ten minutes. */
+async function fundingHistoryRows(client: Client) {
+  const now = Date.now();
+  if (fundingCache && now - fundingCache.at < 600_000) return fundingCache.rows;
+  const page = 28 * 86_400_000;
+  const rows = new Map<number, FundingRow>();
+  for (let i = 0; i < 13; i += 1) {
+    const result = await client.api.funding().getFundingRateHistory(SOL, {
+      startTime: now - (i + 1) * page,
+      endTime: now - i * page - 1,
+      limit: 1000,
+    });
+    for (const row of result.rates) rows.set(row.timestamp, row);
+  }
+  fundingCache = { at: now, rows: [...rows.values()] };
+  return fundingCache.rows;
+}
 
 export async function fetchMarket(months: number) {
   const client = createPhoenixClient({
@@ -19,28 +43,13 @@ export async function fetchMarket(months: number) {
     exchangeMetadata: { stream: false },
   });
   try {
-    const now = Date.now();
-    const week = 7 * 86_400_000;
-    const funding = client.api.funding();
-    const [snapshot, stats, book, fundingWindows] = await Promise.all([
+    const history = await fundingHistoryRows(client);
+    const [snapshot, stats, book] = await Promise.all([
       client.exchange.ready(),
       client.api.markets().getLatestMarketStats(SOL),
       client.api.orderbook().getOrderbook(SOL),
-      Promise.allSettled(
-        Array.from({ length: 5 }, (_, i) =>
-          funding.getFundingRateHistory(SOL, {
-            startTime: now - (i + 1) * week,
-            endTime: now - i * week - 1,
-            limit: 168,
-          }),
-        ),
-      ),
     ]);
-    const history = new Map(
-      fundingWindows
-        .flatMap((result) => (result.status === "fulfilled" ? result.value.rates : []))
-        .map((row) => [row.timestamp, row] as const),
-    );
+    const fundingHistory = fundingSamples(history, months);
     assert.equal(snapshot.exchange.programId, PHOENIX_PROGRAM_ADDRESS);
     const m = snapshot.markets.find(({ symbol }) => symbol === SOL);
     assert(m, "Phoenix SOL market is absent");
@@ -87,7 +96,7 @@ export async function fetchMarket(months: number) {
         orderFactor: tier.limitOrderRiskFactor / 10_000,
       })),
       bids: book.bids,
-      fundingSamples: fundingReturns([...history.values()], months),
+      fundingSamples: fundingHistory.samples,
     } satisfies MarketParameters;
     return {
       capturedAt: new Date().toISOString(),
@@ -95,7 +104,8 @@ export async function fetchMarket(months: number) {
       bookSlot: book.slot,
       market,
       asks: book.asks,
-      fundingHours: history.size,
+      fundingHours: history.length,
+      fundingMethod: fundingHistory.method,
       maxPerTraderSol: Number(spot.maxPerTraderBalance) / 1e9,
       globalSolHeadroom: Number(spotHeadroom) / 1e9,
     };

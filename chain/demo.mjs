@@ -51,15 +51,18 @@ export async function newDemo(evidence) {
       };
     };
     const plan = async (overrides = {}) => {
-      const { market, ...source } = await fetchMarket(overrides.months ?? 12);
-      const input = {
+      const requested = {
         monthlyBurn: 10_000,
         months: 6,
         collateralRatio: 1,
-        fundingBuffer: 300,
+        fundingBuffer: 500,
         impactBps: 10,
         startAt: new Date().toISOString(),
         ...overrides,
+      };
+      const { market, ...source } = await fetchMarket(requested.months);
+      const input = {
+        ...requested,
         vaultSol: ((await connection.getBalance(multisig.vaultPda)) - 100_000_000) / 1e9,
         vaultUsdc: usd(await vaultUsdc()),
       };
