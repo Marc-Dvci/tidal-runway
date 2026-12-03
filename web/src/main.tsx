@@ -5,6 +5,7 @@ import {
   marginAtMark,
   paydayDelivery,
   planLock,
+  shorterPlan,
   smallerPlan,
   upsideThreshold,
 } from "../../engine/planner.ts";
@@ -38,6 +39,7 @@ type Plan = {
   market: MarketParameters;
   decision: LockDecision;
   alternative?: ReturnType<typeof smallerPlan>;
+  shorter?: ReturnType<typeof shorterPlan>;
   source?: SnapshotSource;
 };
 type SnapshotSource = { capturedAt: string; maxPerTraderSol?: number; globalSolHeadroom?: number };
@@ -232,10 +234,13 @@ function App() {
   const [delegate, setDelegate] = useState(-1);
   const [preview, setPreview] = useState<LockDecision>();
   const [alternative, setAlternative] = useState<ReturnType<typeof smallerPlan>>(null);
+  const [shorter, setShorter] = useState<ReturnType<typeof shorterPlan>>(null);
+  const [requested, setRequested] = useState<{ monthlyBurn: number; months: number }>();
   const [scenarioShift, setScenarioShift] = useState(-25);
   const [scenarioFunding, setScenarioFunding] = useState(0);
   const [previewSource, setPreviewSource] = useState("");
   const burnField = useRef<HTMLInputElement>(null);
+  const monthsField = useRef<HTMLInputElement>(null);
   const run = mode === "fork" ? fork.evidence : replay;
   const team = run?.states.multisig;
   const configured = run?.plan;
@@ -416,11 +421,13 @@ function App() {
       fundingBuffer: Number(form.get("buffer")),
       impactBps: Number(form.get("impact")),
     };
+    setRequested({ monthlyBurn: input.monthlyBurn, months: input.months });
     if (mode === "fork") {
       const result = await post("plan", input);
       if (result?.plan) {
         setPreview(result.plan.decision);
         setAlternative(result.plan.alternative ?? null);
+        setShorter(result.plan.shorter ?? null);
         setPreviewSource(
           `Fork quote · ${when(result.plan.source.capturedAt)} · ${result.plan.market.fundingSamples.length} × 7 days of funding`,
         );
@@ -429,8 +436,8 @@ function App() {
       const request = {
         ...input,
         startAt: new Date().toISOString(),
-        vaultSol: inspection?.sol ?? 100_000,
-        vaultUsdc: inspection?.usdc ?? 2000,
+        vaultSol: inspection?.sol ?? configured?.input.vaultSol ?? 2411,
+        vaultUsdc: inspection?.usdc ?? configured?.input.vaultUsdc ?? 2000,
       };
       const limits = configured?.source ?? snapshot;
       const priced = {
@@ -447,13 +454,12 @@ function App() {
           : market.nativeSolCap,
       };
       const decision = planLock(request, priced);
-      setPreview(decision);
-      setAlternative(
+      const capacity =
         decision.status === "refused" &&
-          ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason)
-          ? smallerPlan(request, priced)
-          : null,
-      );
+        ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason);
+      setPreview(decision);
+      setAlternative(capacity ? smallerPlan(request, priced) : null);
+      setShorter(capacity ? shorterPlan(request, priced) : null);
       const date = run?.plan?.source?.capturedAt ?? snapshot?.capturedAt;
       setPreviewSource(
         `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot · ${priced.fundingSamples.length} × 7 days of funding`,
@@ -873,7 +879,7 @@ function App() {
                   ref={burnField}
                   name="burn"
                   type="number"
-                  defaultValue="5000"
+                  defaultValue="10000"
                   min=".01"
                   step=".01"
                   required
@@ -881,7 +887,15 @@ function App() {
               </label>
               <label>
                 Months
-                <input name="months" type="number" defaultValue="12" min="1" max="24" required />
+                <input
+                  ref={monthsField}
+                  name="months"
+                  type="number"
+                  defaultValue="6"
+                  min="1"
+                  max="24"
+                  required
+                />
               </label>
               <label>
                 SOL collateral ratio
@@ -966,25 +980,47 @@ function App() {
                 ) : (
                   <>
                     <p>{preview.message}</p>
-                    {alternative && (
-                      <div>
-                        <p>
-                          The captured book supports {usd(alternative.monthlyBurn)} per month at these
-                          settings. That leaves{" "}
-                          {usd(Math.max(0, Number(burnField.current?.value) - alternative.monthlyBurn))} per
-                          month to cover.
-                        </p>
-                        <button
-                          onClick={() => {
-                            const field = burnField.current;
-                            if (field) {
-                              field.value = alternative.monthlyBurn.toFixed(2);
-                              field.form?.requestSubmit();
-                            }
-                          }}
-                        >
-                          Use {usd(alternative.monthlyBurn)} per month
-                        </button>
+                    {(alternative || shorter) && requested && (
+                      <div className="alternatives">
+                        {shorter && (
+                          <div>
+                            <p>
+                              Keep {usd(requested.monthlyBurn)} per month and lock the next{" "}
+                              {shorter.months === 1 ? "month" : `${shorter.months} months`}.
+                            </p>
+                            <button
+                              onClick={() => {
+                                const field = monthsField.current;
+                                if (field) {
+                                  field.value = String(shorter.months);
+                                  field.form?.requestSubmit();
+                                }
+                              }}
+                            >
+                              Use {shorter.months} {shorter.months === 1 ? "month" : "months"}
+                            </button>
+                          </div>
+                        )}
+                        {alternative && (
+                          <div>
+                            <p>
+                              Keep {requested.months} months at {usd(alternative.monthlyBurn)} per month. That
+                              leaves {usd(Math.max(0, requested.monthlyBurn - alternative.monthlyBurn))} per
+                              month to cover.
+                            </p>
+                            <button
+                              onClick={() => {
+                                const field = burnField.current;
+                                if (field) {
+                                  field.value = alternative.monthlyBurn.toFixed(2);
+                                  field.form?.requestSubmit();
+                                }
+                              }}
+                            >
+                              Use {usd(alternative.monthlyBurn)} per month
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </>

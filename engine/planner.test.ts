@@ -1,9 +1,32 @@
 import fc from "fast-check";
 import { expect, test } from "vitest";
 import { fixture, scoreCases } from "./cases/check.ts";
-import { marginAtMark, paydayDelivery, planLock, smallerPlan, upsideThreshold } from "./planner.ts";
+import {
+  marginAtMark,
+  paydayDelivery,
+  planLock,
+  shorterPlan,
+  smallerPlan,
+  upsideThreshold,
+} from "./planner.ts";
 
 scoreCases("core");
+
+test("keeps the monthly payroll and offers the longest tenor that fits capacity", () => {
+  const input = { ...fixture.input, vaultUsdc: 0, fundingBuffer: 0, monthlyBurn: 100 };
+  const market = { ...fixture.market, nativeSolCap: 6 };
+  expect(planLock(input, market)).toMatchObject({ status: "refused", reason: "spot-cap" });
+  const alternative = shorterPlan(input, market);
+  expect(alternative?.months).toBeLessThan(input.months);
+  expect(alternative?.decision.collateralSol).toBeLessThanOrEqual(6);
+  expect(alternative?.decision.requestedUsd).toBe(100 * alternative!.months);
+  expect(planLock({ ...input, months: alternative!.months + 1 }, market).status).toBe("refused");
+});
+
+test("provides no shorter tenor when one month exceeds capacity", () => {
+  const input = { ...fixture.input, vaultUsdc: 0, fundingBuffer: 0, monthlyBurn: 1200 };
+  expect(shorterPlan(input, { ...fixture.market, nativeSolCap: 6 })).toBeNull();
+});
 
 test("suggests a smaller quoted plan at the same tenor and order tolerance", () => {
   const input = { ...fixture.input, vaultUsdc: 0, fundingBuffer: 0, monthlyBurn: 1200 };

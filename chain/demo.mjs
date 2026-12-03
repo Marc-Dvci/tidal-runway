@@ -10,12 +10,14 @@ import { createLocalChain, account, connection, forkUrl, fund, local, readData, 
 import { buildSpotSale } from "./jupiter.mjs";
 import { connectPhoenix } from "./phoenix.mjs";
 import { fetchMarket } from "./market.ts";
-import { planLock, smallerPlan } from "../engine/planner.ts";
+import { planLock, shorterPlan, smallerPlan } from "../engine/planner.ts";
 import { eligibleGainRelease } from "../engine/payday.ts";
 
 const lamports = (sol) => BigInt(Math.round(sol * 1e9));
 const usd = (quoteLots) => Number(quoteLots) / 1e6;
 const starterUsdc = 2_000_000_000;
+/** The median SOL balance (2,410.97) of the default vaults in data/census-2026-12-01.json. */
+export const teamSol = 2_411;
 
 export async function newDemo(evidence) {
   await local("surfnet_getStreamedAccounts");
@@ -26,7 +28,7 @@ export async function newDemo(evidence) {
     await phoenix.refresh({ date: evidence.startedAt });
     const members = Array.from({ length: 5 }, () => Keypair.generate());
     for (const member of members) await fund(member.publicKey, 20_000_000_000);
-    const multisig = await chain.createMultisig(members, 100_000 * 1e9);
+    const multisig = await chain.createMultisig(members, teamSol * 1e9);
     const vault = toAddress(multisig.vaultPda);
     await local("surfnet_setTokenAccount", [vault, USDC_MINT_ADDRESS, { amount: starterUsdc }, null]);
     const trader = await phoenix.trader(vault);
@@ -51,8 +53,8 @@ export async function newDemo(evidence) {
     const plan = async (overrides = {}) => {
       const { market, ...source } = await fetchMarket(overrides.months ?? 12);
       const input = {
-        monthlyBurn: 5_000,
-        months: 12,
+        monthlyBurn: 10_000,
+        months: 6,
         collateralRatio: 1,
         fundingBuffer: 300,
         impactBps: 10,
@@ -62,12 +64,12 @@ export async function newDemo(evidence) {
         vaultUsdc: usd(await vaultUsdc()),
       };
       const decision = planLock(input, market);
-      const alternative =
+      const capacity =
         decision.status === "refused" &&
-        ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason)
-          ? smallerPlan(input, market)
-          : null;
-      return { input, market, source, decision, alternative };
+        ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason);
+      const alternative = capacity ? smallerPlan(input, market) : null;
+      const shorter = capacity ? shorterPlan(input, market) : null;
+      return { input, market, source, decision, alternative, shorter };
     };
     const proposeLock = async (planned) => {
       const { decision } = planned;

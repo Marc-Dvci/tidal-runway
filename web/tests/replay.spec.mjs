@@ -77,9 +77,9 @@ test("the verified replay exposes the chart, planner, paydays and receipts", asy
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Runway at each SOL price" })).toBeVisible();
   await page.getByRole("button", { name: "Payday receipt", exact: true }).click();
-  await expect(page.locator("details[open]")).toContainText("$4,994.79");
+  await expect(page.locator("details[open]")).toContainText("$9,986.26");
   await page.reload();
-  await expect(page.locator("details[open]")).toContainText("$4,994.79");
+  await expect(page.locator("details[open]")).toContainText("$9,986.26");
   await page.getByRole("button", { name: "Overview", exact: true }).click();
   await page.getByRole("slider", { name: /SOL price/ }).press("ArrowLeft");
   await page.getByRole("button", { name: "Use mark" }).click();
@@ -96,20 +96,29 @@ test("the verified replay exposes the chart, planner, paydays and receipts", asy
   await page.getByRole("button", { name: "Plan lock", exact: true }).click();
   await page.getByRole("button", { name: "Calculate lock" }).click();
   await expect(page.getByRole("heading", { name: /in projected payroll/ })).toBeVisible();
-  await page.getByLabel("Monthly payroll (USD)").fill("150000");
+  await page.getByLabel("Months").fill("12");
   await page.getByRole("button", { name: "Calculate lock" }).click();
   await expect(
     page.getByText("The requested deposit exceeds Phoenix's available SOL collateral capacity."),
   ).toBeVisible();
+  await expect(page.getByText("Keep $10,000.00 per month and lock the next 6 months.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Use \$/ })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole("button", { name: "Use 6 months" }).click();
+  await expect(page.getByRole("heading", { name: /in projected payroll/ })).toBeVisible();
+  await page.getByLabel("Monthly payroll (USD)").fill("150000");
+  await page.getByRole("button", { name: "Calculate lock" }).click();
+  await expect(page.getByText("The vault needs more SOL for this lock.")).toBeVisible();
   await page.getByRole("button", { name: /^Use \$/ }).click();
   await expect(page.getByRole("heading", { name: /in projected payroll/ })).toBeVisible();
+  await expect(page.getByLabel("Months")).toHaveValue("6");
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Paydays", exact: true }).click();
   await expect(page.getByRole("heading", { name: "First payday price scenario" })).toBeVisible();
-  await expect(page.getByText("$3,748.80", { exact: true })).toBeVisible();
+  await expect(page.getByText("$7,499.89", { exact: true })).toBeVisible();
   await page.getByLabel("Funding owed").selectOption("100");
-  await expect(page.getByText("$4,898.40", { exact: true })).toBeVisible();
-  await expect(page.getByRole("table").getByRole("row")).toHaveCount(13);
+  await expect(page.getByText("$9,899.91", { exact: true })).toBeVisible();
+  await expect(page.getByRole("table").getByRole("row")).toHaveCount(7);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Verify", exact: true }).click();
   await page.getByText("lock execute", { exact: true }).click();

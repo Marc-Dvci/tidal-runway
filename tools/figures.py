@@ -22,12 +22,13 @@ def backtest_figure():
     dates = [mdates.datestr2num(row["date"]) for row in rows]
     fig, axis = plt.subplots(figsize=(10.4, 5.2), layout="constrained")
     for key, name, color, weight in [
-        ("unhedged", "Unhedged", GREY, 1.35),
-        ("capped", "1,000 SOL collateral cap", SEA, 1.7),
-        ("matched", "Full 12-month hedge scenario", AMBER, 2.0),
+        ("unhedged", "Unhedged SOL", GREY, 1.5),
+        ("capped", "Six-month rolling lock", AMBER, 2.0),
     ]:
         axis.plot(dates, [row[key] for row in rows], label=name, color=color, lw=weight)
-    axis.set_title("Treasury runway at observed SOL closes", loc="left", fontsize=17, color=NAVY, pad=15)
+    axis.set_title(
+        "Runway of 2,411 SOL paying $10,000 a month", loc="left", fontsize=17, color=NAVY, pad=15
+    )
     axis.set_ylabel("Months of payroll")
     axis.set_xlim(dates[0], dates[-1])
     axis.xaxis.set_major_locator(mdates.MonthLocator(interval=4))

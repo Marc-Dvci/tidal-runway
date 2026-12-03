@@ -235,6 +235,15 @@ export function smallerPlan(input: LockInput, market: MarketParameters) {
   return { monthlyBurn, decision };
 }
 
+/** The longest tenor that keeps the requested monthly payroll. */
+export function shorterPlan(input: LockInput, market: MarketParameters) {
+  for (let months = input.months - 1; months >= 1; months -= 1) {
+    const decision = planLock({ ...input, months }, market);
+    if (decision.status === "ready") return { months, decision };
+  }
+  return null;
+}
+
 export function planLock(input: LockInput, market: MarketParameters): LockDecision {
   if (!validInput(input)) return refuse("input");
   const requestedUsd = new Decimal(input.monthlyBurn).times(input.months);

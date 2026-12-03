@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 
 export function simulate(
   rows,
-  { monthlyBurn = 150_000, initialSol = 100_000, months = 12, capSol = 1_000 } = {},
+  { monthlyBurn = 10_000, initialSol = 2_411, months = 6, capSol = 1_000 } = {},
 ) {
   assert(rows.length && monthlyBurn > 0 && initialSol > 0 && months >= 1 && capSol > 0);
   const perpFee = 0.00035;
