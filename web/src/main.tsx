@@ -44,9 +44,14 @@ type Plan = {
 };
 type SnapshotSource = { capturedAt: string; maxPerTraderSol?: number; globalSolHeadroom?: number };
 type Team = { address: string; vault: string; threshold: number; members: string[] };
+type TraderRecord = {
+  positions?: {
+    entries: { value: { baseLotPosition: string; cumulativeFundingSnapshot: string } }[];
+  };
+};
 type Run = {
   actions: Record<string, Result>;
-  states: { multisig: Team };
+  states: { multisig: Team } & Record<string, TraderRecord | undefined>;
   transactions: Receipt[];
   plan?: Plan;
 };
@@ -97,6 +102,14 @@ const when = (date: string) =>
     timeZone: "UTC",
   });
 const phoenixMark = "https://perp-api.phoenix.trade/v1/market/SOL/stats/latest";
+/** Funding a payday settled: the change in the position's funding snapshot times the position before it. */
+function settledFunding(run: Run | undefined, label: string) {
+  const before = run?.states[`${label}-before`]?.positions?.entries[0]?.value;
+  const after = run?.states[label]?.positions?.entries[0]?.value;
+  if (!before || !after) return undefined;
+  const change = BigInt(after.cumulativeFundingSnapshot) - BigInt(before.cumulativeFundingSnapshot);
+  return Number(-change * BigInt(before.baseLotPosition)) / 1e6;
+}
 const fundingLabel = (count: number) => (count ? ` · ${count} historical funding windows` : "");
 const limitLabel = (source?: SnapshotSource) =>
   source?.maxPerTraderSol
@@ -1126,6 +1139,7 @@ function App() {
                       <th scope="col">SOL slice</th>
                       <th scope="col">Vault cash</th>
                       <th scope="col">Phoenix quote change</th>
+                      <th scope="col">Funding settled</th>
                       <th scope="col">Vault shortfall</th>
                     </tr>
                   </thead>
@@ -1151,6 +1165,11 @@ function App() {
                             {result?.realizedQuoteChange === undefined
                               ? "Pending"
                               : usd(result.realizedQuoteChange)}
+                          </td>
+                          <td>
+                            {settledFunding(run, `payday-${day.number}`) === undefined
+                              ? "Pending"
+                              : usd(settledFunding(run, `payday-${day.number}`)!)}
                           </td>
                           <td>{cash === undefined ? "Pending" : usd(Math.max(0, target - cash))}</td>
                         </tr>
