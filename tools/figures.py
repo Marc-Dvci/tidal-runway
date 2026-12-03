@@ -23,7 +23,8 @@ def backtest_figure():
     fig, axis = plt.subplots(figsize=(10.4, 5.2), layout="constrained")
     for key, name, color, weight in [
         ("unhedged", "Unhedged SOL", GREY, 1.5),
-        ("capped", "Six-month rolling lock", AMBER, 2.0),
+        ("converted", "Six months converted to USDC upfront", SEA, 1.6),
+        ("locked", "Six-month Phoenix lock", AMBER, 2.0),
     ]:
         axis.plot(dates, [row[key] for row in rows], label=name, color=color, lw=weight)
     axis.set_title(
