@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 
 export function simulate(
   rows,
-  { monthlyBurn = 10_000, initialSol = 2_411, months = 6, capSol = 1_000 } = {},
+  { monthlyBurn = 10_000, initialSol = 2_411, months = 6, capSol = 1_000, usdcRate = 0 } = {},
 ) {
   assert(rows.length && monthlyBurn > 0 && initialSol > 0 && months >= 1 && capSol > 0);
   const perpFee = 0.00035;
@@ -38,7 +38,10 @@ export function simulate(
     }
     locked.lots = locked.lots.filter((lot) => lot.sol > 1e-10);
   }
+  // Idle dollars earn `usdcRate` a year in both policies.
+  const interest = (balance) => (balance > 0 ? (balance * usdcRate) / 365 : 0);
   function convertedDay({ close: price }, index, monthly) {
+    if (index > 0) converted.usdc += interest(converted.usdc);
     if (monthly && index > 0) converted.usdc -= monthlyBurn;
     if ((monthly || !index) && converted.usdc < lockedUsd)
       sellSpot(converted, lockedUsd - converted.usdc, price, "usdc");
@@ -48,7 +51,7 @@ export function simulate(
   function lockedDay({ close: price, rate }, index, monthly) {
     const funding = exposure() * price * rate;
     locked.funding += funding;
-    locked.cash += funding;
+    locked.cash += funding + (index > 0 ? interest(locked.cash) : 0);
     if (monthly && index > 0) {
       // Each payday closes the oldest lots that locked one month of payroll.
       closeLots(Infinity, monthlyBurn, price);
@@ -81,7 +84,7 @@ export function simulate(
     };
   });
   return {
-    assumptions: { monthlyBurn, initialSol, months, capSol, perpFee, spotCost },
+    assumptions: { monthlyBurn, initialSol, months, capSol, perpFee, spotCost, usdcRate },
     openingDayHigh: rows[0].high,
     openingDayClose: rows[0].close,
     terminal: series.at(-1),
@@ -118,6 +121,7 @@ export function windowSensitivity(rows) {
   return {
     windows,
     phoenixFunding: { from: phoenix[0].date, days: phoenix.length, terminal, funding, costs },
+    withUsdcInterest: { usdcRate: 0.04, terminal: simulate(rows, { usdcRate: 0.04 }).terminal },
   };
 }
 
