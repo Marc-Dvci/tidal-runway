@@ -54,7 +54,7 @@ The recorded vault locked six months of payroll with a $500 USDC buffer. It post
 
 A team can also lock six months of payroll by selling SOL for USDC today. Before trading costs, both choices protect the same dollars. Each payday the hedge delivers the entry value of its slice before costs, so the replay's first-payday scenario shows $9,996.89 for the hedge and for an upfront sale at every SOL price. The hedge keeps the SOL in a trader account the vault owns and collects the funding that longs pay shorts.
 
-In the last 364 days of Phoenix funding, 103 of the 182 six-month windows paid this short. Net funding ranged from a $443.80 cost at the 5th percentile to $1,513.06 of income at the 95th, and the $500 buffer covers that cost. Over 681 daily SOL closes from 19 January 2025, renewing the six-month lock on each payday ended with 7.86 months of payroll, an upfront sale of the same payroll with 7.57 months and the unhedged treasury with 3.30. [Historical comparison](docs/EVIDENCE.md#historical-comparison)
+In the last 364 days of Phoenix funding, 103 of the 182 overlapping six-month windows paid this short. Net funding ranged from a $443.80 cost at the 5th percentile to $1,513.06 of income at the 95th, and the $500 buffer covers that cost. Over 681 daily SOL closes from 19 January 2025, renewing the six-month lock on each payday ended with 7.86 months of payroll, an upfront sale of the same payroll with 7.57 months and the unhedged treasury with 3.30. With 4% a year of interest on the upfront sale's idle USDC, the two locking choices end level. Tidal Runway matches that outcome while the SOL stays in a trader account the vault controls, ready to return with one unlock vote. [Historical comparison](docs/EVIDENCE.md#historical-comparison)
 
 Every transaction in the recorded run executed against the deployed mainnet programs on a local fork of mainnet.
 
@@ -78,7 +78,7 @@ pnpm coverage
 pnpm check:evidence
 ```
 
-The engine suite passes 87 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
+The engine suite passes 88 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
 
 ## Claims and checks
 
