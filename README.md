@@ -2,6 +2,8 @@
 
 ![Tidal Runway treasury runway](web/public/cover.png)
 
+[![Checks](https://github.com/Marc-Dvci/tidal-runway/actions/workflows/checks.yml/badge.svg)](https://github.com/Marc-Dvci/tidal-runway/actions/workflows/checks.yml)
+
 **Tidal Runway helps Solana teams fund dollar payroll with a Phoenix hedge controlled by their Squads vault.**
 
 Before building on Solana I studied corporate finance and worked on audits of payment systems in a large European banking group.
@@ -78,7 +80,7 @@ pnpm coverage
 pnpm check:evidence
 ```
 
-The engine suite passes 88 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
+The engine suite passes 88 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage, and each CI run writes the totals to its job summary. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
 
 ## Claims and checks
 
