@@ -462,7 +462,7 @@ function App() {
       setShorter(capacity ? shorterPlan(request, priced) : null);
       const date = run?.plan?.source?.capturedAt ?? snapshot?.capturedAt;
       setPreviewSource(
-        `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot · ${priced.fundingSamples.length} × 7 days of funding`,
+        `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot${priced.fundingSamples.length ? ` · ${priced.fundingSamples.length} × 7 days of funding` : ""}`,
       );
     }
   }
@@ -956,7 +956,7 @@ function App() {
                       </div>
                       {preview.fundingUsdRange && (
                         <div>
-                          <dt>Historical funding range estimate</dt>
+                          <dt>Historical net funding to the short</dt>
                           <dd>{preview.fundingUsdRange.map(usd).join(" to ")}</dd>
                         </div>
                       )}
