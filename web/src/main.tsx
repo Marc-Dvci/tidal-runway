@@ -289,7 +289,7 @@ function App() {
           maintenanceFactor: market.maintenanceFactor,
         })
       : undefined;
-  const threshold =
+  const thresholdAt = (indexToMark: number) =>
     markMargin && market && entry && leverage
       ? upsideThreshold({
           shortSol,
@@ -297,11 +297,14 @@ function App() {
           entryPrice: entry,
           quoteCollateral: quoteCollateral + (unsettledFunding ?? 0),
           spotWeight: market.spotWeight,
-          indexToMark: index / mark,
+          indexToMark,
           maintenanceFactor: market.maintenanceFactor,
           leverage,
         })
       : null;
+  const threshold = thresholdAt(index / mark);
+  // Collateral is valued at index, so an index below the mark lowers the crossing.
+  const basisThreshold = thresholdAt((index / mark) * 0.95);
   const firstPayday = run?.actions["payday-1"];
   const latestPayday = plan?.paydays.findLast(({ number }) => run?.actions[`payday-${number}`]);
   const latestSettlement = latestPayday && run?.actions[`payday-${latestPayday.number}`];
@@ -703,10 +706,19 @@ function App() {
                           <dd>{number.format((threshold / mark - 1) * 100)}%</dd>
                         </div>
                       )}
+                      <div>
+                        <dt>Threshold with the index 5% below the mark</dt>
+                        <dd>
+                          {basisThreshold && basisThreshold > 0
+                            ? usd(basisThreshold)
+                            : "No finite upside crossing"}
+                        </dd>
+                      </div>
                     </dl>
                     <p className="chart-caption">
-                      SOL index {usd(index)}. The scenario holds the index-to-mark ratio, quote balance and
-                      position size fixed.
+                      SOL index {usd(index)}. The first threshold holds the index-to-mark ratio, quote balance
+                      and position size fixed. The second values the SOL collateral at an index 5% below the
+                      mark.
                     </p>
                   </section>
                 )}
