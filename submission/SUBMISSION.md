@@ -9,14 +9,20 @@ Fund dollar payroll from a SOL treasury with a Squads-controlled Phoenix hedge.
 **Description**  
 I built Tidal Runway for finance leads at Solana teams that hold their treasury in SOL and pay salaries in dollars. On 1 December 2026, 88 Squads vaults held at least 1,000 SOL, and the median held 2,411 SOL. That balance paid for 71 months of a $10,000 payroll at the January 2025 high and 16 months at the Phoenix mark of my recorded lock.
 
-A Squads proposal posts SOL as collateral and opens a bounded Phoenix short. Each payday closes a slice and converts the released SOL into USDC for the vault. The dashboard shows spendable USDC, Phoenix collateral and any payroll shortfall. When Phoenix's collateral capacity binds, the planner offers a shorter tenor or a smaller payroll.
+A Squads proposal posts SOL as collateral and opens a bounded Phoenix short. Each payday closes a slice and converts the released SOL into USDC for the vault. The dashboard shows spendable USDC, Phoenix collateral and any payroll shortfall. The planner sizes the USDC funding buffer from every six-month window in the last year of Phoenix funding, and offers a shorter tenor or a smaller payroll when Phoenix's 1,000 SOL per-trader collateral limit binds.
 
-In the recorded run, a three-of-five Squads vault holding the census median locked six months of a $10,000 payroll. It received $9,986.26 in USDC on each of two paydays and returned 598.71 SOL at unlock. The replay links the approvals and cash credits to their receipts. Reproduce the run with no keys and no funds.
+The hedge locks the same dollars as selling SOL upfront and also collects the funding that longs pay shorts. In the last year, 103 of 182 six-month windows paid the short. Over 681 daily closes since January 2025, the rolling lock ended with 7.86 months of payroll, an upfront sale with 7.57 and unhedged SOL with 3.30.
 
-I built the planner, Squads integration, Phoenix order flow, Jupiter payday route, fork, static replay, tests, vault census and historical comparison during the hackathon. Open-source components include Phoenix Rise SDK, Squads v4 SDK, Surfpool and React.
+In the recorded run, a three-of-five Squads vault holding the census median locked six months of a $10,000 payroll. It received $9,983.03 and $9,982.80 in USDC on two paydays and got 603.68 SOL back at unlock. The live replay links the approvals and cash credits to their receipts. Reproduce the run with no keys and no funds.
+
+I built the planner, Squads integration, Phoenix order flow, Jupiter payday route, fork, replay, tests, vault census and historical comparison during the hackathon. Open-source components include Phoenix Rise SDK, Squads v4 SDK, Surfpool and React.
+
+**Links**  
+GitHub: https://github.com/Marc-Dvci/tidal-runway  
+Live replay: https://marc-dvci.github.io/tidal-runway/
 
 **Track**  
 Main track.
 
 **Project evidence**  
-[Recorded run](../runs/2026-12-03T09-01-36.955Z-476913209.json) · [Census and historical comparison](../docs/EVIDENCE.md)
+[Recorded run](../runs/2026-12-03T09-35-07.449Z-476922581.json) · [Census, funding and historical comparison](../docs/EVIDENCE.md)
