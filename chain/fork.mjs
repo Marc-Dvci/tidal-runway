@@ -88,7 +88,13 @@ export function createLocalChain(evidence, transport = connection) {
       const message = new TransactionMessage({
         payerKey: payer.publicKey,
         recentBlockhash: blockhash,
-        instructions: [ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), ...instructions],
+        // Squads deserializes the whole vault message inside one instruction, so a payday that also settles
+        // the short's PnL needs more than the default 32 KiB heap.
+        instructions: [
+          ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
+          ComputeBudgetProgram.requestHeapFrame({ bytes: 256 * 1024 }),
+          ...instructions,
+        ],
       }).compileToV0Message(lookupTables);
       const tx = new VersionedTransaction(message);
       tx.sign([payer, ...extraSigners]);

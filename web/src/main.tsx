@@ -32,6 +32,7 @@ type Result = {
   netDeliveredUsd?: number;
   usdcToVault?: number;
   realizedQuoteChange?: number;
+  settlementUsd?: number;
   immediateCredit?: boolean;
 };
 type Plan = {
@@ -92,7 +93,11 @@ const currency = new Intl.NumberFormat("en-US", {
 });
 const usd = (value: number) => currency.format(value);
 const sol = (lamports: string) => number.format(Number(lamports) / 1e9);
-const label = (name: string) => name.replaceAll("-", " ").replaceAll(".", " ");
+const label = (name: string) =>
+  name
+    .replace(/\.execute-(\d+)$/, ".execute, attempt $1")
+    .replaceAll("-", " ")
+    .replaceAll(".", " ");
 const short = (address: string) => `${address.slice(0, 7)}…${address.slice(-6)}`;
 const when = (date: string) =>
   new Date(date).toLocaleDateString("en-GB", {
@@ -706,7 +711,7 @@ function App() {
                         <dd>{usd(markMargin.maintenanceUsd)}</dd>
                       </div>
                       <div>
-                        <dt>Recorded funding on open position</dt>
+                        <dt>Funding settled on the open position</dt>
                         <dd>{usd(Number(current?.result.accruedFundingQuoteLots ?? 0) / 1e6)}</dd>
                       </div>
                       <div>
@@ -959,7 +964,7 @@ function App() {
                         <dd>{number.format(preview.collateralSol)} SOL</dd>
                       </div>
                       <div>
-                        <dt>Residual SOL exposure</dt>
+                        <dt>Posted SOL left unhedged</dt>
                         <dd>{number.format(preview.collateralSol - preview.shortSol)} SOL</dd>
                       </div>
                       <div>
@@ -1104,20 +1109,28 @@ function App() {
                 </div>
                 <dl className="detail-grid">
                   <div>
-                    <dt>Spot sale to vault</dt>
+                    <dt>Spot sale</dt>
                     <dd>{usd(scenario.unhedgedUsd)}</dd>
                   </div>
                   <div>
-                    <dt>Phoenix quote change</dt>
-                    <dd>{usd(scenario.realizedPnlUsd - scenarioFunding)}</dd>
+                    <dt>
+                      {scenario.realizedPnlUsd < 0
+                        ? "Short loss returned to Phoenix"
+                        : "Short gain withdrawn to vault"}
+                    </dt>
+                    <dd>{usd(Math.abs(scenario.realizedPnlUsd))}</dd>
                   </div>
                   <div>
-                    <dt>Combined value</dt>
-                    <dd>{usd(scenario.deliveredUsd)}</dd>
+                    <dt>Vault cash from the payday vote</dt>
+                    <dd>{usd(scenario.unhedgedUsd + scenario.realizedPnlUsd)}</dd>
+                  </div>
+                  <div>
+                    <dt>Funding from the USDC buffer</dt>
+                    <dd>{usd(scenarioFunding)}</dd>
                   </div>
                   <div>
                     <dt>Vault cash shortfall</dt>
-                    <dd>{usd(Math.max(0, target - scenario.unhedgedUsd))}</dd>
+                    <dd>{usd(Math.max(0, target - scenario.unhedgedUsd - scenario.realizedPnlUsd))}</dd>
                   </div>
                   <div>
                     <dt>Upfront conversion of same SOL</dt>
@@ -1125,8 +1138,9 @@ function App() {
                   </div>
                 </dl>
                 <p className="chart-caption">
-                  Price scenario before trading fees. Spot and perp move together. A separate vote can release
-                  eligible Phoenix gains.
+                  Price scenario before trading fees. Spot and perp move together. The payday vote withdraws
+                  the short&apos;s gain or returns its loss to Phoenix, and funding settles against the USDC
+                  buffer.
                 </p>
               </section>
             )}
@@ -1138,8 +1152,9 @@ function App() {
                       <th scope="col">Date</th>
                       <th scope="col">SOL slice</th>
                       <th scope="col">Vault cash</th>
-                      <th scope="col">Phoenix quote change</th>
+                      <th scope="col">Short PnL to vault</th>
                       <th scope="col">Funding settled</th>
+                      <th scope="col">Phoenix buffer change</th>
                       <th scope="col">Vault shortfall</th>
                     </tr>
                   </thead>
@@ -1161,15 +1176,16 @@ function App() {
                               <small className="cell-note">No immediate release credit</small>
                             )}
                           </td>
-                          <td>
-                            {result?.realizedQuoteChange === undefined
-                              ? "Pending"
-                              : usd(result.realizedQuoteChange)}
-                          </td>
+                          <td>{result === undefined ? "Pending" : usd(result.settlementUsd ?? 0)}</td>
                           <td>
                             {settledFunding(run, `payday-${day.number}`) === undefined
                               ? "Pending"
                               : usd(settledFunding(run, `payday-${day.number}`)!)}
+                          </td>
+                          <td>
+                            {result?.realizedQuoteChange === undefined
+                              ? "Pending"
+                              : usd(result.realizedQuoteChange)}
                           </td>
                           <td>{cash === undefined ? "Pending" : usd(Math.max(0, target - cash))}</td>
                         </tr>
@@ -1241,7 +1257,7 @@ function App() {
                     <span>
                       {row.slot === undefined
                         ? "Awaiting receipt"
-                        : `Slot ${row.slot.toLocaleString("en-US")}`}
+                        : `Slot ${row.slot.toLocaleString("en-US")}${row.error == null ? "" : " · reverted"}`}
                     </span>
                   </summary>
                   <code>{row.signature}</code>

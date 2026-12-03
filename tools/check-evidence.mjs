@@ -59,17 +59,25 @@ for (const name of (await readdir("runs")).filter((file) => file.endsWith(".json
   for (const index of [1, 2]) {
     const label = `payday-${index}`;
     const action = run.actions[label];
-    const before = index === 1 ? lock.result : run.actions[`payday-${index - 1}`].result;
+    const prior = run.actions[`payday-${index - 1}-release`] ?? run.actions[`payday-${index - 1}`];
+    const before = index === 1 ? lock.result : prior.result;
     const paid = BigInt(action.result.vaultUsdc) - BigInt(before.vaultUsdc);
     const quote = BigInt(action.result.quoteCollateral) - BigInt(before.quoteCollateral);
     assert.equal(action.usdcToVault, Number(paid) / 1e6);
     assert.equal(action.netDeliveredUsd, Number(paid + quote) / 1e6);
-    assert(paid >= BigInt(action.sale.minMicroUsdc) && action.receipt.error === null);
+    const settlement = BigInt(Math.round((action.settlementUsd ?? 0) * 1e6));
+    assert(paid >= BigInt(action.sale.minMicroUsdc) + settlement && action.receipt.error === null);
     assert.equal(
       BigInt(action.result.baseLots) - BigInt(before.baseLots),
       BigInt(run.plan.decision.paydays[index - 1].closeLots),
     );
     assert(run.transactions.some((tx) => tx.signature === action.receipt.signature));
+    const release = run.actions[`${label}-release`];
+    if (release) {
+      const credited = BigInt(release.result.vaultUsdc) - BigInt(action.result.vaultUsdc);
+      assert.equal(release.usdcToVault, Number(credited) / 1e6);
+      assert(release.receipt.error === null);
+    }
   }
 }
 console.log("Verified the historical result, census totals and recorded fork balance deltas.");

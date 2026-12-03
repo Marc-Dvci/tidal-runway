@@ -24,6 +24,7 @@ assert.equal(run.states.lock.positionAuthority, vault);
 assert.equal(run.states.multisig.threshold, 3);
 const expected = new Map(run.transactions.map((row) => [row.signature, row]));
 assert.equal(expected.size, run.transactions.length);
+let checkedPaydays = 0;
 for (const [sig, receipt] of expected) {
   const actual = await connection.getTransaction(sig, {
     maxSupportedTransactionVersion: 0,
@@ -33,8 +34,11 @@ for (const [sig, receipt] of expected) {
   assert.equal(actual.slot, receipt.slot);
   assert(isDeepStrictEqual(actual.meta.err, receipt.error));
   assert.deepEqual(actual.meta.logMessages, receipt.logs);
-  if (receipt.label.startsWith("payday-") && receipt.label.endsWith(".execute")) {
-    const expectedPayday = run.actions[receipt.label.split(".")[0]];
+  const expectedPayday = Object.entries(run.actions).find(
+    ([name, action]) => /^payday-\d+$/.test(name) && action.receipt.signature === sig,
+  )?.[1];
+  if (expectedPayday) {
+    checkedPaydays += 1;
     const before = actual.meta.preTokenBalances?.find(
       (x) => x.owner === vault && x.mint === USDC_MINT_ADDRESS,
     );
@@ -47,6 +51,7 @@ for (const [sig, receipt] of expected) {
     assert(Math.abs(actual.blockTime - Date.parse(expectedPayday.scheduledAt) / 1000) <= 35);
   }
 }
+assert.equal(checkedPaydays, 2);
 const ending = run.actions.releaseBuffer?.result ?? run.actions.unlock.result;
 const trader = await account(run.states.lock.address);
 assert.equal(trader.owner, PHOENIX_PROGRAM_ADDRESS);
