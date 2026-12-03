@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
-import { simulate } from "./backtest.mjs";
+import { simulate, windowSensitivity } from "./backtest.mjs";
 
 const load = async (path) => JSON.parse(await readFile(path, "utf8"));
 const history = await load("data/history.json");
 const backtest = await load("data/backtest.json");
 assert.deepEqual(simulate(history.rows), backtest);
+assert.deepEqual(windowSensitivity(history.rows), await load("data/backtest-windows.json"));
 for (let index = 1; index < history.rows.length; index += 1) {
   assert.equal(
     (Date.parse(history.rows[index].date) - Date.parse(history.rows[index - 1].date)) / 86_400_000,

@@ -128,7 +128,9 @@ export function windowSensitivity(rows) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const history = JSON.parse(await readFile("data/history.json", "utf8"));
   if (process.argv.includes("--windows")) {
-    console.log(JSON.stringify(windowSensitivity(history.rows), null, 2));
+    const windows = windowSensitivity(history.rows);
+    await writeFile("data/backtest-windows.json", JSON.stringify(windows) + "\n");
+    console.log(JSON.stringify(windows, null, 2));
   } else {
     const result = simulate(history.rows);
     await writeFile("data/backtest.json", JSON.stringify(result) + "\n");

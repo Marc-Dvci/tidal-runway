@@ -13,7 +13,7 @@ Before building on Solana I studied corporate finance and worked on audits of pa
 | Live replay      | [marc-dvci.github.io/tidal-runway](https://marc-dvci.github.io/tidal-runway/)                               |
 | Interactive fork | `docker compose up`                                                                                         |
 | Built with       | Phoenix Rise, Squads v4, Jupiter, Surfpool, React                                                           |
-| Recorded result  | $9,970.77 and $9,971.71 in USDC on two paydays, each settled in one vote, and 581.47 SOL returned at unlock |
+| Mainnet fork run | $9,970.77 and $9,971.71 in USDC on two paydays, each settled in one vote, and 581.47 SOL returned at unlock |
 
 ## For judges
 
@@ -34,13 +34,13 @@ Before building on Solana I studied corporate finance and worked on audits of pa
 
 A team can hold its treasury in SOL and still owe payroll in dollars. I read the default vault of every Squads v4 multisig on mainnet. On 1 December 2026, 88 of them held at least 1,000 SOL, and the median balance was 2,411 SOL. At the 19 January 2025 Binance intraday high of $295.83, 2,411 SOL paid for 71 months of a $10,000 payroll. At the $68.79 Phoenix mark of the recorded lock, it paid for 16 months.
 
-Twelve of the 88 vaults sent stablecoins out in each of September, October and November 2026. One of them held 2,025 SOL and paid the same three recipients $10,080 every month. It sold 202.60 SOL for $20,178 in September and needed 255.50 SOL for $20,165 in November. [Census, stablecoin payments and prices](docs/EVIDENCE.md)
+At least twelve of the 88 vaults sent stablecoins out in each of September, October and November 2026. One of them held 2,025 SOL and paid the same three recipients $10,080 every month. It sold 202.60 SOL for $20,178 in September and needed 255.50 SOL for $20,165 in November. [Census, stablecoin payments and prices](docs/EVIDENCE.md)
 
 ## How it works
 
 ![Tidal Runway transaction flow](docs/architecture.png)
 
-The demo team holds the census median of 2,411 SOL and pays $10,000 a month. Phoenix accepts up to 1,000 SOL of native SOL collateral per trader account, so the team can lock six months of that payroll. The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. When the collateral limit binds, it offers the same payroll over a shorter tenor and a smaller payroll over the same tenor. It replays the last year of hourly Phoenix funding over every window of the chosen tenor and sizes the USDC buffer to the 5th-percentile cost.
+The demo team is a three-of-five Squads vault that the fork creates with the census median of 2,411 SOL, and it pays $10,000 a month. Phoenix accepts up to 1,000 SOL of native SOL collateral per trader account, so the team can lock six months of that payroll. The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. When the collateral limit binds, it offers the same payroll over a shorter tenor and a smaller payroll over the same tenor. It replays the last year of hourly Phoenix funding over every window of the chosen tenor and sizes the USDC buffer to the 5th-percentile cost.
 
 A payday is one vote. It buys back a slice of the short within a limit walked from the asks, withdraws the matching native SOL and swaps it to USDC. In the same vote, the vault withdraws the slice's realized gain from Phoenix when SOL fell, or returns the realized loss from the larger sale when SOL rose. The vault receives the slice's locked dollars, less trading costs, at any SOL price, and funding settles against the USDC buffer. Unlock closes the short and returns the remaining SOL.
 
@@ -50,7 +50,7 @@ A payday is one vote. It buys back a slice of the short within a limit walked fr
 | Squads      | The demo team uses three approvals for each vault action                           |
 | Jupiter     | The payday proposal converts its SOL slice to USDC through Whirlpool               |
 
-The recorded vault locked six months of payroll with a $500 USDC buffer. It posted 872.21 SOL and shorted the same quantity at an average of $68.78. The run held the short across Phoenix's hourly funding updates and executed each payday at the next hour's mainnet price, with the fork clock set to the payday date. Each payday settled real funding: the short received $0.78 and $0.58. SOL was lower at each payday than at the lock, so each payday vote withdrew the short's gain to the vault, $34.05 and then $135.84. The vault received $9,970.77 and $9,971.71 in USDC. Unlock returned 581.47 SOL and closed the position, and a final vote returned the $1,062.79 quote balance to the vault. [Recorded run](runs/2026-12-03T16-17-57.001Z-477035074.json)
+The recorded vault locked six months of payroll with a $500 USDC buffer. It posted 872.21 SOL and shorted the same quantity at an average of $68.78. The run held the short across Phoenix's hourly funding updates and executed each payday at the next hour's mainnet price, with the fork clock set to the payday date. Each payday vote settled the funding that Phoenix's hourly updates had paid the short since the previous checkpoint, $0.78 and then $0.58. SOL was lower at each payday than at the lock, so each payday vote withdrew the short's gain to the vault, $34.05 and then $135.84. The vault received $9,970.77 and $9,971.71 in USDC. Unlock returned 581.47 SOL and closed the position, and a final vote returned the $1,062.79 quote balance to the vault. [Recorded run](runs/2026-12-03T16-17-57.001Z-477035074.json)
 
 An earlier run on the same day recorded the loss path while SOL was rising. Each payday vote returned the short's realized loss to Phoenix from the larger sale, $16.86 and then $28.87, and the vault received $9,981.30 and $9,961.08. Phoenix refused eight buy-back attempts that could not fill inside the approved limit, and the same approved proposal executed on the ninth. [Rising-price run](runs/2026-12-03T14-10-20.444Z-476999428.json)
 
