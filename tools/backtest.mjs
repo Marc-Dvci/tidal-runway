@@ -13,16 +13,16 @@ export function simulate(
   const lockedUsd = months * monthlyBurn;
   let unhedgedSol = initialSol;
   // Upfront conversion keeps the next `months` of payroll in USDC, topped up on each payday.
-  const converted = { sol: initialSol, usdc: 0, costs: 0 };
+  const converted = { sol: initialSol, usdc: 0, spotCosts: 0 };
   // The Phoenix lock keeps the next `months` of payroll locked in short lots within the collateral cap.
-  const locked = { sol: initialSol, cash: 0, lots: [], costs: 0, funding: 0 };
+  const locked = { sol: initialSol, cash: 0, lots: [], spotCosts: 0, perpCosts: 0, funding: 0 };
   const exposure = () => locked.lots.reduce((sum, lot) => sum + lot.sol, 0);
   const lockedValue = () => locked.lots.reduce((sum, lot) => sum + lot.sol * lot.entry, 0);
   function sellSpot(p, usd, price, key) {
     const sell = Math.min(p.sol, usd / (price * (1 - spotCost)));
     p.sol -= sell;
     p[key] += sell * price * (1 - spotCost);
-    p.costs += sell * price * spotCost;
+    p.spotCosts += sell * price * spotCost;
   }
   function closeLots(quantity, entryUsd, price) {
     let units = quantity;
@@ -31,7 +31,7 @@ export function simulate(
       if (units <= 1e-10 || usd <= 1e-6) break;
       const closed = Math.min(lot.sol, units, usd / lot.entry);
       locked.cash += closed * (lot.entry - price) - closed * price * perpFee;
-      locked.costs += closed * price * perpFee;
+      locked.perpCosts += closed * price * perpFee;
       lot.sol -= closed;
       units -= closed;
       usd -= closed * lot.entry;
@@ -61,7 +61,7 @@ export function simulate(
       if (add > 1e-10) {
         locked.lots.push({ sol: add, entry: price });
         locked.cash -= add * price * perpFee;
-        locked.costs += add * price * perpFee;
+        locked.perpCosts += add * price * perpFee;
       } else if (room < -1e-10) closeLots(-room, Infinity, price);
     }
     const unrealized = locked.lots.reduce((sum, lot) => sum + lot.sol * (lot.entry - price), 0);
@@ -89,7 +89,10 @@ export function simulate(
       ["unhedged", "converted", "locked"].map((key) => [key, Math.min(...series.map((row) => row[key]))]),
     ),
     funding: locked.funding,
-    costs: { converted: converted.costs, locked: locked.costs },
+    costs: {
+      converted: { spot: converted.spotCosts },
+      locked: { spot: locked.spotCosts, perp: locked.perpCosts },
+    },
     series,
   };
 }
