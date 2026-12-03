@@ -6,8 +6,6 @@
 
 **Tidal Runway helps Solana teams fund dollar payroll with a Phoenix hedge controlled by their Squads vault.**
 
-Before building on Solana I studied corporate finance and worked on audits of payment systems in a large European banking group.
-
 |                  |                                                                                                             |
 | ---------------- | ----------------------------------------------------------------------------------------------------------- |
 | Live replay      | [marc-dvci.github.io/tidal-runway](https://marc-dvci.github.io/tidal-runway/)                               |
@@ -36,13 +34,15 @@ A team can hold its treasury in SOL and still owe payroll in dollars. I read the
 
 At least twelve of the 88 vaults sent stablecoins out in each of September, October and November 2026. One of them held 2,025 SOL and paid the same three recipients $10,080 every month. It sold 202.60 SOL for $20,178 in September and needed 255.50 SOL for $20,165 in November. [Census, stablecoin payments and prices](docs/EVIDENCE.md)
 
+Before building on Solana I studied corporate finance and worked on audits of payment systems in a large European banking group.
+
 ## How it works
 
 ![Tidal Runway transaction flow](docs/architecture.png)
 
 The demo team is a three-of-five Squads vault that the fork creates with the census median of 2,411 SOL, and it pays $10,000 a month. Phoenix accepts up to 1,000 SOL of native SOL collateral per trader account, so the team can lock six months of that payroll. The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. When the collateral limit binds, it offers the same payroll over a shorter tenor and a smaller payroll over the same tenor. It replays the last year of hourly Phoenix funding over every window of the chosen tenor and sizes the USDC buffer to the 5th-percentile cost.
 
-A payday is one vote. It buys back a slice of the short within a limit walked from the asks, withdraws the matching native SOL and swaps it to USDC. In the same vote, the vault withdraws the slice's realized gain from Phoenix when SOL fell, or returns the realized loss from the larger sale when SOL rose. The vault receives the slice's locked dollars, less trading costs, at any SOL price, and funding settles against the USDC buffer. Unlock closes the short and returns the remaining SOL.
+A payday is one vote. It buys back a slice of the short at a limit just above the mid, which the current asks must fill in full, withdraws the matching native SOL and swaps it to USDC. In the same vote, the vault withdraws the slice's realized gain from Phoenix when SOL fell, or returns the realized loss from the larger sale when SOL rose. The vault receives the slice's locked dollars, less trading costs, at any SOL price up to the plan's upside threshold ($315.05 in the recorded run, 4.58 times the entry price), and funding settles against the USDC buffer. Unlock closes the short and returns the remaining SOL.
 
 | Integration | Use                                                                                |
 | ----------- | ---------------------------------------------------------------------------------- |
@@ -82,7 +82,7 @@ pnpm coverage
 pnpm check:evidence
 ```
 
-The engine suite passes 92 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage, and each CI run writes the totals to its job summary. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
+The engine suite passes 92 tests, including all 50 prewritten cases. The planner, funding and payday settlement modules report 100% line and branch coverage, and each CI run writes the totals to its job summary. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault approvals, the price floor, oracle staleness and delegated withdrawal.
 
 ## Claims and checks
 
