@@ -11,7 +11,7 @@ I built Tidal Runway for finance leads at Solana teams that hold their treasury 
 
 A Squads proposal posts SOL as collateral and opens a bounded Phoenix short. Each payday closes a slice and converts the released SOL into USDC for the vault. The dashboard shows spendable USDC, Phoenix collateral and any payroll shortfall. The planner sizes the USDC funding buffer from every six-month window in the last year of Phoenix funding, and offers a shorter tenor or a smaller payroll when Phoenix's 1,000 SOL per-trader collateral limit binds.
 
-The hedge locks the same dollars as selling SOL upfront and also collects the funding that longs pay shorts. In the last year, 103 of 182 six-month windows paid the short. Over 681 daily closes since January 2025, the rolling lock ended with 7.86 months of payroll, an upfront sale with 7.57 and unhedged SOL with 3.30.
+Before trading costs, the hedge locks the same dollars as selling SOL upfront and also collects the funding that longs pay shorts. In the last year, 103 of 182 six-month windows paid the short. Over 681 daily closes since January 2025, renewing the lock on each payday ended with 7.86 months of payroll, an upfront sale with 7.57 and unhedged SOL with 3.30.
 
 In the recorded run, a three-of-five Squads vault holding the census median locked six months of a $10,000 payroll. It received $9,983.03 and $9,982.80 in USDC on two paydays and got 603.68 SOL back at unlock. The live replay links the approvals and cash credits to their receipts. Reproduce the run with no keys and no funds.
 

@@ -14,15 +14,15 @@ The planner read 8,736 hourly Phoenix SOL funding rates covering the 364 days be
 
 ## Historical comparison
 
-The [historical run](../data/backtest.json) starts with 2,411 SOL and spends $10,000 monthly. It compares three policies over 681 daily closes through 30 November 2026.
+The [historical run](../data/backtest.json) starts with 2,411 SOL and spends $10,000 monthly. It compares three policies over 681 daily closes through 30 November 2026. The app plans one six-month lock at a time, and the rolling policy models a team that renews the lock on each payday.
 
-| Policy               | What it holds                                                                                                   | Payroll left on 30 November 2026 |
-| -------------------- | --------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Unhedged SOL         | Sells SOL on each payday                                                                                        | 3.30 months                      |
-| Upfront sale         | Keeps the next six months of payroll in USDC and tops it up each payday                                         | 7.57 months                      |
-| Rolling Phoenix lock | Keeps the next six months of payroll locked in short lots within the 1,000 SOL cap, closing one lot each payday | 7.86 months                      |
+| Policy               | What it holds                                                                                                           | Payroll left on 30 November 2026 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Unhedged SOL         | Sells SOL on each payday                                                                                                | 3.30 months                      |
+| Upfront sale         | Keeps the next six months of payroll in USDC and tops it up each payday                                                 | 7.57 months                      |
+| Rolling Phoenix lock | Closes the lot that locked each payday's payroll and opens a new lot to keep six months locked within the 1,000 SOL cap | 7.86 months                      |
 
-The upfront sale paid $420.63 and the lock $420.61 in trading costs, with a 15 bps spot cost and a 3.5 bps perpetual taker cost. The lock also received $3,961.59 in funding. I applied Phoenix funding on the 365 UTC days with complete hourly data and Binance funding on the earlier days. The [inputs](../data/history.json) retain the source on each row. The model treats spot and futures closes as equal and earns no interest on idle USDC.
+With a 15 bps spot cost and a 3.5 bps perpetual taker cost, the upfront sale paid $420.63 in spot costs. The lock paid $260.58 in spot costs and $160.03 in perpetual fees, and received $3,961.59 in funding. Its spot costs are lower because the short's gains funded part of each payday. I applied Phoenix funding on the 365 UTC days with complete hourly data and Binance funding on the earlier days. The [inputs](../data/history.json) retain the source on each row. The model treats spot and futures closes as equal and earns no interest on idle USDC.
 
 I also started eleven 365-day comparisons 30 days apart. The rolling lock ended 1.78 to 3.70 months ahead of the unhedged treasury, and between 0.03 months behind and 0.33 months ahead of the upfront sale. In the 365 days with Phoenix funding, the same model ended at 11.44 months for the lock, 11.18 months for the upfront sale and 8.62 months unhedged.
 

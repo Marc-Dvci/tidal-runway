@@ -50,9 +50,9 @@ The recorded vault locked six months of payroll with a $500 USDC buffer. It post
 
 ## Compared with selling upfront
 
-A team can also lock six months of payroll by selling SOL for USDC today. Both choices protect the same dollars. Each payday the hedge delivers the entry value of its slice before costs, so the replay's first-payday scenario shows $9,996.89 for the hedge and for an upfront sale at every SOL price. The hedge keeps the SOL in a trader account the vault owns and collects the funding that longs pay shorts.
+A team can also lock six months of payroll by selling SOL for USDC today. Before trading costs, both choices protect the same dollars. Each payday the hedge delivers the entry value of its slice before costs, so the replay's first-payday scenario shows $9,996.89 for the hedge and for an upfront sale at every SOL price. The hedge keeps the SOL in a trader account the vault owns and collects the funding that longs pay shorts.
 
-In the last 364 days of Phoenix funding, 103 of the 182 six-month windows paid this short. Net funding ranged from a $443.80 cost at the 5th percentile to $1,513.06 of income at the 95th, and the $500 buffer covers that cost. Over 681 daily SOL closes from 19 January 2025, the rolling six-month lock ended with 7.86 months of payroll, an upfront sale of the same payroll with 7.57 months and the unhedged treasury with 3.30. [Historical comparison](docs/EVIDENCE.md#historical-comparison)
+In the last 364 days of Phoenix funding, 103 of the 182 six-month windows paid this short. Net funding ranged from a $443.80 cost at the 5th percentile to $1,513.06 of income at the 95th, and the $500 buffer covers that cost. Over 681 daily SOL closes from 19 January 2025, renewing the six-month lock on each payday ended with 7.86 months of payroll, an upfront sale of the same payroll with 7.57 months and the unhedged treasury with 3.30. [Historical comparison](docs/EVIDENCE.md#historical-comparison)
 
 Every transaction in the recorded run executed against the deployed mainnet programs on a local fork of mainnet.
 
