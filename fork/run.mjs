@@ -1,10 +1,25 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { setTimeout as delay } from "node:timers/promises";
 import { forkUrl, stringify } from "../chain/fork.mjs";
 import { newDemo } from "../chain/demo.mjs";
 
-const evidence = { startedAt: new Date().toISOString(), forkUrl, transactions: [], states: {}, actions: {} };
+// Holding the position across real hours lets Phoenix's hourly funding accrue on the fork.
+const holdMinutes = Number(process.env.BALLAST_HOLD_MINUTES ?? 0);
+const evidence = {
+  startedAt: new Date().toISOString(),
+  forkUrl,
+  holdMinutes,
+  transactions: [],
+  states: {},
+  actions: {},
+};
 const approve = async (chain, proposal) => {
   for (let index = 0; index < proposal.threshold; index += 1) await chain.approve(proposal, index);
+};
+const hold = async (step) => {
+  if (!holdMinutes) return;
+  console.log(`Holding the position for ${holdMinutes} minutes before ${step}`);
+  await delay(holdMinutes * 60_000);
 };
 let demo;
 try {
@@ -16,10 +31,12 @@ try {
   await approve(chain, lock);
   evidence.actions.lock = await demo.open(plan, lock);
   for (const payday of plan.decision.paydays.slice(0, 2)) {
+    await hold(`payday ${payday.number}`);
     const pending = await demo.proposePayday(payday);
     await approve(chain, pending.proposal);
     evidence.actions[pending.label] = await demo.pay(payday, pending, true);
   }
+  await hold("unlock");
   const pending = await demo.proposeUnlock();
   await approve(chain, pending.proposal);
   const closed = await demo.unlock(pending);
