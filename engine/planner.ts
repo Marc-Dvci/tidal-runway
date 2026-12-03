@@ -205,6 +205,36 @@ function walkBids(market: MarketParameters, shortLots: number, impactBps: number
   return { filledLots, limitPrice: limit.toNumber(), quote };
 }
 
+/**
+ * The price cap for buying back `lots` on payday or unlock. It allows `impactBps`
+ * above the mid, rounded down to the tick, and returns null when the asks inside
+ * that cap cannot fill every lot.
+ */
+export function closeBound(
+  market: Pick<MarketParameters, "mid" | "priceTick" | "baseLotDecimals">,
+  asks: readonly (readonly [price: number, sol: number])[],
+  lots: number,
+  impactBps: number,
+) {
+  const scale = 10 ** market.baseLotDecimals;
+  const limit = new Decimal(market.mid)
+    .times(10_000 + impactBps)
+    .div(10_000)
+    .div(market.priceTick)
+    .floor()
+    .times(market.priceTick);
+  let filledLots = 0;
+  let quote = new Decimal(0);
+  for (const [price, sol] of asks) {
+    if (limit.lt(price) || filledLots >= lots) break;
+    const take = Math.min(lots - filledLots, new Decimal(sol).times(scale).floor().toNumber());
+    quote = quote.plus(new Decimal(price).times(take));
+    filledLots += take;
+  }
+  if (lots <= 0 || filledLots < lots) return null;
+  return { limitPrice: limit.toNumber(), averagePrice: quote.div(lots).toNumber() };
+}
+
 function fundingEstimate(samples: readonly number[], exposure: number) {
   if (samples.length < 4) return { fundingUsdRange: null, recommendedBuffer: null };
   const ordered = [...samples].sort((a, b) => a - b);

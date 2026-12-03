@@ -81,10 +81,10 @@ export async function handleFork(req, res) {
           } else if (action === "payday" && evidence.actions.lock && !evidence.actions.unlock) {
             payday = state.plan.decision.paydays.find((row) => !evidence.actions[`payday-${row.number}`]);
             if (!payday) throw new Error("All paydays have settled.");
-            prepared = await demo.proposePayday(payday);
+            prepared = await demo.proposePayday(payday, state.plan.input.impactBps);
             proposal = prepared.proposal;
           } else if (action === "unlock" && evidence.actions.lock && !evidence.actions.unlock) {
-            prepared = await demo.proposeUnlock();
+            prepared = await demo.proposeUnlock(state.plan?.input.impactBps);
             proposal = prepared.proposal;
           } else if (action === "payday-release" && !evidence.actions.unlock) {
             const label = state.plan?.decision.paydays

@@ -32,12 +32,12 @@ try {
   evidence.actions.lock = await demo.open(plan, lock);
   for (const payday of plan.decision.paydays.slice(0, 2)) {
     await hold(`payday ${payday.number}`);
-    const pending = await demo.proposePayday(payday);
+    const pending = await demo.proposePayday(payday, plan.input.impactBps);
     await approve(chain, pending.proposal);
     evidence.actions[pending.label] = await demo.pay(payday, pending, true);
   }
   await hold("unlock");
-  const pending = await demo.proposeUnlock();
+  const pending = await demo.proposeUnlock(plan.input.impactBps);
   await approve(chain, pending.proposal);
   const closed = await demo.unlock(pending);
   evidence.actions.unlock = closed;

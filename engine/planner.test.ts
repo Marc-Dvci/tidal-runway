@@ -2,6 +2,7 @@ import fc from "fast-check";
 import { expect, test } from "vitest";
 import { fixture, scoreCases } from "./cases/check.ts";
 import {
+  closeBound,
   marginAtMark,
   paydayDelivery,
   planLock,
@@ -21,6 +22,22 @@ test("keeps the monthly payroll and offers the longest tenor that fits capacity"
   expect(alternative?.decision.collateralSol).toBeLessThanOrEqual(6);
   expect(alternative?.decision.requestedUsd).toBe(100 * alternative!.months);
   expect(planLock({ ...input, months: alternative!.months + 1 }, market).status).toBe("refused");
+});
+
+test("a buy-back stays inside the tolerance above the mid and walks each ask once", () => {
+  const market = { mid: 100, priceTick: 0.01, baseLotDecimals: 2 };
+  const asks = [
+    [100.02, 1],
+    [100.05, 2],
+    [100.2, 50],
+  ] as const;
+  expect(closeBound(market, asks, 250, 10)).toEqual({
+    limitPrice: 100.1,
+    averagePrice: (100.02 * 100 + 100.05 * 150) / 250,
+  });
+  expect(closeBound(market, asks, 301, 10)).toBeNull();
+  expect(closeBound(market, asks, 301, 25)?.limitPrice).toBe(100.25);
+  expect(closeBound(market, asks, 0, 10)).toBeNull();
 });
 
 test("provides no shorter tenor when one month exceeds capacity", () => {

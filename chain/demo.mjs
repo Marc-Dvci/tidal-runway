@@ -10,7 +10,7 @@ import { createLocalChain, account, connection, forkUrl, fund, local, readData, 
 import { buildSpotSale } from "./jupiter.mjs";
 import { connectPhoenix } from "./phoenix.mjs";
 import { fetchMarket } from "./market.ts";
-import { planLock, shorterPlan, smallerPlan } from "../engine/planner.ts";
+import { closeBound, planLock, shorterPlan, smallerPlan } from "../engine/planner.ts";
 import { eligibleGainRelease } from "../engine/payday.ts";
 
 const lamports = (sol) => BigInt(Math.round(sol * 1e9));
@@ -101,9 +101,16 @@ export async function newDemo(evidence) {
         entryPrice: usd(result.virtualQuoteLots) / planned.decision.shortSol,
       };
     };
-    const proposePayday = async (payday) => {
-      const { market } = await fetchMarket(1);
-      const closeLimit = market.mid * 1.005;
+    // Buy-backs walk the current asks and stay within the plan's price tolerance above the mid.
+    const buyBackLimit = async (lots, impactBps) => {
+      const { market, asks } = await fetchMarket(1);
+      const bound = closeBound(market, asks, lots, impactBps);
+      if (!bound)
+        throw new Error("The current ask book cannot buy back this slice within the plan's price tolerance.");
+      return bound.limitPrice;
+    };
+    const proposePayday = async (payday, impactBps = 10) => {
+      const closeLimit = await buyBackLimit(payday.closeLots, impactBps);
       const sale = await buildSpotSale(vault, lamports(payday.sellSol));
       const instructions = [
         await phoenix.order(vault, Side.Bid, payday.closeLots, closeLimit.toFixed(7)),
@@ -144,14 +151,13 @@ export async function newDemo(evidence) {
         scheduledAt: payday.scheduledAt,
       };
     };
-    const proposeUnlock = async () => {
+    const proposeUnlock = async (impactBps = 10) => {
       const prior = await read("unlock-before");
       const instructions = [];
       if (prior.baseLots < 0n) {
-        const { market } = await fetchMarket(1);
-        instructions.push(
-          await phoenix.order(vault, Side.Bid, Number(-prior.baseLots), (market.mid * 1.005).toFixed(7)),
-        );
+        const lots = Number(-prior.baseLots);
+        const limit = await buyBackLimit(lots, impactBps);
+        instructions.push(await phoenix.order(vault, Side.Bid, lots, limit.toFixed(7)));
       }
       if (prior.nativeSolLamports > 0n)
         instructions.push(phoenix.withdrawNative(vault, trader, prior.nativeSolLamports));
