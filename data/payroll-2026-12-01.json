@@ -1,0 +1,3822 @@
+{
+ "census": "2026-12-01",
+ "endpoints": {
+  "accounts": "https://solana-rpc.publicnode.com",
+  "history": "https://api.mainnet-beta.solana.com"
+ },
+ "window": {
+  "from": "2026-09",
+  "through": "2026-11"
+ },
+ "stablecoins": {
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC",
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": "USDT",
+  "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": "PYUSD",
+  "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH": "USDG"
+ },
+ "transactionsReadPerVaultMonth": 20,
+ "vaults": 88,
+ "vaultsWithStableOutflowEveryMonth": 12,
+ "vaultsWithStableOutflowAnyMonth": 24,
+ "vaultsThatSoldSolForStablecoins": 6,
+ "stableOutflowUsd": 21468208.154143,
+ "solSoldForStablecoins": 2511.11100616,
+ "stablecoinsFromSolSales": 257601.879749,
+ "sampledVaults": 23,
+ "truncatedVaults": 9,
+ "rows": [
+  {
+   "vault": "2meZWGwvZFSriiZ2VKPNqCF2o2qLpHBTebn5SMRtXPzg",
+   "lamports": 1010104389019,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "HDFU7L8GDys7FBCsaezw1huf46WYQqUgnBXproWyrh72"
+    }
+   ],
+   "transactions": 1,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "2qLopQ1io2rJrtu15sUCMF3PnL943qSkLjTxLMAFAfXh",
+   "lamports": 1578089646864,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "2x1YnEPrc1GuXy3sXEmhhN1w13fcCWzdLkTKHgjPH5Ds",
+   "lamports": 12468811142302,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3EDuTMHZ2Rw3HcdWPLGizWY8L23qPvsLAzmAj8zGmA7s"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "Aht2fpgL1DX7x9oqR3txzG6DoubFvtgZnwRcgSuULzKW"
+    }
+   ],
+   "transactions": 41,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 28,
+     "read": 28,
+     "outflowUsd": 1600000,
+     "outflows": 4,
+     "recipients": [
+      "9DTno8ENzKSQ5dxrPbgxABYLdZqwhVdKYtCjKmEU3GCq"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 8,
+     "read": 8,
+     "outflowUsd": 110000,
+     "outflows": 3,
+     "recipients": [
+      "9DTno8ENzKSQ5dxrPbgxABYLdZqwhVdKYtCjKmEU3GCq"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 5,
+     "read": 5,
+     "outflowUsd": 600000,
+     "outflows": 2,
+     "recipients": [
+      "9DTno8ENzKSQ5dxrPbgxABYLdZqwhVdKYtCjKmEU3GCq"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "3CytNAHc8AMAr6ydurZp7jPtVRrYENktVL5uFjzQ7Mco",
+   "lamports": 15936510393672,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "3tY9cGqpaViiX9YwPzkn4qdEKgMMsR6GHphxTVMF5VyX",
+   "lamports": 1474597838097,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "3YtdHj6fyWtxax9mEcyXsah5Gff2E8C9cBPLa6DSDLcy",
+   "lamports": 1051566013565,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "5DFzgc6rTSmuRHQzhL4WyM1BuKpYz4FsaZWZPfAY7XHJ"
+    }
+   ],
+   "transactions": 444,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 273,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 171,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "4ch9u8xZSaCvREUkDzo2XLztDPdtb88TT6PaChwkeQx5",
+   "lamports": 4118287449698,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "Ahnx5eJ6b32YW9ddsVpi5cGXgXpBSQ2PdaVqPe4JzdyK"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "GLrqKKet1LYJP6Bkohdzk3KK2KND71ykmvEez8qjJBmJ"
+    }
+   ],
+   "transactions": 29,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 4,
+     "read": 4,
+     "outflowUsd": 175511.427112,
+     "outflows": 4,
+     "recipients": [
+      "FchXiT9JgMDis6CFLjz9uG5mQYkmDtHqiWtBPEYUabaK",
+      "FkEB6uvyzuoaGpgs4yRtFtxC4WJxhejNFbUkj5R6wR32",
+      "HBDaV4ndLuVe6qK1vGCXReon4B1DJKa9UrbqP8cVqywx"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 5,
+     "read": 5,
+     "outflowUsd": 50000,
+     "outflows": 1,
+     "recipients": [
+      "3jUcKCg3qjS38Rz2sm5EDPtybaPpWCKaVYGQHGpzpqtH"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20,
+     "read": 20,
+     "outflowUsd": 2518678.238602,
+     "outflows": 7,
+     "recipients": [
+      "4Lj9xSoowTqf71iupmridtdTtn1eSRkus9zmhe74y7PQ",
+      "4fuUiYxTQ6QCrdSq9ouBYcTM7bqSwYTSyLueGZLTy4T4",
+      "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+      "9pDiW7SLsNrHkJtbzFsaexZ6fA1gkpKez38ChWw3x7qM",
+      "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU",
+      "CNRQ2Q5YURFcQrATzYeKUWgKUoBDfqzkDrRWf21UXCVo",
+      "EHcege7dok1iYs7SxL2XzDPvhg6XzMVcx2V5SkMUurJP",
+      "GCBCJhVdEHQCSTQnQ8jnvR9nxWJXFanQ2g3kgocovKhg"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "4MAKqX9CWuGmz2BTpMHcpHt8VkSgwzQyRUJbJozjvA2m",
+   "lamports": 1504391945593,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "5g3WpKPZWz68QHH26ZCNa5tixQ1kcwfPsBKZXnuDHchn"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "4VULyn2PoqzF6EyQ9acJqeAwg7pwmQPppM56NRJyQ1Fi",
+   "lamports": 34763677961782,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "xpKDsa3ZfsM1u5ejPiwrbtnpDqXrmDoX48WaTPRkREW"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "4zrwtW1pa5CJPSaVpkqy7vQwBYr5esnPg4DkVwtjpUSw",
+   "lamports": 1062850270392,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "5DH2e3cJmFpyi6mk65EGFediunm4ui6BiKNUNrhWtD1b",
+   "lamports": 2946301101786,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "5dnKpqshFNSU4JW7MXuAvh7ZU5HrgsQ1eg74hatNmEEY",
+   "lamports": 1146020021001,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "5GrfxJKB5xjUBBc9tWr53R4uR56m1d5dXcoZzUvCNCBy",
+   "lamports": 4782051000000,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "EPih1XrLvCzycndGVFeuJMFaBFzCdxe7jq49CkME4nXC"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "5wQULuzRkYe4KAttSD1L1fuxavjepcMn1PycNMmPchna",
+   "lamports": 1003974073777,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "2949i45URYZzHWAm3jSMo6UwGmUaqwrubLThza4C4fGZ"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV",
+   "lamports": 5297043623753,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BqcWAXkSdknwQxvqXYVGKtttZynYNHACPVJmTaoqgfv8"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "7TV6DDxn2QKZ1t1bo9aEEFWGWXTBHAbZsJqKLmWDG7Tb"
+    }
+   ],
+   "transactions": 31825,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 4440,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 4643,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 22742,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "69bTeArRtQ5n1Fot4fv7rE1HYb6CVVe6i77BkSdpUTj8",
+   "lamports": 1074089942572,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3fwc8EFZ4cCWKbtZXKwG1Knrr8UBmcEu7rQiqVnCzCTB"
+    }
+   ],
+   "transactions": 31,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 22,
+     "read": 20,
+     "outflowUsd": 3606.11,
+     "outflows": 4,
+     "recipients": [
+      "6Ay4gMrQxCytL3QBPg3zDgmpKAmKVpg9DXs2BygqT7PH",
+      "7EG9xnd6yXdSqudShXVX4oQb7WdLftFsvLc4PRJfpmmc",
+      "Gk84nLAoNBeEFji9uoknWbguFYXULHvnuRarTwRBdirT",
+      "HLSgM1a7wSufVwe1NrPPR22ynY2aPsH8a1XQfqFsQiqY"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 4,
+     "read": 4,
+     "outflowUsd": 1784.39,
+     "outflows": 4,
+     "recipients": [
+      "GNg8f9L2og2ZsmktxNuX1Zp9sEGw5yuRrbD5LDwUcCSd",
+      "Gk84nLAoNBeEFji9uoknWbguFYXULHvnuRarTwRBdirT",
+      "GxGS7GbaZatHbpzzqMNLzbz3kLEUZHejNiYLUZeCBpVU"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 5,
+     "read": 5,
+     "outflowUsd": 3464.4800000000005,
+     "outflows": 5,
+     "recipients": [
+      "7EG9xnd6yXdSqudShXVX4oQb7WdLftFsvLc4PRJfpmmc",
+      "Gk84nLAoNBeEFji9uoknWbguFYXULHvnuRarTwRBdirT",
+      "GxGS7GbaZatHbpzzqMNLzbz3kLEUZHejNiYLUZeCBpVU",
+      "HsAVfywNhyZYoMqjLCyiPa5V2mh7UTyut2DvLYHDNFM7"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "69xpHRvBFzG5UooTszUEEcNvdEvKZeUdbxLE2wXUbLar",
+   "lamports": 1371589179085,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "8Wzdbw7c6tovz7TPzUHctViSjemvJkT3uHj83xGyUshd"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "4oDQe2izb3s4mLzRQJNDVRKxmZLCBt9pbYcyNR55GiUu"
+    },
+    {
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "pubkey": "8CnZrcKet7MLGEGR4gg69wJ4srSrpQF3cqrBdtvPWGbG"
+    },
+    {
+     "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+     "pubkey": "FEv19rAGF6suzgRtwXfXdsNTdVwEEhe7Uq8Vv6BL3bLJ"
+    }
+   ],
+   "transactions": 40000,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 40000,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "6HhpYSuYEaewocJ3d89UdNu9gwSjRSUoE6dW1DcwaNas",
+   "lamports": 4999999233319,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "7im1V8YQUWJekxNVR7hN27CaXy5g7vcK1m1RWKyEPV5M"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "6vYu3KkLMGdPYiuMAiV9EeHUmuQ6ghzctonKztiytNAg",
+   "lamports": 2481534995388,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BUTEum3SJkaU56Vdk4NUH89YD8w142a5GAXSFW5xWj9Q"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "9rvMj5KgFkNtVM2wwzMbBuxAfVWaBwDjEpKq1EPwHcQH"
+    }
+   ],
+   "transactions": 47,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 15,
+     "read": 15,
+     "outflowUsd": 2724841.0705,
+     "outflows": 3,
+     "recipients": [
+      "43TLofQ3Hqqdy3tfzT1WV7SVgU4tSf9vSdsAMUbuxBN4",
+      "8Upjji1EmxJQi52FfTrs88zkdixWKZjHekUb4pHLW6x1",
+      "AKUY1pFVa2deXtS1gf6qHxZM2QQVevpmT21BUW1medg6"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 18,
+     "read": 18,
+     "outflowUsd": 1000000,
+     "outflows": 1,
+     "recipients": [
+      "D3Zfy2h3EquaQPvVtkL9QcPDFpgcZmGyzRRHZrAGHEwm"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 14,
+     "read": 14,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "6WrUDCvHt2NNPmH8iaRszKn9RsfJe6S9kedTbGUGTnuQ",
+   "lamports": 2226855150446,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "6vTpduHpreS6qNfTBBKG6hKdvF8uSDi9pftU2yGtYP1g"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "HQYmMpsfzj3HojYy5URUhxFp4VLb1NjZfjscWzKW8HiE"
+    }
+   ],
+   "transactions": 1,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "6wspq3nz3qPQ9X6rbLM5bEDHK525yPSNqyqeABXcSMHQ",
+   "lamports": 74867075417576,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7hTckgnGnLQR6sdH7YkqFTAA7VwTfYFaZ6EhEsU3saCX",
+   "lamports": 2149372688345,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "FC6zaBZjnJ1tF5nY4b2nrPgu62thjXdRkk2sEtjxU16E"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "EbL8iLQUKY5VNExRLie1f1RKwCBMcSEoxt1fyN8txCrq"
+    }
+   ],
+   "transactions": 21566,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 509,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 484,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20573,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7JMV587s8PCAoaqzsDcsdqkTw1ZomZNVCpt9SpQSgL8r",
+   "lamports": 9348329484692,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "G4BLno6rpMT7QkcF6sFX5NVFExvZs26ZRmJZwwP7v2yK"
+    }
+   ],
+   "transactions": 3,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 490000,
+     "outflows": 2,
+     "recipients": [
+      "3pn796muM6p9THeG5FnuoGHhLgUhSsz4cSKM6B7gc2Rt",
+      "5rcgDJC4JaXbotgpYMi2sQSNMG7qsd9KR7SCLtnMz2z1"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 35712.656598,
+     "outflows": 1,
+     "recipients": [
+      "3pn796muM6p9THeG5FnuoGHhLgUhSsz4cSKM6B7gc2Rt"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7k4yuDNQLebcXEqzyLoTJxpViuoRH6rfy8X7RhAaQJ4Y",
+   "lamports": 3000259035607,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "7puExtJzAYkuy9KqFeQ6bTEQEPAK3jZnTJAtzqYhA8Gw"
+    }
+   ],
+   "transactions": 4,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 4,
+     "read": 4,
+     "outflowUsd": 100887.263259,
+     "outflows": 2,
+     "recipients": [
+      "EYwueQk652YUbkmnpHXTLMUDFoave1PSp38EG6R66tPr"
+     ],
+     "soldSol": 828,
+     "soldForUsd": 100887.263259
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7muKsqJwrWczBKE5ZNvApvdsku6ZVjaWT6w5ZbzbxrfY",
+   "lamports": 1072301600832,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7QbKZt6Gi7pjaW1jJvKsKGquKxFjwUXiLDYVWKXPYQfz",
+   "lamports": 6011223477850,
+   "stableAccounts": [
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "4KgajhQ27W9WgXnwNgn1i4hxo8PgCMFQw34Zy3FKvD4a"
+    }
+   ],
+   "transactions": 3,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 3,
+     "read": 3,
+     "outflowUsd": 1,
+     "outflows": 1,
+     "recipients": [
+      "99FYzcVLi3roohxbhj3yraCrpPpWYzcP1RKziJo2Ntfk"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7vi6ZaeRRNpd3aymcGXz2afJCGuSA7JV7D4sG9Fp91Vm",
+   "lamports": 7651103718159,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BeigNXThxy47KHUMfj6X9Xko3XCdJKRpdBdYoMbQG5NJ"
+    }
+   ],
+   "transactions": 3097,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 174,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1016,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 1907,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7VtfL8fvgNfhz17qKRMjzQEXgbdpnHHHQRh54R9jP2RJ",
+   "lamports": 10246817266841,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3beutiWC6iV5Hz2RC711oXTqWa93rHUwsS58xWBHyTd6"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "14osqy8QwSudBpbhqHoWkT4zyHDX7c1BPNuGCR2EHeAS"
+    }
+   ],
+   "transactions": 21673,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 875,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 320,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20478,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "7wYfWMD6wfDNxAzzRz9zf5odvYdB76EjNGVfXWtsDmMf",
+   "lamports": 2024591966713,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv",
+   "lamports": 17283008491247,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3hjvg7H3CXCZEHtU5EFKhXF3bvdH29nmNv59Fw7T5Srh"
+    }
+   ],
+   "transactions": 151,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 22,
+     "read": 20,
+     "outflowUsd": 3000,
+     "outflows": 1,
+     "recipients": [
+      "FZvustGADadw8dJ2ornUQPe6pr2Km7Q8Z5PDqz5zZQ3e"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 67,
+     "read": 20,
+     "outflowUsd": 700000,
+     "outflows": 1,
+     "recipients": [
+      "6hJWqqKdtGsCW79nSPwADshBYJPdWPhQYLDTYFkg3Rhi"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 62,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8JyHnPymJTAjGrWmvCkjpNJGoiGfKYV118Kzyotg7Mik",
+   "lamports": 2824884674558,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8pYTu2xY1WemzLMhiuM7UyxHvweEmJVPRfbjDKghMViG",
+   "lamports": 3439112734397,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BNLQmmmvqmCw5wAS62pkMUVwiatB8WqkcyfgkXfb75y8"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "AijEKGmVmLWq5ErJqRweQv48Kr5zEyHuzcbVA6f4xfEE"
+    }
+   ],
+   "transactions": 1,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 200,
+     "outflows": 1,
+     "recipients": [
+      "39BX58MK72i1pUMQd24ite4icbsH2LT9PB3nSWviPqr8"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8QwU16Xe4BPyUD9MktHtgVjQQ5fAwywb9Zd5Hg1YTauF",
+   "lamports": 2907946160255,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "F69qu4Dg9cm64naqvjz5vUFdGEPbDwhU3MdyPu5WKCY5"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8x5dFCtYjb3E5QLjouHKhDm2MQxFX3SrgkRwxw3kcUE7",
+   "lamports": 9431347783350,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8Xjuu3MeV4uQ72F67PEaYNomQ4bzEsgvf3Qe3pvDKMsq",
+   "lamports": 1234762976029,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3G793TQ7iEhDmqgAvhLfWVccEJYRoBN1rSvgiykb5zAr"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "EBuUzdxZhU7WZUY1Q9etwv91uREdmWZbqsAjQbun29ox"
+    }
+   ],
+   "transactions": 10577,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 1812,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 4841,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 3924,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "8YvyEEjbfF4gLbPdro6oGyNz8XJ1DwKPRgwJkE5dzpQd",
+   "lamports": 2123669075503,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "9qErrxq2TikuyfCjDRXmstNwu95JiaGJMo17YXWngkxy"
+    }
+   ],
+   "transactions": 62,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 47,
+     "read": 20,
+     "outflowUsd": 500,
+     "outflows": 1,
+     "recipients": [
+      "7b9DNaQnhSYRc7hj7cF2DTuyXRA9VX9CtRyXjBqFtKZA"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 8,
+     "read": 8,
+     "outflowUsd": 9990,
+     "outflows": 4,
+     "recipients": [
+      "7b9DNaQnhSYRc7hj7cF2DTuyXRA9VX9CtRyXjBqFtKZA",
+      "FtGdauCKNwjTLVsuaMWTu14mpZMVtspuHFUyn5MSssDF"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 7,
+     "read": 7,
+     "outflowUsd": 124052,
+     "outflows": 4,
+     "recipients": [
+      "6HBVeC5DswgBK3j3NRod3kJVQ6xwGcmJRckQSPWuJ9xN",
+      "7b9DNaQnhSYRc7hj7cF2DTuyXRA9VX9CtRyXjBqFtKZA"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "96Te6Bv7StZuK9eH8qjnABGLYcdetV5uVjTN6ud3eSA9",
+   "lamports": 58717491850270,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "Ft9aq46RTVieohzN1gSxZwiVpzCJeSgEXXwZZJeUGr9G"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "9cFn29bGVLzR6Vw3ehxw7ZpahwXFGKtKAHRDhDsCvsdo",
+   "lamports": 1080689871067,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "9e5r3uhoFoUdVH1yVhAcGqQmzZee9F8QkaX2p9Wt828d",
+   "lamports": 4084366599607,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "DJ8w9C89ao7vQjdB3aYL5cNr5GqaPVVF9AuvizBMevXW"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "BEoFTysyWncm1P63VpwfJWRqenkFy5JmxhsHg29mp32X"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "9NJmj9VaTU9D7ytdzy5RHMrfAgw2pYwqnUhuMqatcsr",
+   "lamports": 2230932125756,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "79s8qA7yCpWbKEAsZ8TtqbN7tdjBgXUPGjF5nmRMui7Y"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "EEFtGXo5GtqG7R2egDFNAHVqNyta86BqTPqJWacXYGoh"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "9rPYyANsfQZw3DnDmKE3YCQF5E8oD89UXoHn9JFEhJUz",
+   "lamports": 1486126246691,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "C5bwoYa7RD7Prc2u36idJ3hDjTvvoXPdBdx4iYeDVaQj"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "2LdkqAMQxS3MRgdKqeDfEJYRabmpJ9GkYXhBqpFjRxNH"
+    }
+   ],
+   "transactions": 21418,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 377,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 507,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20534,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "9u39MPZNRB78FnYDYSt2hTLJpUzRr1KZLbNJqdwPpZAr",
+   "lamports": 1228209366356,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "8zwnvPt7tDoxZXk8kQ1S53ScWktUdQrtqbsckADLxpGp"
+    }
+   ],
+   "transactions": 2,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "AvaiJNg6THjw9SB532bp9k8vWyumf89kZWRJUx15sapR",
+   "lamports": 1009771926726,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "AVmoTthdrX6tKt4nDjco2D775W2YK3sDhxPcMmzUAmTY",
+   "lamports": 2075487319213,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "APnwGpYPQJqpndpjZFUFUrzsSU2sd2SG9qKtpXQgRimu"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "EwsVhLdEKL6nSiQtf3w5vRFaqH4jBFPkXxnaA6fpCrUF"
+    }
+   ],
+   "transactions": 21883,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 572,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 500,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20811,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "AXLF2FXUP61XsKe5w53B4SSBHiDvqRDheb6YKkxoToGc",
+   "lamports": 1059803075777,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "6ZewX6BewqjT8oNgMPfYGgSiEDc15AKJncJMUPh3yRGH"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "FrQAM1enawgnb1QvRABjYoMwcfA2ixVmks1iReonzUgZ"
+    },
+    {
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "pubkey": "GtjVuzMHVL5Vp1KLJP2YwMBkALNnDUXLCUFwh6TNYFJa"
+    }
+   ],
+   "transactions": 13,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 5000,
+     "outflows": 1,
+     "recipients": [
+      "EStY24iYoS385c5BkvwX1JkWxNqa61sQKH7d4ZQZ1xBy"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 8,
+     "read": 8,
+     "outflowUsd": 84798,
+     "outflows": 7,
+     "recipients": [
+      "35phPQJNtHactLLnvifaz8ixzN38tumrGrEse9nLQB1W",
+      "59s2VuDcdU8XE8J6A4n9zCSUbEN3x3euUWSmufj3wyaY"
+     ],
+     "soldSol": 199.99796072,
+     "soldForUsd": 24000.09207
+    },
+    "2026-11": {
+     "transactions": 3,
+     "read": 3,
+     "outflowUsd": 10000,
+     "outflows": 2,
+     "recipients": [
+      "35phPQJNtHactLLnvifaz8ixzN38tumrGrEse9nLQB1W"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "AymQ9acgGZH5AvbADq7SLBK8begnVz3BzDyrbx8Vpqut",
+   "lamports": 1558800383068,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BQiXFDpofvPsJuNVY6ZXpRTMpSu4eAFon5gmqycFccms"
+    }
+   ],
+   "transactions": 85,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 32,
+     "read": 20,
+     "outflowUsd": 6000,
+     "outflows": 6,
+     "recipients": [
+      "ERjKqSAzm2sdFsdp7z98vzNdy53zcgAVmqnsSv5WCYLR"
+     ],
+     "soldSol": 90,
+     "soldForUsd": 9228.183393
+    },
+    "2026-10": {
+     "transactions": 22,
+     "read": 20,
+     "outflowUsd": 6990,
+     "outflows": 7,
+     "recipients": [
+      "ERjKqSAzm2sdFsdp7z98vzNdy53zcgAVmqnsSv5WCYLR"
+     ],
+     "soldSol": 60,
+     "soldForUsd": 6529.5498370000005
+    },
+    "2026-11": {
+     "transactions": 31,
+     "read": 20,
+     "outflowUsd": 3200,
+     "outflows": 4,
+     "recipients": [
+      "ERjKqSAzm2sdFsdp7z98vzNdy53zcgAVmqnsSv5WCYLR"
+     ],
+     "soldSol": 95,
+     "soldForUsd": 7934.112400999999
+    }
+   }
+  },
+  {
+   "vault": "BkJup1SCb3fVXDP4L6g9aJEPJbDNzYsbZJr9xpDJteXv",
+   "lamports": 3114451537888,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "ByvBYWA19GaufT5xNoy48jPTTjhGGFVkvv8RYNTVEDcm",
+   "lamports": 85136803425241,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "CcvuaPyjhCc9yEvTNLpSTggR59aSvi1ejFn9gbVALbb6",
+   "lamports": 56076001183024,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "CMkTKeMwkNyPT5kZ1etLdeFhvCSnnf9CgyYjZ5LQeABp",
+   "lamports": 39868531089820,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "76RG1FmScMZ3KKTgn5YyTuj27xndFn9PRW8qWZfqr9vh"
+    }
+   ],
+   "transactions": 842,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 5,
+     "read": 5,
+     "outflowUsd": 424884.350097,
+     "outflows": 1,
+     "recipients": [
+      "G7d6GAZcpuiawQKVRSVSZJ31ete23KXW9NAGS5HWRGJm"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 122,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 715,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "cPUtmyb7RZhCaTusCb4qnPJjVTbwpJ6SpXUCvnBDU4a",
+   "lamports": 2484196320506,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "5p1xhJV162w3YYjxMM1xXUocwJje3WpKD3FRBiZKUksT"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "CNEnEbM8hREyG3wcbJx2Hy6iD31kBfdafNrebr89mhKE"
+    }
+   ],
+   "transactions": 517,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 423,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 82,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 12,
+     "read": 12,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "CV9tVRkUmnSDmHxTN4Rz6AZKA34FDUeYquCxuomHEzqW",
+   "lamports": 8449045049522,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "5s5BihGdDe7g46F27PQTGE3KwWLnfoXvprJQGgtaZQtL"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "8wtwx7Ej3K5JzgrcY76BSYqzv38PPxCKaHYs3iEqGndp"
+    }
+   ],
+   "transactions": 31,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 7,
+     "read": 7,
+     "outflowUsd": 81978.58,
+     "outflows": 3,
+     "recipients": [
+      "Ar6xdRydA2CyKU1iqQKHVubY7Fe6vGmrZ2bojg5MGt2i",
+      "FSAqy4CjM6gxwRi1o84JfDddx3T6JKYhtLUnJuBNbz4k",
+      "Gup1rYcAshfBPPYJdTK2J7dDa1NNqS2Tn6vxJsrgmobs"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 4,
+     "read": 4,
+     "outflowUsd": 86500,
+     "outflows": 1,
+     "recipients": [
+      "Gup1rYcAshfBPPYJdTK2J7dDa1NNqS2Tn6vxJsrgmobs"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20,
+     "read": 20,
+     "outflowUsd": 402511.40437400003,
+     "outflows": 6,
+     "recipients": [
+      "4fuUiYxTQ6QCrdSq9ouBYcTM7bqSwYTSyLueGZLTy4T4",
+      "8Nmq4n3zrvCxZZ943Jzm5wyasMBAbZgvG2fKdPmU1gMk",
+      "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+      "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "D5trkFE3C7QeyFATEWjEHyKXXXSGpggbP7V9SMWwVBkz",
+      "EHcege7dok1iYs7SxL2XzDPvhg6XzMVcx2V5SkMUurJP",
+      "FGQoLafigpyVb7mLa6pvsDDpDaEE3JetrzQoAggTo3n7"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "CvdzGdvw9P4eo1wHFCESKqKCtZ3yMaKVydfMJpyKv4pr",
+   "lamports": 1533972887832,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "984a6DqDZcCkdQCKiXcJWZJAuHmwbiqNBb83F9nMpWUj"
+    }
+   ],
+   "transactions": 519,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 174,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 179,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 166,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "CZYoFKtZvBTFA4MRp2vZ774QPtV4svHWgcLVGtmEBiS9",
+   "lamports": 1022008171728,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "D2HR1yMJtCHrf3sD14LwEawqKXC17XeNKrk1v51C5Coc",
+   "lamports": 4964890505221,
+   "stableAccounts": [
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "BrbohKHsdNFzquriK4MuBhVwY84Bwndv5vAP72bLGbXJ"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "De755Bbp5ZrZthH4fLPUvWzZaQqm44iNV2Gb24S4yuVh",
+   "lamports": 3173989358799,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "2Cf4B1cWg7dy97KRtSxzrS22iu4CRxzjPzFdCeDGbN3j"
+    }
+   ],
+   "transactions": 208,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 101,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 72,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 35,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "DePwjGgLM5zjjxm24QjgsJrp3RpM2o4mYDVQWwnBXcKT",
+   "lamports": 2148067562840,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "DkPYEECBc28iute8vWvAuAU4xiM91Sht59p7FHZbmNQv",
+   "lamports": 1302134400854,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "2qq5oVJyRMfhZUcGPTfsoQgogcNMbAFk1H8nMXzmBHyM"
+    }
+   ],
+   "transactions": 19,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 16,
+     "read": 16,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "DParHFKtmwR5yBcyeVpcSWVG4JE6MRaXKUkKZ1TAQmgY",
+   "lamports": 4005114525737,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "DTAQmw8p8zhfF4DtEimjGm5JNGdK6xFp2g8wuat9WN76",
+   "lamports": 1397902898123,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "Hqfh8ZEb69deWyeYYwPU2bRVXbs6yKxAf338xUzj2diU"
+    }
+   ],
+   "transactions": 1,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 300.01304544,
+     "soldForUsd": 32609.593195
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "DwDNPuEo4Ra2vJE8xpKhQxvdELVRgfmh4sinKtyDLwfB",
+   "lamports": 1049469906398,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BtMZA1g5xqzoeFCzmDvBPV2XRKvAr4FPuRCFaBH9Ltox"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "Ed2bw8TP3Lf3UVyv3RMikBkiVYZn5R31akcE5zj2vX6D",
+   "lamports": 3494652089670,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "EFsWQbVPfuNccf7L4kVFbUEb8AXom3ZCvYbp5pXrzT3Y",
+   "lamports": 10546756882142,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "7D8mweRRjgNGsNx5wLa7ySqwSPzbJbCDYYamfUepCzgF"
+    },
+    {
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "pubkey": "57jDXuTVqVshrZATcvbyeNfYw9vSqfjAS1S64j4HhrQ6"
+    },
+    {
+     "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+     "pubkey": "38aNGM1ccfZWHRCwpRBigyMF8XWBiHjQQHDgzT2KxxG8"
+    }
+   ],
+   "transactions": 23,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 20,
+     "read": 20,
+     "outflowUsd": 2584990,
+     "outflows": 3,
+     "recipients": [
+      "G2VtFJ9P5P7qjz5bcfwVQw6DGJ2sYBUTXf7npQy5PZ2R",
+      "GaPzsiFGz3YEzjv4CWs8VuAax5EHLBkuBEyjrzU21vCm"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 207603.034737,
+     "outflows": 2,
+     "recipients": [
+      "AU4GkzA4G9rRX3hS8QCNTiVGAtt5MNUAfK5L5Q57BAC4",
+      "G2VtFJ9P5P7qjz5bcfwVQw6DGJ2sYBUTXf7npQy5PZ2R"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "EQZv5y5y9Wg4MMoTXzPoctXT4QKS3ZMGpEgQcWYgvaeL",
+   "lamports": 1100095072178,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "Eueeb9FKXpk7duw7jKeYm1NNWmTeFN7fGKYMmasY7C9x",
+   "lamports": 35740001023376,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "13qLJhy7aEEM8QpS61ff2uvmjYXx91o3ioZHnNH12pm5"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "DuDSBY2js6dAYWP1vxjCiGVYhPiF2WQ3jFBaeNjaUDqF"
+    }
+   ],
+   "transactions": 413,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 94,
+     "read": 20,
+     "outflowUsd": 2082000,
+     "outflows": 3,
+     "recipients": [
+      "7Ci23i82UMa8RpfVbdMjTytiDi2VoZS8uLyHhZBV2Qy7"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 116,
+     "read": 20,
+     "outflowUsd": 1734000,
+     "outflows": 5,
+     "recipients": [
+      "7Ci23i82UMa8RpfVbdMjTytiDi2VoZS8uLyHhZBV2Qy7"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 203,
+     "read": 20,
+     "outflowUsd": 900000,
+     "outflows": 5,
+     "recipients": [
+      "7Ci23i82UMa8RpfVbdMjTytiDi2VoZS8uLyHhZBV2Qy7"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "F51cE9o2HAZsfj1AFx1jhApGQg9Lj2dEboqF11sP1So8",
+   "lamports": 2025169883172,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "8tGBsodvJmJPg661wCiTwg2qWkwJidqPQK38tNpw49YH"
+    }
+   ],
+   "transactions": 8,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 3,
+     "read": 3,
+     "outflowUsd": 10080,
+     "outflows": 2,
+     "recipients": [
+      "7AkTELygSoShP8cjYdbgb7RV5eythQZQcKzUaT5Va1Lo",
+      "8eE5DnbpvtMgh2vzX75if4Tkgs9jcRFUGueMGr3G2LUM",
+      "GhxNhXvD2r6EByW5yFpXAPfwGwXq9xii6hepvFFFupVS"
+     ],
+     "soldSol": 202.6,
+     "soldForUsd": 20178.324925
+    },
+    "2026-10": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 10080,
+     "outflows": 2,
+     "recipients": [
+      "7AkTELygSoShP8cjYdbgb7RV5eythQZQcKzUaT5Va1Lo",
+      "8eE5DnbpvtMgh2vzX75if4Tkgs9jcRFUGueMGr3G2LUM",
+      "GhxNhXvD2r6EByW5yFpXAPfwGwXq9xii6hepvFFFupVS"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 3,
+     "read": 3,
+     "outflowUsd": 10080,
+     "outflows": 2,
+     "recipients": [
+      "7AkTELygSoShP8cjYdbgb7RV5eythQZQcKzUaT5Va1Lo",
+      "8eE5DnbpvtMgh2vzX75if4Tkgs9jcRFUGueMGr3G2LUM",
+      "GhxNhXvD2r6EByW5yFpXAPfwGwXq9xii6hepvFFFupVS"
+     ],
+     "soldSol": 255.5,
+     "soldForUsd": 20165.345779
+    }
+   }
+  },
+  {
+   "vault": "Fc4VR59QEXZcyzoGfS3Q2r12GbXnwT9kovs9KUDoP56S",
+   "lamports": 1473207272030,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "878nTuwpE5PAZQHkwsEZrdurDHttfSSKbjJzMJ22BHKz"
+    }
+   ],
+   "transactions": 8,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 4259.96,
+     "outflows": 1,
+     "recipients": [
+      "CkLygqZbFEoGJja39ortnCy4tpANKm282eaHcysVmvxS"
+     ],
+     "soldSol": 50,
+     "soldForUsd": 4825.450681
+    },
+    "2026-10": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 3045,
+     "outflows": 1,
+     "recipients": [
+      "CkLygqZbFEoGJja39ortnCy4tpANKm282eaHcysVmvxS"
+     ],
+     "soldSol": 20,
+     "soldForUsd": 2006.58712
+    },
+    "2026-11": {
+     "transactions": 4,
+     "read": 4,
+     "outflowUsd": 29251.05,
+     "outflows": 2,
+     "recipients": [
+      "2XReQ6nRiTGAVQjDcTxRhSu54dU59HUd2gpKCQ3vDknR",
+      "CkLygqZbFEoGJja39ortnCy4tpANKm282eaHcysVmvxS"
+     ],
+     "soldSol": 410,
+     "soldForUsd": 29237.377088999998
+    }
+   }
+  },
+  {
+   "vault": "FGTZ3hiZwsQ75MFCw36sAG17asd4Tp7r3E5AWSJ1FLom",
+   "lamports": 1026650411276,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "4kjygRWEXqRF9wcr3FfmXQLrnNx1hmsP8aQFw5EzmeFq"
+    }
+   ],
+   "transactions": 2,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 218779,
+     "outflows": 2,
+     "recipients": [
+      "85wMn82dn4z5BcPk2YTe91nmUERD2R2Hpddt5uPf6Wa3"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "FhTtxoWPze25MdLZE7mzAwThtU8dgx6mEBtcoeK9puQr",
+   "lamports": 6545277459269,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "B8VHn9pNEhAnZPTYfaZ9kPNnrMYEAfFHRnwiTX6mFkDV"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "Ex2mV6BxXPiGvWqs68Kds7gKdqZGeYnW54pQiGZcVMy3"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "FpPwFTp9v3xBsqphy9jJniW96EThpmsVg68gc2H1XW6S",
+   "lamports": 4267365211008,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "FCbSZm4M93nNwCnmcqrxs1KCikmR3BXvDXboSAQMZqYj"
+    }
+   ],
+   "transactions": 1,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 1,
+     "read": 1,
+     "outflowUsd": 8803.56,
+     "outflows": 1,
+     "recipients": [
+      "9mNgKoivAjphPmf5bCyKT83f9stAELqXSGVAwHaJGfiw"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "FWsW1xNtWscwNmKv6wVsU1iTzRN6wmmk3MjxRP5tT7hz",
+   "lamports": 2196823052133,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "2yC9PAQvtxFjdV2G79N7cGsFhitbNiEQmZ3Z6dmLWfQg"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "F2T49mTgbduTBQf1SvST2wyRkHvnrvHfVhCgNrGXUcWf"
+    }
+   ],
+   "transactions": 22560,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 594,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 1290,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20676,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "G5UZAVbAf46s7cKWoyKu8kYTip9DGTpbLZ2qa9Aq69dP",
+   "lamports": 1951700443577,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "BMqY71czEnfwxTp7zTc3Wdkushpn8VfSJ6NGZX11djM1"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "HB8Nb119Zx7i5mQ5m2YzFYHRK11XZ49Y7fRgKmJJyTLk"
+    }
+   ],
+   "transactions": 21893,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 510,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 856,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20527,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "G8LpYfKv5wU2tBX1mDfHEhTaB9YX7LpzNTU5TR5rvoGd",
+   "lamports": 3667927805791,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "7JynJzsr3VKromtz7UWQwxAK4ctpPZpBxx9b4aL75wri"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "G8xWS7vXoCQ1WS2HUuaBJcisvoX1VXCav4AmbBZKbWgN",
+   "lamports": 1001001002001,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "GaBebmrnPqPsnZT2KVv1kdGPEML26CPvogR6XqcEpzzm",
+   "lamports": 3503374062982,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "GaPzsiFGz3YEzjv4CWs8VuAax5EHLBkuBEyjrzU21vCm",
+   "lamports": 2180357749370,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "45nBhPL9YbLQbBCEW6J7Kfin22vPVaj7qZnqa8ZrmQu8"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "FpvmueJQFricjStP2XobocRgFN3JEoPhfTUaszXnAeMV"
+    },
+    {
+     "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "pubkey": "B8SVaf7evNnMevPPeaHCz9j3JnFio5nLyBdjkYHwvMog"
+    },
+    {
+     "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+     "pubkey": "E1Rkm5kWc83BK8zna7M3hgPT2ZyXxaeTvrgkFi6SfuCr"
+    }
+   ],
+   "transactions": 43,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 19,
+     "read": 19,
+     "outflowUsd": 517329.05000000005,
+     "outflows": 18,
+     "recipients": [
+      "2RFTA4M1vwEEzDjftGY3PLvdPXmRSiJAtDArTgvNmos7",
+      "3vedumFL3tEFnvtWv939zM7X5HnYrZ8cTY2NQeFJfT2k",
+      "44rSzUMYCpBoTk9jwpPPJqd5KjWepJcdficsUHNgLxgF",
+      "4EWaZWJ3MnKFpRhimZtjDtX2wjrDwxw8dkveQdJqY9RL",
+      "5GyGEESiG1wVz9TtfvktBXArb2f6tH4qAKBJWtHixhzz",
+      "9bNmYrt6YN38VyZeVcbRXFfGTJSzETnV4ytZyHynWhL8",
+      "ADs4Z9HPo3sujXmU9eX8abJuLHU78pWrAQ5Nukxc77Dg",
+      "CZURsz43EjqBpcimybLNyTBhXQNZn9Sdz5zzBDcSNhmL",
+      "GEgvgLyiLs9QfrVeddR8dyQZAefNMUDuZx7HQKD7Tc2h",
+      "GU7mYFGCQndes71vvyz5FT42scmkLKn3j5pVcjis871v"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 11,
+     "read": 11,
+     "outflowUsd": 245116.4,
+     "outflows": 11,
+     "recipients": [
+      "2NzRvQapk4h2AGTJG23iAX8nPwReNKGuBKAhww2fo724",
+      "3vedumFL3tEFnvtWv939zM7X5HnYrZ8cTY2NQeFJfT2k",
+      "44rSzUMYCpBoTk9jwpPPJqd5KjWepJcdficsUHNgLxgF",
+      "4EWaZWJ3MnKFpRhimZtjDtX2wjrDwxw8dkveQdJqY9RL",
+      "5GyGEESiG1wVz9TtfvktBXArb2f6tH4qAKBJWtHixhzz",
+      "ADs4Z9HPo3sujXmU9eX8abJuLHU78pWrAQ5Nukxc77Dg",
+      "CZURsz43EjqBpcimybLNyTBhXQNZn9Sdz5zzBDcSNhmL",
+      "GEgvgLyiLs9QfrVeddR8dyQZAefNMUDuZx7HQKD7Tc2h",
+      "zaU5eQPkVbBZCRLmDfwfiNDzjyYW5SCjDAHsviKi2kj"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 13,
+     "read": 13,
+     "outflowUsd": 301769.66000000003,
+     "outflows": 11,
+     "recipients": [
+      "3vedumFL3tEFnvtWv939zM7X5HnYrZ8cTY2NQeFJfT2k",
+      "44rSzUMYCpBoTk9jwpPPJqd5KjWepJcdficsUHNgLxgF",
+      "4EWaZWJ3MnKFpRhimZtjDtX2wjrDwxw8dkveQdJqY9RL",
+      "5GyGEESiG1wVz9TtfvktBXArb2f6tH4qAKBJWtHixhzz",
+      "ADs4Z9HPo3sujXmU9eX8abJuLHU78pWrAQ5Nukxc77Dg",
+      "BUEShRKpaK7wF5YGExNui37NAkZ9iYBGSAA38EvqMveq",
+      "BzjK66j1BjdE8BLsNoJEMR7K1dSpbbmrH9TFxfnKAuc7",
+      "CZURsz43EjqBpcimybLNyTBhXQNZn9Sdz5zzBDcSNhmL",
+      "GEgvgLyiLs9QfrVeddR8dyQZAefNMUDuZx7HQKD7Tc2h",
+      "zaU5eQPkVbBZCRLmDfwfiNDzjyYW5SCjDAHsviKi2kj"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "GKFwoagcyRMbgTurc11uSkzrh79AgrL72bF6M7JJaMvu",
+   "lamports": 2793193983120,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "B1kW6s5T6gJyGBRszVEEuAgbyXRzyP4DSW45VMoCPZ1x"
+    }
+   ],
+   "transactions": 2206,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 746,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 773,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 687,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "GnJ7vjun5sgt8is79LHAwFf6vPk47hncFPWNfeuYMjVP",
+   "lamports": 4000000198874,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3SnvfMjtKnWsYAx4eSxr6R1XVN6zvpTH3Ke6VYwgwYr7"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "Gnu5CKAaLDjtx89NALzxVZTmPYskgWg8mDM9PWohVBK4",
+   "lamports": 2340401202005,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "HkTBurVYfjELnPE53BND3ggDkDzQATUZDyjeSmULZFB2"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "H92ygHitDwkVTtTmxWRNa3KCVJ8sUrMQeCY79vFjn9QM",
+   "lamports": 1397891048677,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3fUYSmcmrL6qvg8TVLajDVgwcq7hfFPNBG4CDRebTb4B"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "7hHqtV75dPXMNSuzNPNXPmweYQvFu9FsmJzBG8LMuQ84"
+    }
+   ],
+   "transactions": 48,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 8,
+     "read": 8,
+     "outflowUsd": 32759.468864,
+     "outflows": 4,
+     "recipients": [
+      "4U8yb572VcTAREhLQC8Qh3e4Xgjv2mAKqY1MYbx5SvJr",
+      "C9aZcgMT4kKgcWQHMm3EvWdMYGTspUNG2PLX7dYNnp5g",
+      "GDz3FjQtrh1A2QijvFZgB9GRGktaaLgqEdd1cp3UkScQ",
+      "z7Ab8tGVW6cryREdbC4hJP5bJ16rLwPLcKsiZTfCAAb"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 30,
+     "read": 20,
+     "outflowUsd": 37000,
+     "outflows": 3,
+     "recipients": [
+      "GDz3FjQtrh1A2QijvFZgB9GRGktaaLgqEdd1cp3UkScQ",
+      "z7Ab8tGVW6cryREdbC4hJP5bJ16rLwPLcKsiZTfCAAb"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 10,
+     "read": 10,
+     "outflowUsd": 46000,
+     "outflows": 6,
+     "recipients": [
+      "4STvQacgUz4PLF3vzLm545oyPeLZAbbAzNTUVNwPf8xM",
+      "C9aZcgMT4kKgcWQHMm3EvWdMYGTspUNG2PLX7dYNnp5g",
+      "GDz3FjQtrh1A2QijvFZgB9GRGktaaLgqEdd1cp3UkScQ",
+      "z7Ab8tGVW6cryREdbC4hJP5bJ16rLwPLcKsiZTfCAAb"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "HB7FE9QiEySi4cW7qqrDVjc76YerZhZdFWaFNTvVbSpb",
+   "lamports": 2763591593976,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "AEFA5XNFi6cbHaSRA8K3YdHJV3dGwNmWVdA37NMoaaUS"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "DovZcD7QUgspj5F6N74R8i4orhRHazzQa5jpc5WqvArr"
+    }
+   ],
+   "transactions": 7,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 2,
+     "read": 2,
+     "outflowUsd": 51600,
+     "outflows": 2,
+     "recipients": [
+      "6CrhzLYKLmxf7L5bhxq6axByGKBYpcFQWAFU9qwTKCJo",
+      "Eb6wiRUFZaNqjoixSwdmTWFwLaAVCSYeozf2bZ1hGBvM"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 5,
+     "read": 5,
+     "outflowUsd": 20561,
+     "outflows": 1,
+     "recipients": [
+      "Eb6wiRUFZaNqjoixSwdmTWFwLaAVCSYeozf2bZ1hGBvM"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "HCHX9L8JeUMQUGisbGqAkhDXbya5p9ssXo29567pEPzE",
+   "lamports": 1470109285480,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "HEMJzexU6pgm7Vo3LnXVWuhNCGAyhyS1dbavNyKS8MqD",
+   "lamports": 6438585068872,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "HRHPZtMUYdtt4GdQH55t6dLQ9ftaGkUJDAQdDpqSJGoT"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "DBkhZpJCKe3v3LoRK6fmxsn2nmzCVWyVVeUpBVrFN2VQ"
+    }
+   ],
+   "transactions": 4,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 4,
+     "read": 4,
+     "outflowUsd": 1049010,
+     "outflows": 4,
+     "recipients": [
+      "2QKX62bUnsqmJPRcQuSMD6zGsrgVUS7Ap1mu9gHnrxZh",
+      "4vRjmUNtXvSiByv5CjDcjrprhuwKJtS9iMdPycnhdPB",
+      "9BRCe12ju9q3L4Zcf5YjLEGbNMq4kh6Z3ywtQLp7aMJn",
+      "DTrkx8NfoAKiaiZqiTGo8KPDpZK5odxbmwqM4SkfnrF1"
+     ],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "J16ovD5x6kZLYDYAa6CqfrwacHdM7fcKD9iKG5EoNeGR",
+   "lamports": 10539775113435,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "J39MmJjXPDBsALwWYRu3mqnVRbBstxiGku82uJmiwP1C",
+   "lamports": 1463988466093,
+   "stableAccounts": [],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "JCRGumoE9Qi5BBgULTgdgTLjSgkCMSbF62ZZfGs84JeU",
+   "lamports": 1995518470944,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "DeoTNj3a1WRSAJWgRrepxjytnMQEjB4Xm8ahK7YUrxgq"
+    },
+    {
+     "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "pubkey": "4Br8xKvXw4D83LicHNbMVy4USbdZVvfRGRf1WZ1JkTxf"
+    }
+   ],
+   "transactions": 21365,
+   "truncated": true,
+   "monthly": {
+    "2026-09": {
+     "transactions": 326,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 559,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 20480,
+     "read": 20,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "k9nmkzGVVtNKDKXzGRi8u3Y2pbaBLSVbaRjfmbh8zGV",
+   "lamports": 3417623565334,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "3Ag1MXvpDuQYTZ8cvJ68x3rCPMmF6rHobuaZSK1pzaoC"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  },
+  {
+   "vault": "QR7US76WP3D4Hk65DuvF8ZPWb9E65MBgBk25j7f9TtY",
+   "lamports": 1776163376026,
+   "stableAccounts": [
+    {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "pubkey": "AwvZwjBaXZkha7wsPsZdg7A2Fn6vEvcU4QYtfke8vNHB"
+    }
+   ],
+   "transactions": 0,
+   "truncated": false,
+   "monthly": {
+    "2026-09": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-10": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    },
+    "2026-11": {
+     "transactions": 0,
+     "read": 0,
+     "outflowUsd": 0,
+     "outflows": 0,
+     "recipients": [],
+     "soldSol": 0,
+     "soldForUsd": 0
+    }
+   }
+  }
+ ]
+}

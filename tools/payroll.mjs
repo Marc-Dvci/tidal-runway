@@ -195,7 +195,7 @@ for (const [position, [vault, lamports]] of census.matches.entries()) {
       batch.map(([signature]) =>
         rpc("getTransaction", [
           signature,
-          { encoding: "jsonParsed", commitment: "finalized", maxSupportedTransactionVersion: 0 },
+          { encoding: "jsonParsed", commitment: "finalized", maxSupportedTransactionVersion: 1 },
         ]),
       ),
     );
