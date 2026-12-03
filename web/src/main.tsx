@@ -97,6 +97,11 @@ const when = (date: string) =>
     timeZone: "UTC",
   });
 const phoenixMark = "https://perp-api.phoenix.trade/v1/market/SOL/stats/latest";
+const fundingLabel = (count: number) => (count ? ` · ${count} historical funding windows` : "");
+const limitLabel = (source?: SnapshotSource) =>
+  source?.maxPerTraderSol
+    ? ` · Phoenix accepts up to ${number.format(source.maxPerTraderSol)} SOL of collateral per trader`
+    : "";
 
 function Chart({
   monthlyBurn,
@@ -429,7 +434,7 @@ function App() {
         setAlternative(result.plan.alternative ?? null);
         setShorter(result.plan.shorter ?? null);
         setPreviewSource(
-          `Fork quote · ${when(result.plan.source.capturedAt)} · ${result.plan.market.fundingSamples.length} × 7 days of funding`,
+          `Fork quote · ${when(result.plan.source.capturedAt)}${fundingLabel(result.plan.market.fundingSamples.length)}${limitLabel(result.plan.source)}`,
         );
       }
     } else if (market) {
@@ -462,7 +467,7 @@ function App() {
       setShorter(capacity ? shorterPlan(request, priced) : null);
       const date = run?.plan?.source?.capturedAt ?? snapshot?.capturedAt;
       setPreviewSource(
-        `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot${priced.fundingSamples.length ? ` · ${priced.fundingSamples.length} × 7 days of funding` : ""}`,
+        `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot${fundingLabel(priced.fundingSamples.length)}${limitLabel(limits)}`,
       );
     }
   }
@@ -582,7 +587,7 @@ function App() {
               <>
                 <div className="metrics">
                   <div>
-                    <span>Payroll at entry</span>
+                    <span>Payroll locked at the fill</span>
                     <strong>{usd(plan.shortSol * entry)}</strong>
                     <small>{plan.paydays.length} scheduled months</small>
                   </div>
@@ -903,7 +908,7 @@ function App() {
               </label>
               <label>
                 USDC funding buffer
-                <input name="buffer" type="number" defaultValue="300" min="0" step=".01" required />
+                <input name="buffer" type="number" defaultValue="500" min="0" step=".01" required />
               </label>
               <label>
                 Maximum price impact (bps)
@@ -965,6 +970,13 @@ function App() {
                         <dd>{when(preview.paydays[0].scheduledAt)}</dd>
                       </div>
                     </dl>
+                    {preview.recommendedBuffer !== null && (
+                      <p className="chart-caption">
+                        {preview.recommendedBuffer > preview.fundingBuffer
+                          ? `Raise the USDC funding buffer to ${usd(preview.recommendedBuffer)} to cover the 5th-percentile funding cost.`
+                          : `The ${usd(preview.fundingBuffer)} USDC buffer covers the 5th-percentile funding cost of ${usd(preview.recommendedBuffer)}.`}
+                      </p>
+                    )}
                     {mode === "fork" && !opened && !pending && (
                       <button
                         className="primary"
