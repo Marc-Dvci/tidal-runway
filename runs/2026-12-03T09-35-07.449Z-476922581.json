@@ -1,0 +1,3223 @@
+{
+  "startedAt": "2026-12-03T09:35:07.449Z",
+  "forkUrl": "http://127.0.0.1:18899",
+  "transactions": [
+    {
+      "label": "squads.create",
+      "signature": "8dpktprziq9TW2zFmxVALguZUUN3ExGweR1jma7W6mevHXZAsxgHEvfJkEJv5vAHXt3Bmz5Y7itwNbHc6uJVVwt",
+      "slot": 476922581,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: MultisigCreateV2",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 23068 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "lock.table",
+      "signature": "22kRBwCmZ7MFZdP6tHBgku5GNcDTEdcx3vpparFYRu2Ltkw8qWWa9xbeQJYe6tPgRC1L8QCRRrqZ16mC6h5xrZsR",
+      "slot": 476922587,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: CreateLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 10499 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "lock.table.extend",
+      "signature": "26Axc1HzZsUmxD5TMDcN6GZ2eEtURoP9pMkL9UjJnHYhynXS6gjZzZCxGbFpLaacDbDCX3oghExkP1Z3WaRER9WE",
+      "slot": 476922587,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: ExtendLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 11657 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "lock.propose",
+      "signature": "5NHw4kDpikdaW35TsHL7muEsGLtb9uKxvg53Xr4gHTjtyVbqvmeFoYhLcR3DvFrQpJ8Cu8QKKjSkKfWnCSFCNzC9",
+      "slot": 476922589,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: transaction index: 1",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 39795 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 15313 of 1360055 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "lock.approve.1",
+      "signature": "2czbYTKWFJcufXzm6Xt2mSUM7RGmSnNDyd2UoBPvtpR5diS7iSoZ4w2Uteda15xbe9H9MpipTe1Uk8JhHuWgU5H9",
+      "slot": 476922589,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9258 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "lock.approve.2",
+      "signature": "5ckMmv1vTaYjVD2daPde3jsdUCDfw64cLoPFQud7CLMKBnEitYLMGy2F4UrSAnJgFpwGkiT8UDjF3zk2YZFukU19",
+      "slot": 476922589,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9922 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "lock.approve.3",
+      "signature": "ih1d6ZqTmTpGoiFYpfyMHz5Y1ZUi9FUgUS5ErfmVtjifcMnWuVfzumypRN7zTPmdDHgFfNamCsqP61NAupekAfz",
+      "slot": 476922589,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 10740 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "lock.execute",
+      "signature": "2HdwDw6LRuo95Sa5uP7BaFEbRsPHZmz4CrE8imqnAZP7C8YgGx16jJ52cb4L78a8wGPCNfHhZ8uayZqQeUnARouH",
+      "slot": 476922606,
+      "unixTime": 1796290523,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionExecute",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: RegisterTrader",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: Trader registered successfully with 128 max positions",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1327540 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1325914 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 14665 of 1339982 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal Admin: SetTraderCapability",
+        "Program log: Capability toggle applied: PlaceLimitOrder -> enabled",
+        "Program log: Capability toggle applied: PlaceMarketOrder -> enabled",
+        "Program log: Capability toggle applied: RiskReducingTrade -> enabled",
+        "Program log: Capability toggle applied: RiskIncreasingTrade -> enabled",
+        "Program log: Capability toggle applied: DepositCollateral -> enabled",
+        "Program log: Capability toggle applied: WithdrawCollateral -> enabled",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1313419 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1311793 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 11494 of 1322690 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 183 of 1304047 compute units",
+        "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: Initialize the associated token account",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 38 of 1298954 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 235 of 1296493 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13421 of 1309396 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1285096 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 1283763 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy consumed 10225 of 1293854 compute units",
+        "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: DepositFunds",
+        "Program log: Transferring 500000000 tokens to global vault",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1275293 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program log: Updating global configuration",
+        "Program log: Deposit completed successfully",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1271441 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1269815 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 11463 of 1280681 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: ReallocTrader",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: resized trader account  (size: 5360 -> 5400, capacity: 128 -> 129)",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1260150 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1258524 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 9315 of 1267242 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: SyncNative",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1246407 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1244781 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 9872 of 1254056 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: Place Market Order",
+        "Program log: Attempting to add position to trader",
+        "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+        "Program log: Successfully added position to selected trader",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1081325 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1079695 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 150897 of 1229890 compute units",
+        "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuGEBAAAAAABSder1DQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 323580 of 1399850 compute units",
+        "Program return: SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuGEBAAAAAABSder1DQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-1.table",
+      "signature": "3fHdhzkXGkN15AwavkgJrxMxkQVrbVAtL7Xc13D3e5gHXc9d8Eh7VB6JMZsbtxQoBJUdQGEHYj9qchpksqp2Yv6r",
+      "slot": 476922608,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: CreateLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 10499 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "payday-1.table.extend",
+      "signature": "4hLGrRY7uZtrfXP4RQpiNSn9nuLjEurkoVSe56NitcamCooQ2Bjjcer3QtUyEnLxQPCTcUMMmJdjawozs8quXS8x",
+      "slot": 476922608,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: ExtendLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 11363 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "payday-1.propose",
+      "signature": "3g5uq49xW6wsMzMJ5qi332k1Ju9FsPu5SjtnHBZ7uZTCGEoNZRPbUhgySKRd73HaCnSMDLVQgZPvMynQDBcH4hsx",
+      "slot": 476922610,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: transaction index: 2",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 37863 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 13813 of 1361987 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-1.approve.1",
+      "signature": "5DJUm6VMKUQdtAL7z2m5CvmoWFQWQomDjLVtAkGQiwfK7dX8yr3ydkuxnJFGfASocXRvie4ySAKdyVtvDKTHdFpC",
+      "slot": 476922610,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9258 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-1.approve.2",
+      "signature": "cA2ss95LHDudDj9LFHDHTaSQQMLcied72tzmxhgz1usELJSacghu34XhFVLGSbjQsdycd4zvUxFbgvh1H2gmUFT",
+      "slot": 476922610,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9922 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-1.approve.3",
+      "signature": "Q59e17EVL2ch6cYhSEs4gSpbchZbAFCFEsu2vs6GqRj1txQ5xLdiGadq1RFaviwjTsMnWGqMYQ1X1irNLQQBapT",
+      "slot": 476922610,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 10740 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-1.execute",
+      "signature": "5pokS48bMjGurvdTHXdZf5wR1TZCEDKMT8SLmDhNh4F1mX5DLKdnZYvm9N8uyzVFhZNtGXa5wdRPanrFBvVsjNtV",
+      "slot": 476922619,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionExecute",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: Place Market Order",
+        "Program log: Attempting to add position to trader",
+        "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+        "Program log: Successfully added position to selected trader",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1173999 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1172369 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 154208 of 1325875 compute units",
+        "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAJK3W1QCAAAAAAAAAAAAAAAAAAAAAAAAAPQ6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: WithdrawNativeSol",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1145030 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1143404 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 18581 of 1161388 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 183 of 1135669 compute units",
+        "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: Initialize the associated token account",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 38 of 1130576 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 230 of 1128114 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13419 of 1141020 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 201 of 1124793 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 5838 of 1122805 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+        "Program log: Instruction: RouteV2",
+        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc invoke [3]",
+        "Program log: Instruction: Swap",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 83 of 1075635 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1073538 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program data: 4cpJr5MroJayNpDX0HWNHV2LiVDOx6m018ea6P+1xroNvWKhmDeTWwHdVHSYtlncQQAAAAAAAAAATwhXG5gY2UEAAAAAAAAAAAByiCMjAAAAHQQJUwIAAAAAAAAAAAAAAAAAAAAAAAAA4mQhAwAAAACfv3cAAAAAAA==",
+        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc consumed 37366 of 1108199 compute units",
+        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [3]",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 90 of 1068859 compute units",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 43754 of 1112031 compute units",
+        "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 HQQJUwIAAAA=",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 1066820 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 335934 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-2.table",
+      "signature": "64udQqWNF8d5YehpA5wTL3ngXFRKBtgu6JYaPacY4F9t1pabKGnsWuCwAtNzrpdxhxGHzvj73E4G5zAA7GHMsPYM",
+      "slot": 476922620,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: CreateLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 10499 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "payday-2.table.extend",
+      "signature": "5VneRNBQAoqW9ZE3vRd4wHsQswKETESVkg3hRjZAPSZTDgsyxNpYV1EMPk2sT2sXLs9ohaVPE5HUwNVqUxSPqGvf",
+      "slot": 476922620,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: ExtendLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 11363 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "payday-2.propose",
+      "signature": "47J3gCCRTjRq6YkNWTzosguXXC7joU4ryN4tvegAb8pSA7Ep9KEGyTGWZ8AvUKQWcknt2fS7N72tQfycUgMkYorg",
+      "slot": 476922622,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: transaction index: 3",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 42363 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 16813 of 1357487 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-2.approve.1",
+      "signature": "2ef1ULyqRFVVj6RkoJVq1ojWKWo5KBqzXtnKqKPgarmNTenp2CnUQsjWgqCbijsgPk64dtWvgw1NneLvUjyN1iko",
+      "slot": 476922622,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9258 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-2.approve.2",
+      "signature": "pYLz1DuDssruxbad3FMVBy1CuxGCHRWSB5d1wZfYWdNEgR6A4WwxBWNoPk9VSVpF3SYZim9S1vaZRwG7kCk46Vx",
+      "slot": 476922622,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9922 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-2.approve.3",
+      "signature": "ZpMLv9TNmCHy6Ls25TSWvEqrD1pm9N1pH6FL94br2EdomH1p7kUSjWuNmLmSCZmgedUDbAmeGqhzUPCwMgv8E7D",
+      "slot": 476922622,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 10740 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "payday-2.execute",
+      "signature": "7NEtuAm4faN9odGxDRg81tywohX5U4boL7XnAhph9kE9ZySFa7pc7em4qjsVQCjFTdVryRKnx2nEwtFKQ21ny8b",
+      "slot": 476922628,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionExecute",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: Place Market Order",
+        "Program log: Attempting to add position to trader",
+        "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+        "Program log: Successfully added position to selected trader",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1173955 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1172325 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 154252 of 1325875 compute units",
+        "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAJ+8JlQCAAAAAAAAAAAAAAAAAAAAAAAAAPQ6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: WithdrawNativeSol",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1144842 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1143216 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 18725 of 1161344 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 183 of 1135481 compute units",
+        "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program 11111111111111111111111111111111 invoke [3]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: Initialize the associated token account",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 38 of 1130388 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 230 of 1127926 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13419 of 1140832 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 201 of 1124605 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 5838 of 1122617 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+        "Program log: Instruction: RouteV2",
+        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc invoke [3]",
+        "Program log: Instruction: Swap",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 83 of 1075458 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1073361 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program data: 4cpJr5MroJayNpDX0HWNHV2LiVDOx6m018ea6P+1xroNvWKhmDeTWwFBowLTMibcQQAAAAAAAAAAtdDgPgnl2EEAAAAAAAAAAAByiCMjAAAAw2AFUwIAAAAAAAAAAAAAAAAAAAAAAAAA4WQhAwAAAACgv3cAAAAAAA==",
+        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc consumed 37355 of 1108011 compute units",
+        "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [3]",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 90 of 1068682 compute units",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 43743 of 1111843 compute units",
+        "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 w2AFUwIAAAA=",
+        "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 1066643 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 336111 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "unlock.table",
+      "signature": "47u7b3mF4F11bkj6RhcUxT8mGQMj7SeXkWcWjvHbWe7KoKeu2HXBK8N3atKLFa1ZWFLC8mfpsi3xax6XFEghpSJt",
+      "slot": 476922631,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: CreateLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 10499 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "unlock.table.extend",
+      "signature": "3eey8r9RaXd3jHSUN5CPjF5ZcymcXKKoUcZZADkHC8LDySFWgTe7ScezCuLGxXeArXfy4JJPbrBFAYMPU36vnomX",
+      "slot": 476922631,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: ExtendLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 9010 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "unlock.propose",
+      "signature": "5wkWhfS3oTTDaxaX9Aw6EKXVauDAbeiZt2EeViGxjk5kcU5aL2RPYumNneyNcgKXCEiY8ykPh5dCBD3WrTbLGf56",
+      "slot": 476922633,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: transaction index: 4",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 25780 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 13813 of 1374070 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "unlock.approve.1",
+      "signature": "39gG2TKxBWKVGK2XKCJogyg1v42QzJC6iwdMMTa1mRvumi9K8snDmHijnytP5fvyzHLcrC3bdmXRNNE9haZT2Q4R",
+      "slot": 476922633,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9258 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "unlock.approve.2",
+      "signature": "5R5JLtZQobgu7aWFVH1pfmSD1NtdvNmf7D4PqDc2z3WDQ51hL4vJYmduFE9K9SbofBxb12Tb4qoqUrA69huPGeCW",
+      "slot": 476922633,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9922 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "unlock.approve.3",
+      "signature": "RDzekEqHWtZXcNor9Lwp3yPuJNULb6SpZQYJ6U6CP51RsSV3SMnJP29Xa4cvzg1GjbrgLEtXzqn2ndUSotkUisf",
+      "slot": 476922633,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 10740 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "unlock.execute",
+      "signature": "33w1AA9ix57VJczm5gGvSykSiKeCrmCHGQVcQGDrRkqomN4xWaz429yrmmKpYNhfreS8t4FMQG2pNYgqBe3A9Ffd",
+      "slot": 476922640,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionExecute",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: Place Market Order",
+        "Program log: Attempting to add position to trader",
+        "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+        "Program log: Successfully added position to selected trader",
+        "Program log: SPLINE_UNCROSS: Created slide orders - bid_price=6623 ask_price=6624",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1200397 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1198767 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 156099 of 1354164 compute units",
+        "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAABdamlAJAAAAAAAAAAAAAAAAAAAAAAAAANDrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: Phoenix Eternal: WithdrawNativeSol",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1175836 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1174210 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 14173 of 1187786 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 227993 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "release-buffer.table",
+      "signature": "5vDyRGgycBtNJn6kzQ7HykseCbxDLUfFiEHHdB8Vz8L5V92UGBrTQ9TkmNFMVRgPQbf4BQaSxWcGdhBhLCPSnRTj",
+      "slot": 476922640,
+      "unixTime": 1801647315,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: CreateLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 10499 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "release-buffer.table.extend",
+      "signature": "4NEBJGpsiJ1gkEfahvhnLhjdBbZyqzmPBJvr68RP7EQaZGF1dGNBbTaZzhXbgfREnEkuFtkBCqQ6N79kgCex4ryq",
+      "slot": 476922641,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 invoke [1]",
+        "Program log: Instruction: ExtendLookupTable",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program AddressLookupTab1e1111111111111111111111111 consumed 11069 of 1399850 compute units",
+        "Program AddressLookupTab1e1111111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "release-buffer.propose",
+      "signature": "2E7X6g141AjqCcxdMgeAJohxBjVXakxnnYYoKsChkgygRg8nKtLCUjnWXsAw2cN4fc28QHSB77bLmHsWC7kaeSDS",
+      "slot": 476922643,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program log: transaction index: 5",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 31719 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalCreate",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 15313 of 1368131 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "release-buffer.approve.1",
+      "signature": "4xuV4kz3ezVBJ5RQVKDoce9fMAqWn2psfVweV7rEyXDTGPY1KWZRoHCHJKpPZoE2FwFvUj2shmXbMZmiWLXcFLJh",
+      "slot": 476922643,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9258 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "release-buffer.approve.2",
+      "signature": "2rTHbAXSBeXR3K2A8hzSXKi3jqxwjjgt4tj9hxnPGfFstnWVncqeLcwqZ4mSNotztrjMRK5RuoAmpiTG5iQbc6hL",
+      "slot": 476922643,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 9922 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "release-buffer.approve.3",
+      "signature": "4EzGyTLrKqRr7cajGCko53kB64tLXRUXsxux4uFvW5w5RgKezofozJWEdrULURkFy6ky8TpYBeaxDgJv5uxZW9m6",
+      "slot": 476922643,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: ProposalApprove",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 10740 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    },
+    {
+      "label": "release-buffer.execute",
+      "signature": "5fHzWyWiisQzZBTwheEUB6GK8oXhWzw76YTKdHsKx1mkvpvnHsvEg2bwcnyZSTD72FPRJyWf2DmaPGSnkregGkUq",
+      "slot": 476922643,
+      "unixTime": null,
+      "error": null,
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+        "Program log: Instruction: VaultTransactionExecute",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 4337 of 1354989 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 126 of 1349188 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+        "Program log: CreateIdempotent",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 5838 of 1347275 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+        "Program log: after settle funding",
+        "Program log: Withdraw request processed successfully: 446368778",
+        "Program log: Transferring 446368778 tokens from global vault",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 134 of 1313632 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1311606 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1309979 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 21384 of 1330766 compute units",
+        "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+        "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy invoke [2]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 126 of 1298451 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 130 of 1296918 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1295543 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy consumed 11801 of 1307253 compute units",
+        "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy success",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 106604 of 1399850 compute units",
+        "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+      ]
+    }
+  ],
+  "states": {
+    "multisig": {
+      "address": "4VUoMGa8VSunNrzjeCDddGzRXhbzXLckj9VV8Cs5nmNA",
+      "vault": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "threshold": 3,
+      "members": [
+        "3eHscqCtKLwK5tmAt1gJadi1poZvkpdu3x8mKkKv5Bxq",
+        "57voWayt2KtksiHiMNMu1JoeSoAhzY2A8ecGA1jpjHdf",
+        "95FuWSVezQYuUbQ1pGHPPmexcfjWVfWAjKPJHhrajRoo",
+        "D2d6rEXTPzJPUAeeLpgP19TD1XzHhYNg7cjGt1VVDqwh",
+        "FdDCDCZx2vSKH5D9AytKrzHAXvxriMc1srS8yrCgbkkD"
+      ]
+    },
+    "onboardingPermission": {
+      "address": "DfHHZsFiyBnZSUzS47WvNGmavJWgrsof1zW6r2R7FyPD",
+      "permissionAuthority": "8wTcJdg4Xw3wnvmBu7Sokn3c2UnnHUhuB5g9sfeCMidR",
+      "delegatedKey": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "permission": "16",
+      "expiresAtTimestamp": "0",
+      "allowedSignerActions": "-1"
+    },
+    "lock": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "479006526",
+        "flags": 62,
+        "globalPositionSequenceNumber": 1,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "905520000000",
+      "positions": {
+        "len": "1",
+        "capacity": "129",
+        "entries": [
+          {
+            "key": "0",
+            "value": {
+              "baseLotPosition": "-90552",
+              "virtualQuoteLotPosition": "59981351700",
+              "cumulativeFundingSnapshot": "51489",
+              "positionSequenceNumber": 1,
+              "accumulatedFundingForActivePosition": "0"
+            }
+          }
+        ]
+      }
+    },
+    "payday-1-before": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "479006526",
+        "flags": 62,
+        "globalPositionSequenceNumber": 1,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "905520000000",
+      "positions": {
+        "len": "1",
+        "capacity": "129",
+        "entries": [
+          {
+            "key": "0",
+            "value": {
+              "baseLotPosition": "-90552",
+              "virtualQuoteLotPosition": "59981351700",
+              "cumulativeFundingSnapshot": "51489",
+              "positionSequenceNumber": 1,
+              "accumulatedFundingForActivePosition": "0"
+            }
+          }
+        ]
+      }
+    },
+    "payday-1": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "470666970",
+        "flags": 62,
+        "globalPositionSequenceNumber": 1,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "754600000000",
+      "positions": {
+        "len": "1",
+        "capacity": "129",
+        "entries": [
+          {
+            "key": "0",
+            "value": {
+              "baseLotPosition": "-75460",
+              "virtualQuoteLotPosition": "49984459750",
+              "cumulativeFundingSnapshot": "51489",
+              "positionSequenceNumber": 1,
+              "accumulatedFundingForActivePosition": "0"
+            }
+          }
+        ]
+      }
+    },
+    "payday-2-before": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "470666970",
+        "flags": 62,
+        "globalPositionSequenceNumber": 1,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "754600000000",
+      "positions": {
+        "len": "1",
+        "capacity": "129",
+        "entries": [
+          {
+            "key": "0",
+            "value": {
+              "baseLotPosition": "-75460",
+              "virtualQuoteLotPosition": "49984459750",
+              "cumulativeFundingSnapshot": "51489",
+              "positionSequenceNumber": 1,
+              "accumulatedFundingForActivePosition": "0"
+            }
+          }
+        ]
+      }
+    },
+    "payday-2": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "465799529",
+        "flags": 62,
+        "globalPositionSequenceNumber": 1,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "603680000000",
+      "positions": {
+        "len": "1",
+        "capacity": "129",
+        "entries": [
+          {
+            "key": "0",
+            "value": {
+              "baseLotPosition": "-60368",
+              "virtualQuoteLotPosition": "39987567800",
+              "cumulativeFundingSnapshot": "51489",
+              "positionSequenceNumber": 1,
+              "accumulatedFundingForActivePosition": "0"
+            }
+          }
+        ]
+      }
+    },
+    "unlock-before": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "465799529",
+        "flags": 62,
+        "globalPositionSequenceNumber": 1,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "603680000000",
+      "positions": {
+        "len": "1",
+        "capacity": "129",
+        "entries": [
+          {
+            "key": "0",
+            "value": {
+              "baseLotPosition": "-60368",
+              "virtualQuoteLotPosition": "39987567800",
+              "cumulativeFundingSnapshot": "51489",
+              "positionSequenceNumber": 1,
+              "accumulatedFundingForActivePosition": "0"
+            }
+          }
+        ]
+      }
+    },
+    "unlock": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "446368778",
+        "flags": 62,
+        "globalPositionSequenceNumber": 2,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "0",
+      "positions": {
+        "len": "0",
+        "capacity": "129",
+        "entries": []
+      }
+    },
+    "release-buffer": {
+      "address": "3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+      "authority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+      "disablePositionAuthoritySwap": true,
+      "traderState": {
+        "quoteLotCollateral": "0",
+        "flags": 62,
+        "globalPositionSequenceNumber": 2,
+        "makerFeeOverrideMultiplier": 0,
+        "takerFeeOverrideMultiplier": 0
+      },
+      "nativeSolLamports": "0",
+      "positions": {
+        "len": "0",
+        "capacity": "129",
+        "entries": []
+      }
+    }
+  },
+  "actions": {
+    "lock": {
+      "receipt": {
+        "label": "lock.execute",
+        "signature": "2HdwDw6LRuo95Sa5uP7BaFEbRsPHZmz4CrE8imqnAZP7C8YgGx16jJ52cb4L78a8wGPCNfHhZ8uayZqQeUnARouH",
+        "slot": 476922606,
+        "unixTime": 1796290523,
+        "error": null,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+          "Program log: Instruction: VaultTransactionExecute",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: RegisterTrader",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: Trader registered successfully with 128 max positions",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1327540 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1325914 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 14665 of 1339982 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal Admin: SetTraderCapability",
+          "Program log: Capability toggle applied: PlaceLimitOrder -> enabled",
+          "Program log: Capability toggle applied: PlaceMarketOrder -> enabled",
+          "Program log: Capability toggle applied: RiskReducingTrade -> enabled",
+          "Program log: Capability toggle applied: RiskIncreasingTrade -> enabled",
+          "Program log: Capability toggle applied: DepositCollateral -> enabled",
+          "Program log: Capability toggle applied: WithdrawCollateral -> enabled",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1313419 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1311793 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 11494 of 1322690 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 183 of 1304047 compute units",
+          "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: Initialize the associated token account",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 38 of 1298954 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 235 of 1296493 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13421 of 1309396 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1285096 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 119 of 1283763 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy consumed 10225 of 1293854 compute units",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: DepositFunds",
+          "Program log: Transferring 500000000 tokens to global vault",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1275293 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program log: Updating global configuration",
+          "Program log: Deposit completed successfully",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1271441 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1269815 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 11463 of 1280681 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: ReallocTrader",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: resized trader account  (size: 5360 -> 5400, capacity: 128 -> 129)",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1260150 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1258524 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 9315 of 1267242 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: SyncNative",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1246407 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1244781 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 9872 of 1254056 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: Place Market Order",
+          "Program log: Attempting to add position to trader",
+          "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+          "Program log: Successfully added position to selected trader",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1081325 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1079695 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 150897 of 1229890 compute units",
+          "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuGEBAAAAAABSder1DQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 323580 of 1399850 compute units",
+          "Program return: SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuGEBAAAAAABSder1DQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+        ]
+      },
+      "result": {
+        "baseLots": "-90552",
+        "virtualQuoteLots": "59981351700",
+        "accruedFundingQuoteLots": "0",
+        "unsettledFundingQuoteLots": "0",
+        "nativeSolLamports": "905520000000",
+        "quoteCollateral": "479006526",
+        "vaultUsdc": "1500000000",
+        "vaultSolLamports": "1505450429320",
+        "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+        "delegateSwapDisabled": true
+      },
+      "priceSourceSlot": 476922606,
+      "entryPrice": 66.23967631857938
+    },
+    "payday-1": {
+      "receipt": {
+        "label": "payday-1.execute",
+        "signature": "5pokS48bMjGurvdTHXdZf5wR1TZCEDKMT8SLmDhNh4F1mX5DLKdnZYvm9N8uyzVFhZNtGXa5wdRPanrFBvVsjNtV",
+        "slot": 476922619,
+        "unixTime": null,
+        "error": null,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+          "Program log: Instruction: VaultTransactionExecute",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: Place Market Order",
+          "Program log: Attempting to add position to trader",
+          "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+          "Program log: Successfully added position to selected trader",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1173999 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1172369 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 154208 of 1325875 compute units",
+          "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAJK3W1QCAAAAAAAAAAAAAAAAAAAAAAAAAPQ6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: WithdrawNativeSol",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1145030 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1143404 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 18581 of 1161388 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 183 of 1135669 compute units",
+          "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: Initialize the associated token account",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 38 of 1130576 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 230 of 1128114 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13419 of 1141020 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 201 of 1124793 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 5838 of 1122805 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program log: Instruction: RouteV2",
+          "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc invoke [3]",
+          "Program log: Instruction: Swap",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 83 of 1075635 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1073538 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program data: 4cpJr5MroJayNpDX0HWNHV2LiVDOx6m018ea6P+1xroNvWKhmDeTWwHdVHSYtlncQQAAAAAAAAAATwhXG5gY2UEAAAAAAAAAAAByiCMjAAAAHQQJUwIAAAAAAAAAAAAAAAAAAAAAAAAA4mQhAwAAAACfv3cAAAAAAA==",
+          "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc consumed 37366 of 1108199 compute units",
+          "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [3]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 90 of 1068859 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 43754 of 1112031 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 HQQJUwIAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 1066820 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 335934 of 1399850 compute units",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+        ]
+      },
+      "result": {
+        "baseLots": "-75460",
+        "virtualQuoteLots": "49984459750",
+        "accruedFundingQuoteLots": "0",
+        "unsettledFundingQuoteLots": "0",
+        "nativeSolLamports": "754600000000",
+        "quoteCollateral": "470666970",
+        "vaultUsdc": "11483034397",
+        "vaultSolLamports": "1505450429320",
+        "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+        "delegateSwapDisabled": true
+      },
+      "sale": {
+        "route": [
+          "Whirlpool"
+        ],
+        "pools": [
+          "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
+        ],
+        "inLamports": "150920000000",
+        "quoteMicroUsdc": "9983033181",
+        "minMicroUsdc": "9953084082"
+      },
+      "priceSourceSlot": 476922616,
+      "usdcToVault": 9983.034397,
+      "realizedQuoteChange": -8.339556,
+      "netDeliveredUsd": 9974.694841,
+      "scheduledAt": "2027-01-03T09:35:08.692Z"
+    },
+    "payday-2": {
+      "receipt": {
+        "label": "payday-2.execute",
+        "signature": "7NEtuAm4faN9odGxDRg81tywohX5U4boL7XnAhph9kE9ZySFa7pc7em4qjsVQCjFTdVryRKnx2nEwtFKQ21ny8b",
+        "slot": 476922628,
+        "unixTime": null,
+        "error": null,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+          "Program log: Instruction: VaultTransactionExecute",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: Place Market Order",
+          "Program log: Attempting to add position to trader",
+          "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+          "Program log: Successfully added position to selected trader",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1173955 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1172325 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 154252 of 1325875 compute units",
+          "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAAJ+8JlQCAAAAAAAAAAAAAAAAAAAAAAAAAPQ6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: WithdrawNativeSol",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1144842 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1143216 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 18725 of 1161344 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 183 of 1135481 compute units",
+          "Program return: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA pQAAAAAAAAA=",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program 11111111111111111111111111111111 invoke [3]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: Initialize the associated token account",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 38 of 1130388 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 230 of 1127926 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 13419 of 1140832 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 201 of 1124605 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 5838 of 1122617 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [2]",
+          "Program log: Instruction: RouteV2",
+          "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc invoke [3]",
+          "Program log: Instruction: Swap",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 83 of 1075458 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [4]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1073361 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program data: 4cpJr5MroJayNpDX0HWNHV2LiVDOx6m018ea6P+1xroNvWKhmDeTWwFBowLTMibcQQAAAAAAAAAAtdDgPgnl2EEAAAAAAAAAAAByiCMjAAAAw2AFUwIAAAAAAAAAAAAAAAAAAAAAAAAA4WQhAwAAAACgv3cAAAAAAA==",
+          "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc consumed 37355 of 1108011 compute units",
+          "Program whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 invoke [3]",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 90 of 1068682 compute units",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 consumed 43743 of 1111843 compute units",
+          "Program return: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 w2AFUwIAAAA=",
+          "Program JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 118 of 1066643 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 336111 of 1399850 compute units",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+        ]
+      },
+      "result": {
+        "baseLots": "-60368",
+        "virtualQuoteLots": "39987567800",
+        "accruedFundingQuoteLots": "0",
+        "unsettledFundingQuoteLots": "0",
+        "nativeSolLamports": "603680000000",
+        "quoteCollateral": "465799529",
+        "vaultUsdc": "21465830368",
+        "vaultSolLamports": "1505450429320",
+        "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+        "delegateSwapDisabled": true
+      },
+      "sale": {
+        "route": [
+          "Whirlpool"
+        ],
+        "pools": [
+          "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
+        ],
+        "inLamports": "150920000000",
+        "quoteMicroUsdc": "9982886426",
+        "minMicroUsdc": "9952937767"
+      },
+      "priceSourceSlot": 476922625,
+      "usdcToVault": 9982.795971,
+      "realizedQuoteChange": -4.867441,
+      "netDeliveredUsd": 9977.92853,
+      "scheduledAt": "2027-02-03T09:35:08.692Z"
+    },
+    "unlock": {
+      "receipt": {
+        "label": "unlock.execute",
+        "signature": "33w1AA9ix57VJczm5gGvSykSiKeCrmCHGQVcQGDrRkqomN4xWaz429yrmmKpYNhfreS8t4FMQG2pNYgqBe3A9Ffd",
+        "slot": 476922640,
+        "unixTime": null,
+        "error": null,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+          "Program log: Instruction: VaultTransactionExecute",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: Place Market Order",
+          "Program log: Attempting to add position to trader",
+          "Program log: 3RTevVPuwRE8yg1kw5BPevPsmiVhAeLUyL2YVvqgzLfK",
+          "Program log: Successfully added position to selected trader",
+          "Program log: SPLINE_UNCROSS: Created slide orders - bid_price=6623 ask_price=6624",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1200397 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1198767 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 156099 of 1354164 compute units",
+          "Program return: EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih AAAAAAAAAAAAAAAAAAAAABdamlAJAAAAAAAAAAAAAAAAAAAAAAAAANDrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: Phoenix Eternal: WithdrawNativeSol",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1175836 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1174210 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 14173 of 1187786 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 227993 of 1399850 compute units",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+        ]
+      },
+      "result": {
+        "baseLots": "0",
+        "virtualQuoteLots": "0",
+        "accruedFundingQuoteLots": "0",
+        "unsettledFundingQuoteLots": "0",
+        "nativeSolLamports": "0",
+        "quoteCollateral": "446368778",
+        "vaultUsdc": "21465830368",
+        "vaultSolLamports": "2109130429320",
+        "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+        "delegateSwapDisabled": true
+      },
+      "priceSourceSlot": 476922640
+    },
+    "releaseBuffer": {
+      "receipt": {
+        "label": "release-buffer.execute",
+        "signature": "5fHzWyWiisQzZBTwheEUB6GK8oXhWzw76YTKdHsKx1mkvpvnHsvEg2bwcnyZSTD72FPRJyWf2DmaPGSnkregGkUq",
+        "slot": 476922643,
+        "unixTime": null,
+        "error": null,
+        "logs": [
+          "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+          "Program ComputeBudget111111111111111111111111111111 success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf invoke [1]",
+          "Program log: Instruction: VaultTransactionExecute",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 4337 of 1354989 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 126 of 1349188 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [2]",
+          "Program log: CreateIdempotent",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 5838 of 1347275 compute units",
+          "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [2]",
+          "Program log: after settle funding",
+          "Program log: Withdraw request processed successfully: 446368778",
+          "Program log: Transferring 446368778 tokens from global vault",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 134 of 1313632 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 620 of 1311606 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih invoke [3]",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 466 of 1309979 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih consumed 21384 of 1330766 compute units",
+          "Program EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih success",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy invoke [2]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 126 of 1298451 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 130 of 1296918 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [3]",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 76 of 1295543 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy consumed 11801 of 1307253 compute units",
+          "Program EMBERpYNE6ehWmXymZZS2skiFmCa9V5dp14e1iduM5qy success",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf consumed 106604 of 1399850 compute units",
+          "Program SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf success"
+        ]
+      },
+      "result": {
+        "baseLots": "0",
+        "virtualQuoteLots": "0",
+        "accruedFundingQuoteLots": "0",
+        "unsettledFundingQuoteLots": "0",
+        "nativeSolLamports": "0",
+        "quoteCollateral": "0",
+        "vaultUsdc": "21912199146",
+        "vaultSolLamports": "2109130429320",
+        "positionAuthority": "GQunSd1PPN6CV6XDR5b6TEy1aWuHF8x7hajGuioKJDJ4",
+        "delegateSwapDisabled": true
+      }
+    }
+  },
+  "plan": {
+    "input": {
+      "monthlyBurn": 10000,
+      "months": 6,
+      "collateralRatio": 1,
+      "fundingBuffer": 500,
+      "impactBps": 10,
+      "startAt": "2026-12-03T09:35:08.692Z",
+      "vaultSol": 2410.9,
+      "vaultUsdc": 2000
+    },
+    "market": {
+      "status": "active",
+      "mark": 66.26,
+      "index": 66.28,
+      "mid": 66.255,
+      "slot": 476922597,
+      "oracleSlot": 476922597,
+      "oracleMaxAgeSlots": 50,
+      "baseLotDecimals": 2,
+      "priceTick": 0.01,
+      "spotWeight": 0.8,
+      "maintenanceFactor": 0.5,
+      "positivePnlFactor": 1,
+      "takerFee": 0.00035,
+      "nativeSolCap": 1000,
+      "leverageTiers": [
+        {
+          "maxLots": 32164684,
+          "leverage": 25,
+          "orderFactor": 1
+        },
+        {
+          "maxLots": 32164685,
+          "leverage": 1,
+          "orderFactor": 1
+        },
+        {
+          "maxLots": 32164686,
+          "leverage": 1,
+          "orderFactor": 1
+        },
+        {
+          "maxLots": 32164687,
+          "leverage": 1,
+          "orderFactor": 1
+        }
+      ],
+      "bids": [
+        [
+          66.25,
+          58
+        ],
+        [
+          66.24,
+          77
+        ],
+        [
+          66.23,
+          105.69
+        ],
+        [
+          66.22,
+          452.97
+        ],
+        [
+          66.21,
+          2038.38
+        ],
+        [
+          66.18,
+          2989.63
+        ],
+        [
+          66.15,
+          2994.16
+        ],
+        [
+          66.13,
+          2811.46
+        ],
+        [
+          66.1,
+          5459.85
+        ],
+        [
+          66.07,
+          10398.78
+        ],
+        [
+          66.06,
+          0.66
+        ],
+        [
+          66.03,
+          332.18
+        ],
+        [
+          66.02,
+          376.38
+        ],
+        [
+          66.01,
+          332.18
+        ],
+        [
+          66,
+          332.18
+        ],
+        [
+          65.99,
+          332.18
+        ],
+        [
+          65.98,
+          332.18
+        ],
+        [
+          65.97,
+          332.18
+        ],
+        [
+          65.95,
+          28
+        ],
+        [
+          65.93,
+          0.01
+        ],
+        [
+          65.87,
+          0.66
+        ],
+        [
+          65.85,
+          102.39
+        ],
+        [
+          65.77,
+          20.17
+        ],
+        [
+          65.72,
+          56
+        ],
+        [
+          65.69,
+          0.66
+        ],
+        [
+          65.6,
+          2.5
+        ],
+        [
+          65.55,
+          1000
+        ],
+        [
+          65.52,
+          20.17
+        ],
+        [
+          65.5,
+          0.66
+        ],
+        [
+          65.41,
+          0.01
+        ],
+        [
+          65.31,
+          0.66
+        ],
+        [
+          65.27,
+          20.17
+        ],
+        [
+          65.25,
+          3.57
+        ],
+        [
+          65.21,
+          2.15
+        ],
+        [
+          65.14,
+          181.19
+        ],
+        [
+          65.13,
+          181.19
+        ],
+        [
+          65.12,
+          181.85
+        ],
+        [
+          65.11,
+          181.19
+        ],
+        [
+          65.1,
+          181.19
+        ],
+        [
+          65.09,
+          181.19
+        ],
+        [
+          65.08,
+          181.19
+        ],
+        [
+          65.07,
+          181.19
+        ],
+        [
+          65.06,
+          181.19
+        ],
+        [
+          65.05,
+          181.19
+        ],
+        [
+          65.04,
+          181.19
+        ],
+        [
+          65.03,
+          181.19
+        ],
+        [
+          65.02,
+          201.36
+        ],
+        [
+          65.01,
+          181.19
+        ],
+        [
+          65,
+          181.19
+        ],
+        [
+          64.99,
+          181.19
+        ],
+        [
+          64.98,
+          181.19
+        ],
+        [
+          64.97,
+          181.19
+        ],
+        [
+          64.96,
+          181.19
+        ],
+        [
+          64.95,
+          181.19
+        ],
+        [
+          64.94,
+          181.19
+        ],
+        [
+          64.93,
+          181.85
+        ],
+        [
+          64.92,
+          181.19
+        ],
+        [
+          64.91,
+          181.19
+        ],
+        [
+          64.9,
+          181.2
+        ],
+        [
+          64.89,
+          181.19
+        ],
+        [
+          64.88,
+          181.19
+        ],
+        [
+          64.87,
+          181.19
+        ],
+        [
+          64.86,
+          181.19
+        ],
+        [
+          64.85,
+          181.19
+        ],
+        [
+          64.84,
+          181.19
+        ],
+        [
+          64.83,
+          181.19
+        ],
+        [
+          64.82,
+          181.19
+        ],
+        [
+          64.81,
+          181.19
+        ],
+        [
+          64.8,
+          181.19
+        ],
+        [
+          64.79,
+          181.19
+        ],
+        [
+          64.78,
+          181.19
+        ],
+        [
+          64.77,
+          201.36
+        ],
+        [
+          64.76,
+          181.19
+        ],
+        [
+          64.75,
+          181.19
+        ],
+        [
+          64.74,
+          181.85
+        ],
+        [
+          64.73,
+          181.19
+        ],
+        [
+          64.72,
+          181.19
+        ],
+        [
+          64.71,
+          181.19
+        ],
+        [
+          64.7,
+          181.19
+        ],
+        [
+          64.69,
+          181.19
+        ],
+        [
+          64.68,
+          181.19
+        ],
+        [
+          64.67,
+          181.19
+        ],
+        [
+          64.66,
+          181.19
+        ],
+        [
+          64.65,
+          181.19
+        ],
+        [
+          64.64,
+          181.19
+        ],
+        [
+          64.63,
+          186.28
+        ],
+        [
+          64.62,
+          181.19
+        ],
+        [
+          64.61,
+          181.19
+        ],
+        [
+          64.6,
+          181.19
+        ],
+        [
+          64.59,
+          181.19
+        ],
+        [
+          64.58,
+          181.19
+        ],
+        [
+          64.57,
+          181.19
+        ],
+        [
+          64.56,
+          181.19
+        ],
+        [
+          64.55,
+          181.19
+        ],
+        [
+          64.52,
+          20.17
+        ],
+        [
+          64.5,
+          10
+        ],
+        [
+          64.27,
+          20.17
+        ],
+        [
+          64.02,
+          20.17
+        ],
+        [
+          64,
+          1000.5
+        ],
+        [
+          63.76,
+          20.17
+        ],
+        [
+          63.56,
+          2.15
+        ],
+        [
+          63.51,
+          20.17
+        ],
+        [
+          63.26,
+          20.17
+        ],
+        [
+          63.1,
+          2.5
+        ],
+        [
+          63.01,
+          20.17
+        ],
+        [
+          63,
+          1007.93
+        ],
+        [
+          62.76,
+          20.17
+        ],
+        [
+          62.51,
+          20.18
+        ],
+        [
+          62.26,
+          20.18
+        ],
+        [
+          62.1,
+          6
+        ],
+        [
+          62,
+          2
+        ],
+        [
+          61.91,
+          1.43
+        ],
+        [
+          61.5,
+          5
+        ],
+        [
+          61.1,
+          2.5
+        ],
+        [
+          60.1,
+          1
+        ],
+        [
+          55.1,
+          1
+        ],
+        [
+          48,
+          3.75
+        ],
+        [
+          40,
+          17.61
+        ],
+        [
+          37.09,
+          0.01
+        ],
+        [
+          37.08,
+          0.01
+        ],
+        [
+          35,
+          15
+        ],
+        [
+          1.8,
+          7.54
+        ],
+        [
+          1,
+          22
+        ]
+      ],
+      "fundingSamples": [
+        -0.004831356666666635,
+        -0.00503606166666662,
+        -0.005223074999999961,
+        -0.005440578333333293,
+        -0.005602421666666639,
+        -0.005687124999999978,
+        -0.0057587916666666464,
+        -0.005845526666666652,
+        -0.005865073333333322,
+        -0.005861699999999995,
+        -0.005840998333333338,
+        -0.005817471666666683,
+        -0.005788361666666676,
+        -0.005750773333333334,
+        -0.005688653333333326,
+        -0.005647671666666656,
+        -0.005649583333333328,
+        -0.005723273333333315,
+        -0.005733879999999975,
+        -0.0057721849999999636,
+        -0.0058222599999999585,
+        -0.005810853333333297,
+        -0.005810256666666605,
+        -0.0058444983333332855,
+        -0.005859778333333273,
+        -0.0058414099999999506,
+        -0.005805789999999949,
+        -0.00577144166666662,
+        -0.00580560666666662,
+        -0.005949169999999951,
+        -0.006025644999999937,
+        -0.006148641666666612,
+        -0.006344784999999951,
+        -0.006527049999999948,
+        -0.006724321666666616,
+        -0.006828686666666618,
+        -0.006845648333333274,
+        -0.0069057116666666135,
+        -0.007047474999999944,
+        -0.0071101116666665975,
+        -0.007138833333333262,
+        -0.00714528999999993,
+        -0.0071967116666666235,
+        -0.007244383333333314,
+        -0.007302016666666656,
+        -0.007244388333333316,
+        -0.007202948333333332,
+        -0.007229213333333332,
+        -0.007280986666666668,
+        -0.007400966666666682,
+        -0.007469511666666695,
+        -0.00764270500000002,
+        -0.007807483333333315,
+        -0.007782641666666668,
+        -0.0077662366666666595,
+        -0.007648878333333351,
+        -0.007701018333333338,
+        -0.00768707833333337,
+        -0.007517203333333348,
+        -0.00721357500000001,
+        -0.006895155000000012,
+        -0.006506711666666688,
+        -0.006079913333333348,
+        -0.006129001666666675,
+        -0.006175971666666664,
+        -0.005773526666666669,
+        -0.005369033333333325,
+        -0.004983809999999997,
+        -0.004712489999999999,
+        -0.004347271666666676,
+        -0.003926233333333334,
+        -0.003567565000000002,
+        -0.0031660250000000133,
+        -0.0027688983333333484,
+        -0.002379548333333351,
+        -0.0019239600000000234,
+        -0.0014290616666666897,
+        -0.0008169983333333541,
+        -0.00029004999999999727,
+        0.0004940150000000139,
+        0.0012730166666666649,
+        0.00212215,
+        0.002843668333333319,
+        0.0035735916666666564,
+        0.00415865,
+        0.00487479833333333,
+        0.0057524533333333655,
+        0.006547515000000027,
+        0.0072172550000000266,
+        0.007976883333333355,
+        0.008618453333333352,
+        0.009097923333333351,
+        0.009482336666666681,
+        0.009733156666666668,
+        0.009841089999999997,
+        0.009995468333333323,
+        0.010186496666666642,
+        0.010465004999999972,
+        0.010818696666666659,
+        0.01111137333333336,
+        0.011469088333333348,
+        0.011904255000000027,
+        0.012250290000000014,
+        0.012690211666666689,
+        0.012888965000000028,
+        0.012957058333333358,
+        0.013118791666666702,
+        0.013301725000000025,
+        0.013503003333333357,
+        0.013772336666666695,
+        0.01406812000000003,
+        0.014406698333333351,
+        0.01462340666666667,
+        0.014893183333333327,
+        0.01516448333333335,
+        0.015333350000000011,
+        0.015581173333333365,
+        0.01597629833333333,
+        0.01619405666666665,
+        0.016597218333333323,
+        0.016844463333333323,
+        0.017235823333333334,
+        0.01766891333333334,
+        0.017821374999999993,
+        0.018146704999999982,
+        0.018500063333333323,
+        0.01903276833333334,
+        0.01942053166666668,
+        0.019759506666666673,
+        0.02017098333333335,
+        0.020416998333333363,
+        0.02052650333333337,
+        0.020852501666666686,
+        0.021036414999999992,
+        0.021031061666666656,
+        0.021065033333333327,
+        0.02125140666666664,
+        0.02153091166666665,
+        0.02176517499999997,
+        0.0218976933333333,
+        0.022302703333333295,
+        0.0229100533333333,
+        0.02346514333333329,
+        0.023888303333333284,
+        0.02429560833333326,
+        0.024490839999999924,
+        0.024425963333333283,
+        0.024458143333333293,
+        0.024381891666666634,
+        0.024353619999999996,
+        0.024275578333333325,
+        0.023893009999999992,
+        0.023558861666666677,
+        0.02344816000000003,
+        0.023542571666666706,
+        0.023753348333333372,
+        0.02422795166666672,
+        0.02460220500000005,
+        0.024788008333333392,
+        0.025232058333333376,
+        0.025367758333333365,
+        0.025560645000000024,
+        0.025534920000000044,
+        0.025322661666666704,
+        0.025297495000000034,
+        0.025427550000000035,
+        0.02558739333333337,
+        0.025519656666666706,
+        0.025334005000000045,
+        0.02515243833333339,
+        0.025047951666666672,
+        0.02496803833333335,
+        0.02464159500000001,
+        0.02436264499999999,
+        0.023572123333333313,
+        0.023076509999999995,
+        0.02269576833333333,
+        0.022392410000000015,
+        0.022176033333333345,
+        0.021836878333333365,
+        0.02149532000000005,
+        0.02127926333333339
+      ]
+    },
+    "source": {
+      "capturedAt": "2026-12-03T09:35:12.213Z",
+      "source": "https://perp-api.phoenix.trade",
+      "bookSlot": 476922595,
+      "asks": [
+        [
+          66.26,
+          105.69
+        ],
+        [
+          66.27,
+          471.97
+        ],
+        [
+          66.28,
+          2077.38
+        ],
+        [
+          66.29,
+          77
+        ],
+        [
+          66.31,
+          2989.63
+        ],
+        [
+          66.34,
+          2994.16
+        ],
+        [
+          66.36,
+          2811.46
+        ],
+        [
+          66.39,
+          5459.85
+        ],
+        [
+          66.41,
+          14
+        ],
+        [
+          66.42,
+          10398.78
+        ],
+        [
+          66.44,
+          0.66
+        ],
+        [
+          66.46,
+          332.18
+        ],
+        [
+          66.47,
+          332.18
+        ],
+        [
+          66.48,
+          360.18
+        ],
+        [
+          66.49,
+          332.18
+        ],
+        [
+          66.5,
+          332.18
+        ],
+        [
+          66.51,
+          332.18
+        ],
+        [
+          66.52,
+          332.18
+        ],
+        [
+          66.58,
+          42
+        ],
+        [
+          66.63,
+          0.66
+        ],
+        [
+          66.71,
+          56
+        ],
+        [
+          66.82,
+          0.66
+        ],
+        [
+          67.01,
+          0.66
+        ],
+        [
+          67.2,
+          0.66
+        ],
+        [
+          67.34,
+          0.74
+        ],
+        [
+          67.35,
+          181.19
+        ],
+        [
+          67.36,
+          181.19
+        ],
+        [
+          67.37,
+          181.19
+        ],
+        [
+          67.38,
+          181.19
+        ],
+        [
+          67.39,
+          181.85
+        ],
+        [
+          67.4,
+          181.19
+        ],
+        [
+          67.41,
+          181.19
+        ],
+        [
+          67.42,
+          181.19
+        ],
+        [
+          67.43,
+          181.19
+        ],
+        [
+          67.44,
+          181.19
+        ],
+        [
+          67.45,
+          181.19
+        ],
+        [
+          67.46,
+          181.19
+        ],
+        [
+          67.47,
+          181.19
+        ],
+        [
+          67.48,
+          181.19
+        ],
+        [
+          67.49,
+          181.19
+        ],
+        [
+          67.5,
+          181.19
+        ],
+        [
+          67.51,
+          181.19
+        ],
+        [
+          67.52,
+          181.19
+        ],
+        [
+          67.53,
+          181.19
+        ],
+        [
+          67.54,
+          181.19
+        ],
+        [
+          67.55,
+          181.19
+        ],
+        [
+          67.56,
+          181.19
+        ],
+        [
+          67.57,
+          181.19
+        ],
+        [
+          67.58,
+          181.85
+        ],
+        [
+          67.59,
+          181.19
+        ],
+        [
+          67.6,
+          181.19
+        ],
+        [
+          67.61,
+          181.19
+        ],
+        [
+          67.62,
+          181.19
+        ],
+        [
+          67.63,
+          181.19
+        ],
+        [
+          67.64,
+          181.19
+        ],
+        [
+          67.65,
+          181.19
+        ],
+        [
+          67.66,
+          181.19
+        ],
+        [
+          67.67,
+          181.19
+        ],
+        [
+          67.68,
+          181.19
+        ],
+        [
+          67.69,
+          181.19
+        ],
+        [
+          67.7,
+          181.19
+        ],
+        [
+          67.71,
+          181.19
+        ],
+        [
+          67.72,
+          181.19
+        ],
+        [
+          67.73,
+          181.93
+        ],
+        [
+          67.74,
+          181.19
+        ],
+        [
+          67.75,
+          181.19
+        ],
+        [
+          67.76,
+          181.85
+        ],
+        [
+          67.77,
+          181.19
+        ],
+        [
+          67.78,
+          181.19
+        ],
+        [
+          67.79,
+          181.19
+        ],
+        [
+          67.8,
+          181.19
+        ],
+        [
+          67.81,
+          181.19
+        ],
+        [
+          67.82,
+          181.19
+        ],
+        [
+          67.83,
+          181.19
+        ],
+        [
+          67.84,
+          181.19
+        ],
+        [
+          67.85,
+          181.19
+        ],
+        [
+          67.86,
+          181.19
+        ],
+        [
+          67.87,
+          181.19
+        ],
+        [
+          67.88,
+          181.19
+        ],
+        [
+          67.89,
+          181.19
+        ],
+        [
+          67.9,
+          181.19
+        ],
+        [
+          67.91,
+          181.19
+        ],
+        [
+          67.92,
+          181.19
+        ],
+        [
+          67.93,
+          181.19
+        ],
+        [
+          67.94,
+          181.19
+        ],
+        [
+          67.95,
+          0.66
+        ],
+        [
+          68.11,
+          0.74
+        ],
+        [
+          68.14,
+          0.66
+        ],
+        [
+          68.33,
+          0.66
+        ],
+        [
+          68.49,
+          0.74
+        ],
+        [
+          68.52,
+          0.66
+        ],
+        [
+          68.71,
+          0.66
+        ],
+        [
+          68.87,
+          0.74
+        ],
+        [
+          68.9,
+          0.66
+        ],
+        [
+          69.02,
+          0.17
+        ],
+        [
+          69.09,
+          0.66
+        ],
+        [
+          69.26,
+          0.74
+        ],
+        [
+          69.28,
+          0.66
+        ],
+        [
+          69.47,
+          0.66
+        ],
+        [
+          69.53,
+          0.26
+        ],
+        [
+          69.64,
+          0.74
+        ],
+        [
+          69.65,
+          0.66
+        ],
+        [
+          69.84,
+          0.66
+        ],
+        [
+          70.02,
+          0.74
+        ],
+        [
+          70.03,
+          0.66
+        ],
+        [
+          70.05,
+          0.35
+        ],
+        [
+          70.22,
+          0.66
+        ],
+        [
+          70.4,
+          0.74
+        ],
+        [
+          70.41,
+          0.66
+        ],
+        [
+          70.56,
+          0.43
+        ],
+        [
+          70.6,
+          0.66
+        ],
+        [
+          70.79,
+          1.4
+        ],
+        [
+          70.98,
+          0.66
+        ],
+        [
+          71.17,
+          1.4
+        ],
+        [
+          71.35,
+          0.66
+        ],
+        [
+          71.54,
+          0.66
+        ],
+        [
+          71.55,
+          0.74
+        ],
+        [
+          71.73,
+          0.66
+        ],
+        [
+          71.92,
+          0.66
+        ],
+        [
+          71.93,
+          0.74
+        ],
+        [
+          72.11,
+          0.66
+        ],
+        [
+          72.3,
+          0.66
+        ],
+        [
+          72.32,
+          0.74
+        ],
+        [
+          72.49,
+          0.66
+        ],
+        [
+          72.68,
+          0.66
+        ],
+        [
+          72.7,
+          0.74
+        ],
+        [
+          72.87,
+          0.66
+        ],
+        [
+          73.06,
+          0.66
+        ],
+        [
+          73.25,
+          0.66
+        ],
+        [
+          73.43,
+          0.66
+        ],
+        [
+          73.62,
+          0.66
+        ],
+        [
+          73.79,
+          0.04
+        ],
+        [
+          73.81,
+          0.66
+        ],
+        [
+          74,
+          0.66
+        ],
+        [
+          74.19,
+          0.66
+        ],
+        [
+          76.47,
+          2.78
+        ],
+        [
+          77,
+          19.48
+        ],
+        [
+          77.98,
+          0.5
+        ],
+        [
+          79.88,
+          3000
+        ],
+        [
+          80.22,
+          1.28
+        ],
+        [
+          90,
+          35.46
+        ],
+        [
+          91.48,
+          0.5
+        ],
+        [
+          92.04,
+          40.74
+        ],
+        [
+          93,
+          0.02
+        ],
+        [
+          93.76,
+          46.02
+        ],
+        [
+          95.38,
+          51.3
+        ],
+        [
+          96.94,
+          56.58
+        ],
+        [
+          98.45,
+          61.86
+        ],
+        [
+          99.25,
+          5
+        ],
+        [
+          99.5,
+          5
+        ],
+        [
+          99.93,
+          67.14
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          100.5,
+          4
+        ],
+        [
+          101,
+          5
+        ],
+        [
+          101.38,
+          72.42
+        ],
+        [
+          102,
+          5
+        ],
+        [
+          102.8,
+          77.7
+        ],
+        [
+          103,
+          5
+        ],
+        [
+          104,
+          5
+        ],
+        [
+          104.2,
+          82.98
+        ],
+        [
+          105,
+          5
+        ],
+        [
+          105.58,
+          88.26
+        ],
+        [
+          106.95,
+          93.54
+        ],
+        [
+          108.31,
+          98.84
+        ],
+        [
+          109.65,
+          104.12
+        ],
+        [
+          110.97,
+          109.4
+        ],
+        [
+          111.99,
+          0.23
+        ],
+        [
+          112.29,
+          114.68
+        ],
+        [
+          113.6,
+          119.96
+        ],
+        [
+          114.9,
+          125.24
+        ],
+        [
+          116.18,
+          130.52
+        ],
+        [
+          117.46,
+          135.8
+        ],
+        [
+          118.74,
+          141.08
+        ],
+        [
+          120,
+          146.36
+        ],
+        [
+          120.5,
+          108.23
+        ],
+        [
+          123,
+          40
+        ],
+        [
+          125.03,
+          40
+        ],
+        [
+          126.08,
+          40
+        ],
+        [
+          200,
+          10.09
+        ]
+      ],
+      "fundingHours": 8736,
+      "fundingMethod": "tenor",
+      "maxPerTraderSol": 1000,
+      "globalSolHeadroom": 42276.353855033
+    },
+    "decision": {
+      "status": "ready",
+      "shortLots": 90552,
+      "shortSol": 905.52,
+      "collateralSol": 905.52,
+      "requestedUsd": 60000,
+      "contractedUsd": 59965.7527,
+      "executionPrice": 66.22244975262832,
+      "limitPrice": 66.19,
+      "impactBps": 4.912874103338849,
+      "entryFeeUsd": 20.988013445,
+      "initialMarginUsd": 2399.990208,
+      "maintenanceUsd": 1199.995104,
+      "effectiveCollateralUsd": 48459.301966554995,
+      "leverage": 25,
+      "upsideThreshold": 303.749036369534,
+      "fundingBuffer": 500,
+      "fundingUsdRange": [
+        -443.8045368742776,
+        1513.0593701286434
+      ],
+      "recommendedBuffer": 443.81,
+      "paydays": [
+        {
+          "number": 1,
+          "scheduledAt": "2027-01-03T09:35:08.692Z",
+          "closeLots": 15092,
+          "sellSol": 150.92,
+          "referenceUsd": 9994.292116666666
+        },
+        {
+          "number": 2,
+          "scheduledAt": "2027-02-03T09:35:08.692Z",
+          "closeLots": 15092,
+          "sellSol": 150.92,
+          "referenceUsd": 9994.292116666666
+        },
+        {
+          "number": 3,
+          "scheduledAt": "2027-03-03T09:35:08.692Z",
+          "closeLots": 15092,
+          "sellSol": 150.92,
+          "referenceUsd": 9994.292116666666
+        },
+        {
+          "number": 4,
+          "scheduledAt": "2027-04-03T09:35:08.692Z",
+          "closeLots": 15092,
+          "sellSol": 150.92,
+          "referenceUsd": 9994.292116666666
+        },
+        {
+          "number": 5,
+          "scheduledAt": "2027-05-03T09:35:08.692Z",
+          "closeLots": 15092,
+          "sellSol": 150.92,
+          "referenceUsd": 9994.292116666666
+        },
+        {
+          "number": 6,
+          "scheduledAt": "2027-06-03T09:35:08.692Z",
+          "closeLots": 15092,
+          "sellSol": 150.92,
+          "referenceUsd": 9994.292116666666
+        }
+      ]
+    },
+    "alternative": null,
+    "shorter": null
+  }
+}
