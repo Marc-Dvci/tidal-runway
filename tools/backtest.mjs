@@ -94,43 +94,6 @@ export function simulate(
   };
 }
 
-/**
- * Funding received by one six-month lock started on each Phoenix day. The short sizes the whole
- * payroll at the start price and one slice closes every 30.4375 days. Positive values pay the short.
- */
-export function fundingWindows(rows, { monthlyBurn = 10_000, months = 6 } = {}) {
-  const phoenix = rows.filter(({ source }) => source === "phoenix");
-  const paydays = Array.from({ length: months }, (_, k) => Math.round((k + 1) * 30.4375));
-  const outcomes = [];
-  for (let start = 0; start + paydays.at(-1) <= phoenix.length; start += 1) {
-    const sol = (months * monthlyBurn) / phoenix[start].close;
-    let funding = 0;
-    let fees = sol * phoenix[start].close * 0.00035;
-    for (let day = 0; day < paydays.at(-1); day += 1) {
-      const row = phoenix[start + day];
-      const open = months - paydays.filter((offset) => offset <= day).length;
-      funding += (sol * open * row.close * row.rate) / months;
-      if (paydays.includes(day + 1)) {
-        const next = phoenix[start + day + 1] ?? row;
-        fees += (sol / months) * next.close * 0.00035;
-      }
-    }
-    outcomes.push({ from: phoenix[start].date, funding, fees });
-  }
-  const sorted = outcomes.map(({ funding }) => funding).sort((a, b) => a - b);
-  const at = (p) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))];
-  return {
-    lockedUsd: months * monthlyBurn,
-    windows: outcomes.length,
-    negativeWindows: sorted.filter((value) => value < 0).length,
-    minimum: sorted[0],
-    p05: at(0.05),
-    median: at(0.5),
-    maximum: sorted.at(-1),
-    meanFees: outcomes.reduce((sum, { fees }) => sum + fees, 0) / outcomes.length,
-  };
-}
-
 export function windowSensitivity(rows) {
   const windows = [];
   for (let start = 0; start + 365 <= rows.length; start += 30) {
@@ -152,7 +115,6 @@ export function windowSensitivity(rows) {
   return {
     windows,
     phoenixFunding: { from: phoenix[0].date, days: phoenix.length, terminal, funding, costs },
-    sixMonthLocks: fundingWindows(rows),
   };
 }
 
