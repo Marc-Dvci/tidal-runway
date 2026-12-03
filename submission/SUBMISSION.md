@@ -7,7 +7,7 @@ Tidal Runway: dollar payroll for teams that hold SOL
 Fund dollar payroll from a SOL treasury with a Squads-controlled Phoenix hedge.
 
 **Description**  
-I built Tidal Runway for finance leads at Solana teams that hold their treasury in SOL and pay salaries in dollars. On 1 December 2026, 88 Squads vaults held at least 1,000 SOL, and the median held 2,411 SOL. That balance paid for 71 months of a $10,000 payroll at the January 2025 high and 16 months at the Phoenix mark of my recorded lock.
+I built Tidal Runway for finance leads at Solana teams that hold their treasury in SOL and pay salaries in dollars. On 1 December 2026, 88 Squads vaults held at least 1,000 SOL, and the median held 2,411 SOL. That balance paid for 71 months of a $10,000 payroll at the January 2025 high and 16 months at the Phoenix mark of my recorded lock. Twelve of those vaults paid out stablecoins in each of the last three months. One, holding 2,025 SOL, paid the same three recipients $10,080 a month and needed 26% more SOL in November than in September to raise the same dollars.
 
 A Squads proposal posts SOL as collateral and opens a bounded Phoenix short. Each payday closes a slice and converts the released SOL into USDC for the vault. The dashboard shows spendable USDC, Phoenix collateral and any payroll shortfall. The planner sizes the USDC funding buffer from every six-month window in the last year of Phoenix funding, and offers a shorter tenor or a smaller payroll when Phoenix's 1,000 SOL per-trader collateral limit binds.
 
@@ -25,4 +25,4 @@ Live replay: https://marc-dvci.github.io/tidal-runway/
 Main track.
 
 **Project evidence**  
-[Recorded run](../runs/2026-12-03T09-35-07.449Z-476922581.json) · [Census, funding and historical comparison](../docs/EVIDENCE.md)
+[Recorded run](../runs/2026-12-03T09-35-07.449Z-476922581.json) · [Census, stablecoin payments, funding and historical comparison](../docs/EVIDENCE.md)

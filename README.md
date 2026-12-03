@@ -17,7 +17,7 @@ Before building on Solana I studied corporate finance and worked on audits of pa
 
 | What the judges look for    | Evidence                                                                                                                                                                                                        |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A real user and problem     | [Squads vault census and historical prices](docs/EVIDENCE.md)                                                                                                                                                   |
+| A real user and problem     | [Squads vault census, stablecoin payments and historical prices](docs/EVIDENCE.md)                                                                                                                              |
 | An end-to-end demo          | [Recorded lock, two paydays and unlock](runs/2026-12-03T09-35-07.449Z-476922581.json)                                                                                                                           |
 | A reason to build on Solana | [Squads vault PDA as Phoenix authority](probe/RESULTS.md)                                                                                                                                                       |
 | Quality of execution        | [50 labeled cases](engine/cases) committed [before the planner](https://github.com/Marc-Dvci/tidal-runway/commit/2f54472), [property tests](engine/planner.test.ts) and [program tests](chain/litesvm.test.mjs) |
@@ -30,7 +30,9 @@ Before building on Solana I studied corporate finance and worked on audits of pa
 
 ## The payroll problem
 
-A team can hold its treasury in SOL and still owe payroll in dollars. I read the default vault of every Squads v4 multisig on mainnet. On 1 December 2026, 88 of them held at least 1,000 SOL, and the median balance was 2,411 SOL. At the 19 January 2025 Binance intraday high of $295.83, 2,411 SOL paid for 71 months of a $10,000 payroll. At the $66.26 Phoenix mark of the recorded lock, it paid for 16 months. [Census and prices](docs/EVIDENCE.md)
+A team can hold its treasury in SOL and still owe payroll in dollars. I read the default vault of every Squads v4 multisig on mainnet. On 1 December 2026, 88 of them held at least 1,000 SOL, and the median balance was 2,411 SOL. At the 19 January 2025 Binance intraday high of $295.83, 2,411 SOL paid for 71 months of a $10,000 payroll. At the $66.26 Phoenix mark of the recorded lock, it paid for 16 months.
+
+Twelve of the 88 vaults sent stablecoins out in each of September, October and November 2026. One of them held 2,025 SOL and paid the same three recipients $10,080 every month. It sold 202.60 SOL for $20,178 in September and needed 255.50 SOL for $20,165 in November. [Census, stablecoin payments and prices](docs/EVIDENCE.md)
 
 ## How it works
 
@@ -80,12 +82,12 @@ The engine suite passes 87 tests, including all 50 prewritten cases. The decisio
 
 ## Claims and checks
 
-| Claim                                             | Implementation                                                             | Check                                                                        |
-| ------------------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| The whole short respects the approved price floor | [Planner](engine/planner.ts), [order builder](chain/phoenix.mjs)           | [Case score](engine/planner.test.ts), [program test](chain/litesvm.test.mjs) |
-| The vault signs Phoenix operations                | [Squads integration](chain/fork.mjs)                                       | [Decoded fork probe](probe/receipt.json)                                     |
-| The payday balance matches the receipt            | [Demo state reads](chain/demo.mjs)                                         | [Fork verifier](fork/verify.mjs)                                             |
-| The funding reserve covers the 5th percentile     | [Funding windows](engine/funding.ts)                                       | [Funding tests](engine/funding.test.ts)                                      |
-| The evidence figures reproduce from their inputs  | [Historical runner](tools/backtest.mjs), [census script](tools/census.mjs) | [Evidence checker](tools/check-evidence.mjs)                                 |
+| Claim                                             | Implementation                                                                                     | Check                                                                        |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| The whole short respects the approved price floor | [Planner](engine/planner.ts), [order builder](chain/phoenix.mjs)                                   | [Case score](engine/planner.test.ts), [program test](chain/litesvm.test.mjs) |
+| The vault signs Phoenix operations                | [Squads integration](chain/fork.mjs)                                                               | [Decoded fork probe](probe/receipt.json)                                     |
+| The payday balance matches the receipt            | [Demo state reads](chain/demo.mjs)                                                                 | [Fork verifier](fork/verify.mjs)                                             |
+| The funding reserve covers the 5th percentile     | [Funding windows](engine/funding.ts)                                                               | [Funding tests](engine/funding.test.ts)                                      |
+| The evidence figures reproduce from their inputs  | [Historical runner](tools/backtest.mjs), [census](tools/census.mjs), [payments](tools/payroll.mjs) | [Evidence checker](tools/check-evidence.mjs)                                 |
 
 [Risk math](docs/MATH.md) · [Fork setup](docs/FORK.md) · [MIT license](LICENSE)

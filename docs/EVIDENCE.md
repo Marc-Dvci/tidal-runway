@@ -8,6 +8,12 @@ Binance's 19 January 2025 SOLUSDT candle reached $295.83 intraday and closed at 
 
 Phoenix accepts up to 1,000 SOL of native SOL collateral per trader account. At the recorded lock, the exchange-wide headroom for native SOL collateral was 42,276 SOL. A six-month lock of a $10,000 payroll posted 905.52 SOL, which fits the per-trader limit. [Recorded market source](../runs/2026-12-03T09-35-07.449Z-476922581.json) · [Phoenix collateral](https://docs.phoenix.trade/phoenix/collateral-and-accounts/collateral)
 
+## Stablecoin payments from the same vaults
+
+I read the USDC, USDT, PYUSD and USDG history of the 88 vaults' associated token accounts for September, October and November 2026, up to 20 transactions per vault and month. Twelve vaults sent stablecoins out in each of the three months, and 24 did so in at least one. Six converted SOL into stablecoins, 2,511.11 SOL for $257,601.88 in total. Four of the twelve monthly payers were among them. [Stablecoin activity](../data/payroll-2026-12-01.json) · [Script](../tools/payroll.mjs)
+
+One vault held 2,025 SOL, close to the census median. It sent $10,080 to the same three recipients in each of the three months. It sold 202.60 SOL for $20,178 of stablecoins in September and 255.50 SOL for $20,165 in November. The November conversion took 26% more SOL for the same dollars. A six-month lock lets a team in that position fix the dollars once and close one slice each payday.
+
 ## Funding reserve
 
 The planner read 8,736 hourly Phoenix SOL funding rates covering the 364 days before the lock. It replayed the six-month schedule from each day with complete hourly data, closing one slice a month. Of the 182 windows, 103 paid the short and 79 cost it. Applied to the locked notional, net funding ranged from a $443.80 cost at the 5th percentile to $1,513.06 of income at the 95th. The planner set the reserve estimate to $443.81, and the recorded lock posted a $500 USDC buffer. [Funding windows](../engine/funding.ts) · [Phoenix funding](https://docs.phoenix.trade/phoenix/margin-and-risk/funding-rate)
@@ -39,5 +45,6 @@ pnpm history 2026-12-01
 pnpm backtest
 pnpm backtest --windows
 pnpm census
+pnpm payroll
 pnpm check:evidence
 ```
