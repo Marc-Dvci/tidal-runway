@@ -6,19 +6,19 @@
 
 Before building on Solana I studied corporate finance and worked on audits of payment systems in a large European banking group.
 
-|                  |                                                        |
-| ---------------- | ------------------------------------------------------ |
-| Replay           | `docker compose --profile replay up demo`              |
-| Interactive fork | `docker compose up`                                    |
-| Built with       | Phoenix Rise, Squads v4, Jupiter, Surfpool, React      |
-| Recorded result  | Two monthly USDC credits and 685.30 SOL back at unlock |
+|                  |                                                                |
+| ---------------- | -------------------------------------------------------------- |
+| Replay           | `docker compose --profile replay up demo`                      |
+| Interactive fork | `docker compose up`                                            |
+| Built with       | Phoenix Rise, Squads v4, Jupiter, Surfpool, React              |
+| Recorded result  | $9,986.26 in USDC on each payday and 598.71 SOL back at unlock |
 
 ## For judges
 
 | What the judges look for    | Evidence                                                                                                               |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| A real user and problem     | [Squads census and historical prices](docs/EVIDENCE.md)                                                                |
-| An end-to-end demo          | [Recorded lock, two paydays and unlock](runs/2026-12-01T15-15-44.802Z-476212647.json)                                  |
+| A real user and problem     | [Squads vault census and historical prices](docs/EVIDENCE.md)                                                          |
+| An end-to-end demo          | [Recorded lock, two paydays and unlock](runs/2026-12-03T09-01-36.955Z-476913209.json)                                  |
 | A reason to build on Solana | [Squads vault PDA as Phoenix authority](probe/RESULTS.md)                                                              |
 | Quality of execution        | [50 labeled cases](engine/cases), [property tests](engine/planner.test.ts) and [program tests](chain/litesvm.test.mjs) |
 
@@ -30,13 +30,13 @@ Before building on Solana I studied corporate finance and worked on audits of pa
 
 ## The payroll problem
 
-A team can hold its treasury in SOL and still owe payroll in dollars. At the 19 January 2025 Binance intraday high, 100,000 SOL was worth $29.58 million. At the Phoenix mark used for the recorded lock, the same balance was worth $7.30 million. I found 88 Squads default vaults with at least 1,000 SOL each. [Prices and census](docs/EVIDENCE.md)
+A team can hold its treasury in SOL and still owe payroll in dollars. I read the default vault of every Squads v4 multisig on mainnet. On 1 December 2026, 88 of them held at least 1,000 SOL, and the median balance was 2,411 SOL. At the 19 January 2025 Binance intraday high of $295.83, 2,411 SOL paid for 71 months of a $10,000 payroll. At the $66.81 Phoenix mark of the recorded lock, it paid for 16 months. [Census and prices](docs/EVIDENCE.md)
 
 ## How it works
 
 ![Tidal Runway transaction flow](docs/architecture.png)
 
-The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. It offers a smaller plan when capacity is binding and shows the remaining budget gap. A payday closes a slice, withdraws native SOL and swaps it to USDC in one vote. The dashboard separates the spendable vault credit from the change in Phoenix quote collateral. A second vote can release eligible payday gains while preserving the funding buffer. Unlock closes the short and returns the remaining SOL.
+The demo team holds the census median of 2,411 SOL and pays $10,000 a month. The planner sizes the short, walks the Phoenix book and sets a price floor before the vote. When Phoenix's SOL collateral capacity binds, it offers the same payroll over a shorter tenor and a smaller payroll over the same tenor. A payday closes a slice, withdraws native SOL and swaps it to USDC in one vote. The dashboard separates the spendable vault credit from the change in Phoenix quote collateral. A second vote can release eligible payday gains while preserving the funding buffer. Unlock closes the short and returns the remaining SOL.
 
 | Integration | Use                                                                                |
 | ----------- | ---------------------------------------------------------------------------------- |
@@ -44,9 +44,11 @@ The planner sizes the short, walks the Phoenix book and sets a price floor befor
 | Squads      | The demo team uses three approvals for each vault action                           |
 | Jupiter     | The payday proposal converts its SOL slice to USDC through Whirlpool               |
 
-The recorded vault posted 822.36 SOL. Its first two paydays credited $4,994.79 each in USDC. Unlock returned 685.30 SOL and closed the position. [Recorded run](runs/2026-12-01T15-15-44.802Z-476212647.json)
+The recorded vault locked six months of payroll. It posted 898.06 SOL and shorted the same quantity at an average of $66.81. Its first two paydays credited $9,986.26 each in USDC. Unlock returned 598.71 SOL and closed the position. [Recorded run](runs/2026-12-03T09-01-36.955Z-476913209.json)
 
-Open Paydays to move SOL and stress funding. The replay shows the vault shortfall and the proceeds from selling the same SOL at entry. The lock and payday receipt links open the exact recorded transactions. [Price scenarios and historical comparisons](docs/EVIDENCE.md)
+Open Paydays to move SOL and stress funding. The replay shows the vault shortfall and the proceeds from selling the same SOL at entry. The lock and payday receipt links open the exact recorded transactions.
+
+I replayed the same treasury and payroll over 681 daily SOL closes from 19 January 2025. A six-month rolling lock ended on 30 November 2026 with 7.26 months of payroll. The unhedged treasury ended with 3.30 months. [Historical comparison](docs/EVIDENCE.md#historical-comparison)
 
 Every transaction in the recorded run executed against the mainnet programs and state on a local fork of mainnet.
 
@@ -70,7 +72,7 @@ pnpm coverage
 pnpm check:evidence
 ```
 
-The engine suite passes 76 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
+The engine suite passes 83 tests, including all 50 prewritten cases. The decision core reports 100% line and branch coverage. Browser checks cover the replay and the interactive fork with axe. The LiteSVM test loads the deployed binaries to check vault signatures, slippage, oracle staleness and withdrawal authority.
 
 ## Claims and checks
 

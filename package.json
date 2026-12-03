@@ -20,6 +20,7 @@
     "census": "node tools/census.mjs",
     "history": "node tools/fetch-history.mjs",
     "backtest": "node tools/backtest.mjs",
+    "payroll": "node tools/payroll.mjs",
     "check:evidence": "node tools/check-evidence.mjs",
     "test": "vitest run",
     "test:web": "playwright test",

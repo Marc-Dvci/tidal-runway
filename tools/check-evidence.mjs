@@ -28,6 +28,26 @@ for (const name of censusFiles) {
     assert.equal(valueUsd, (Number(census.totalLamports) / 1e9) * usdPerSol);
   }
 }
+for (const name of (await readdir("data")).filter((file) => file.startsWith("payroll-"))) {
+  const activity = await load(`data/${name}`);
+  const census = await load(`data/census-${activity.census}.json`);
+  const months = Object.keys(activity.rows[0].monthly);
+  assert.deepEqual(
+    activity.rows.map(({ vault, lamports }) => [vault, lamports]),
+    census.matches,
+  );
+  const every = activity.rows.filter((row) => months.every((m) => row.monthly[m].outflows > 0));
+  const any = activity.rows.filter((row) => months.some((m) => row.monthly[m].outflows > 0));
+  const sold = activity.rows.filter((row) => months.some((m) => row.monthly[m].soldSol > 0));
+  assert.equal(activity.vaultsWithStableOutflowEveryMonth, every.length);
+  assert.equal(activity.vaultsWithStableOutflowAnyMonth, any.length);
+  assert.equal(activity.vaultsThatSoldSolForStablecoins, sold.length);
+  for (const row of activity.rows) {
+    for (const bucket of Object.values(row.monthly)) {
+      assert(bucket.read <= bucket.transactions && bucket.outflows <= bucket.read);
+    }
+  }
+}
 for (const name of (await readdir("runs")).filter((file) => file.endsWith(".json"))) {
   const run = await load(`runs/${name}`);
   const { lock, unlock, releaseBuffer } = run.actions;
