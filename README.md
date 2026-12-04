@@ -27,9 +27,9 @@ An exporter fixes next year's revenue with a currency forward instead of selling
 
 ## See it work
 
-| Calculate a lock                     | Approve the proposal                     | Stress the SOL mark                                |
-| ------------------------------------ | ---------------------------------------- | -------------------------------------------------- |
-| ![The lock planner](docs/wizard.gif) | ![Three Squads approvals](docs/vote.gif) | ![The locked and unhedged runway](docs/runway.gif) |
+| Plan a real vault                                 | Approve the proposal                     | Stress the SOL mark                                |
+| ------------------------------------------------- | ---------------------------------------- | -------------------------------------------------- |
+| ![A mainnet vault's runway plan](docs/wizard.gif) | ![Three Squads approvals](docs/vote.gif) | ![The locked and unhedged runway](docs/runway.gif) |
 
 ## The payroll problem
 

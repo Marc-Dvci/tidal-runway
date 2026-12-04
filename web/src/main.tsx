@@ -1374,7 +1374,7 @@ function App() {
                     <dd>{usd(scenarioFunding)}</dd>
                   </div>
                   <div>
-                    <dt>Lot rounding</dt>
+                    <dt>Gap to payroll</dt>
                     <dd>{usd(Math.max(0, target - scenario.unhedgedUsd - scenario.realizedPnlUsd))}</dd>
                   </div>
                   <div>
@@ -1400,7 +1400,7 @@ function App() {
                       <th scope="col">Short PnL to vault</th>
                       <th scope="col">Funding settled</th>
                       <th scope="col">Phoenix buffer change</th>
-                      <th scope="col">Costs and rounding</th>
+                      <th scope="col">Gap to payroll</th>
                     </tr>
                   </thead>
                   <tbody>
