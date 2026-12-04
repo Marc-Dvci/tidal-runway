@@ -2,7 +2,7 @@ node_modules/
 pnpm-lock.yaml
 dist/
 coverage/
-.ballast/
+.tidal/
 .surfpool/
 data/
 runs/

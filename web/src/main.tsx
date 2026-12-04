@@ -4,16 +4,17 @@ import type { FormEvent } from "react";
 import {
   marginAtMark,
   paydayDelivery,
-  planLock,
+  planRunway,
   shorterPlan,
   smallerPlan,
   upsideThreshold,
+  usdcMonths,
 } from "../../engine/planner.ts";
 import type { LockDecision, LockInput, MarketParameters } from "../../engine/planner.ts";
 import type { inspectVault } from "../../chain/vault.ts";
 import "./style.css";
 
-declare const __BALLAST_FORK__: boolean;
+declare const __TIDAL_FORK__: boolean;
 type WalletState = {
   baseLots: string;
   nativeSolLamports: string;
@@ -42,6 +43,19 @@ type Plan = {
   alternative?: ReturnType<typeof smallerPlan>;
   shorter?: ReturnType<typeof shorterPlan>;
   source?: SnapshotSource;
+  runway?: { months: number; usdcMonths: number };
+};
+type Request = {
+  monthlyBurn: number;
+  months: number;
+  usdcMonths: number;
+  usdc: number;
+  buffer: number;
+  impactBps: number;
+};
+type PlanInput = Pick<Request, "monthlyBurn" | "months" | "impactBps"> & {
+  collateralRatio: number;
+  fundingBuffer: number;
 };
 type SnapshotSource = { capturedAt: string; maxPerTraderSol?: number; globalSolHeadroom?: number };
 type Team = { address: string; vault: string; threshold: number; members: string[] };
@@ -70,6 +84,8 @@ type ForkView = {
     orderFloor?: number;
     closeLimit?: number;
     minimumVaultUsd?: number;
+    toleranceBps?: number;
+    refusals?: number;
   };
   error?: string;
 };
@@ -85,6 +101,45 @@ const snapshots = import.meta.glob<{ market: MarketParameters } & SnapshotSource
   },
 );
 const snapshot = Object.entries(snapshots).sort(([a], [b]) => b.localeCompare(a))[0]?.[1];
+const latest = <T,>(files: Record<string, T>) =>
+  Object.entries(files).sort(([a], [b]) => b.localeCompare(a))[0]?.[1];
+type VaultIndex = {
+  months: string[];
+  vaults: Record<string, { multisig: string; stableOutflowUsd: Record<string, number> }>;
+};
+const vaultIndex = latest(
+  import.meta.glob<VaultIndex>("../../data/vault-index-*.json", { eager: true, import: "default" }),
+);
+const knownVaults = Object.fromEntries(
+  Object.entries(vaultIndex?.vaults ?? {}).map(([vault, { multisig }]) => [vault, multisig]),
+);
+const census = latest(
+  import.meta.glob<{ matches: [string, number][]; valuations: { januaryHigh: { usdPerSol: number } } }>(
+    "../../data/census-*.json",
+    { eager: true, import: "default" },
+  ),
+);
+const censusLamports = census?.matches.map(([, lamports]) => lamports).sort((a, b) => a - b) ?? [];
+const half = Math.floor(censusLamports.length / 2);
+const medianSol =
+  (censusLamports.length % 2 ? censusLamports[half] : (censusLamports[half - 1] + censusLamports[half]) / 2) /
+  1e9;
+/** The census vault the README cites: about 2,025 SOL, and $10,080 of stablecoins sent in each scanned month. */
+const sampleVault = "F51cE9o2HAZsfj1AFx1jhApGQg9Lj2dEboqF11sP1So8";
+/** The stablecoins a census vault sent in each scanned month, when it sent some in every month. */
+function monthlyPayments(vault?: string) {
+  const row = vault ? vaultIndex?.vaults[vault] : undefined;
+  if (!row || !vaultIndex) return undefined;
+  const values = vaultIndex.months.map((month) => row.stableOutflowUsd[month]);
+  return values.every((value) => value > 0) ? { months: vaultIndex.months, values } : undefined;
+}
+const requestedBalances = ({ monthlyBurn, usdc, buffer }: Request) => ({
+  monthlyBurn,
+  vaultUsdc: usdc,
+  fundingBuffer: buffer,
+});
+const monthName = (month: string) =>
+  new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -107,6 +162,19 @@ const when = (date: string) =>
     timeZone: "UTC",
   });
 const phoenixMark = "https://perp-api.phoenix.trade/v1/market/SOL/stats/latest";
+const phoenixBook = "https://perp-api.phoenix.trade/v1/view/orderbook/SOL";
+/** Phoenix's current SOL book. A mainnet vault is planned against it with the recorded market's risk parameters. */
+async function liveBook() {
+  try {
+    const response = await fetch(phoenixBook, { signal: AbortSignal.timeout(6000) });
+    const book = await response.json();
+    if (!response.ok || !(book.mid > 0) || !(book.slot > 0) || !Array.isArray(book.bids) || !book.bids.length)
+      return undefined;
+    return { slot: Number(book.slot), mid: Number(book.mid), bids: book.bids as [number, number][] };
+  } catch {
+    return undefined;
+  }
+}
 /** Funding a payday settled: the change in the position's funding snapshot times the position before it. */
 function settledFunding(run: Run | undefined, label: string) {
   const before = run?.states[`${label}-before`]?.positions?.entries[0]?.value;
@@ -138,7 +206,8 @@ function Chart({
   const [picked, setPicked] = useState<number>();
   const low = Math.max(1, Math.floor(entry * 0.35));
   const high = Math.ceil(Math.max(mark * 1.15, entry * 1.8));
-  const selected = Math.min(high, Math.max(low, picked ?? mark));
+  const selected = Math.min(high, Math.max(low, picked ?? mark * 0.75));
+  const move = Math.round((selected / mark - 1) * 100);
   const runway = (price: number, hedge: boolean) =>
     Math.max(0, (collateralSol * price + (hedge ? shortSol * (entry - price) : 0)) / monthlyBurn);
   useEffect(() => {
@@ -227,14 +296,14 @@ function Chart({
           value={selected}
           onChange={(e) => setPicked(Number(e.target.value))}
         />
-        <button className="text-button" onClick={() => setPicked(undefined)}>
+        <button className="text-button" onClick={() => setPicked(mark)}>
           Use mark
         </button>
       </div>
       <p className="chart-caption">
-        At this price, the locked slice covers <strong>{number.format(runway(selected, true))} months</strong>{" "}
-        with the hedge and <strong>{number.format(runway(selected, false))} months</strong> unhedged, before
-        fees and funding.
+        At this price{move ? `, ${Math.abs(move)}% ${move < 0 ? "below" : "above"} the mark` : ""}, the locked
+        slice covers <strong>{number.format(runway(selected, true))} months</strong> with the hedge and{" "}
+        <strong>{number.format(runway(selected, false))} months</strong> unhedged, before fees and funding.
       </p>
     </section>
   );
@@ -258,7 +327,9 @@ function App() {
   const [preview, setPreview] = useState<LockDecision>();
   const [alternative, setAlternative] = useState<ReturnType<typeof smallerPlan>>(null);
   const [shorter, setShorter] = useState<ReturnType<typeof shorterPlan>>(null);
-  const [requested, setRequested] = useState<{ monthlyBurn: number; months: number }>();
+  const [requested, setRequested] = useState<Request>();
+  const [address, setAddress] = useState("");
+  const [planDefaults, setPlanDefaults] = useState({ burn: "10000", months: "6", key: 0 });
   const [scenarioShift, setScenarioShift] = useState(-25);
   const [scenarioFunding, setScenarioFunding] = useState(0);
   const [previewSource, setPreviewSource] = useState("");
@@ -364,7 +435,7 @@ function App() {
     };
     void read();
     const timer = setInterval(read, 20_000);
-    if (__BALLAST_FORK__) {
+    if (__TIDAL_FORK__) {
       fetch("./api/fork/")
         .then((response) => response.json())
         .then((value) => {
@@ -416,20 +487,19 @@ function App() {
     }
   }
 
-  async function readVault(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const address = String(new FormData(event.currentTarget).get("address"));
+  async function readVault(entered: string) {
+    setAddress(entered);
     setInspecting(true);
     setInspection(undefined);
     setInspectionError("");
+    const vault = await import("../../chain/vault.ts");
     try {
-      const { inspectVault } = await import("../../chain/vault.ts");
-      setInspection(await inspectVault(address));
+      setInspection(await vault.inspectVault(entered, knownVaults));
     } catch (error) {
-      const invalid = "Enter a Squads v4 multisig address.";
+      const text = error instanceof Error ? error.message : "";
       setInspectionError(
-        error instanceof Error && error.message === invalid
-          ? invalid
+        [vault.invalidAddress, vault.unknownVault].includes(text)
+          ? text
           : "The mainnet lookup could not complete. Try again.",
       );
     } finally {
@@ -437,20 +507,60 @@ function App() {
     }
   }
 
+  function readSampleVault() {
+    navigate("Connect");
+    void readVault(sampleVault);
+  }
+
+  /** Opens the planner on the inspected vault: its scanned monthly payments, and six months beyond its USDC. */
+  function planInspected() {
+    if (!inspection) return;
+    const paid = monthlyPayments(inspection.vault);
+    const monthlyBurn = paid
+      ? [...paid.values].sort((a, b) => a - b)[Math.floor(paid.values.length / 2)]
+      : 10_000;
+    const fundingBuffer = 500;
+    const months = Math.min(24, usdcMonths({ monthlyBurn, vaultUsdc: inspection.usdc, fundingBuffer }) + 6);
+    setPlanDefaults((value) => ({ burn: String(monthlyBurn), months: String(months), key: value.key + 1 }));
+    navigate("Plan lock");
+    void computePlan({ monthlyBurn, months, collateralRatio: 1, fundingBuffer, impactBps: 10 });
+  }
+
+  function chooseMonths(months: number) {
+    const field = monthsField.current;
+    if (field) {
+      field.value = String(months);
+      field.form?.requestSubmit();
+    }
+  }
+
   async function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const input = {
+    await computePlan({
       monthlyBurn: Number(form.get("burn")),
       months: Number(form.get("months")),
       collateralRatio: Number(form.get("ratio")),
       fundingBuffer: Number(form.get("buffer")),
       impactBps: Number(form.get("impact")),
-    };
-    setRequested({ monthlyBurn: input.monthlyBurn, months: input.months });
+    });
+  }
+
+  async function computePlan(input: PlanInput) {
+    const request = (usdc: number, paid: number) =>
+      setRequested({
+        monthlyBurn: input.monthlyBurn,
+        months: input.months,
+        usdcMonths: paid,
+        usdc,
+        buffer: input.fundingBuffer,
+        impactBps: input.impactBps,
+      });
     if (mode === "fork") {
       const result = await post("plan", input);
       if (result?.plan) {
+        const paid = result.plan.runway?.usdcMonths ?? 0;
+        request(result.plan.input.vaultUsdc + paid * input.monthlyBurn, paid);
         setPreview(result.plan.decision);
         setAlternative(result.plan.alternative ?? null);
         setShorter(result.plan.shorter ?? null);
@@ -459,16 +569,28 @@ function App() {
         );
       }
     } else if (market) {
-      const request = {
+      const balances = {
         ...input,
         startAt: new Date().toISOString(),
         vaultSol: inspection?.sol ?? configured?.input.vaultSol ?? 2411,
         vaultUsdc: inspection?.usdc ?? configured?.input.vaultUsdc ?? 2000,
       };
+      const lockMonths = balances.months - Math.min(balances.months, usdcMonths(balances));
       const limits = configured?.source ?? snapshot;
+      const book = inspection && live ? await liveBook() : undefined;
       const priced = {
         ...market,
-        fundingSamples: input.months === configured?.input.months ? market.fundingSamples : [],
+        ...(book && live
+          ? {
+              mark: live.mark,
+              index: live.index,
+              mid: book.mid,
+              bids: book.bids,
+              slot: book.slot,
+              oracleSlot: book.slot,
+            }
+          : {}),
+        fundingSamples: lockMonths === configured?.input.months ? market.fundingSamples : [],
         nativeSolCap: inspection
           ? Math.max(
               0,
@@ -479,16 +601,18 @@ function App() {
             )
           : market.nativeSolCap,
       };
-      const decision = planLock(request, priced);
+      const planned = planRunway(balances, priced);
+      const decision = planned.decision;
       const capacity =
         decision.status === "refused" &&
         ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason);
+      request(balances.vaultUsdc, planned.usdcMonths);
       setPreview(decision);
-      setAlternative(capacity ? smallerPlan(request, priced) : null);
-      setShorter(capacity ? shorterPlan(request, priced) : null);
+      setAlternative(capacity && !planned.usdcMonths ? smallerPlan(planned.input, priced) : null);
+      setShorter(capacity ? shorterPlan(planned.input, priced) : null);
       const date = run?.plan?.source?.capturedAt ?? snapshot?.capturedAt;
       setPreviewSource(
-        `${inspection ? "Inspected vault" : "Demo balances"} · ${date ? when(date) : "Recorded"} market snapshot${fundingLabel(priced.fundingSamples.length)}${limitLabel(limits)}`,
+        `${inspection ? `Mainnet vault ${short(inspection.vault)}` : "Demo balances"} · ${book ? `Phoenix live book, slot ${book.slot.toLocaleString("en-US")}` : `${date ? when(date) : "Recorded"} market snapshot`}${fundingLabel(priced.fundingSamples.length)}${limitLabel(limits)}`,
       );
     }
   }
@@ -549,8 +673,15 @@ function App() {
               {pending.orderFloor !== undefined && <p>Minimum short fill price {usd(pending.orderFloor)}</p>}
               {pending.closeLimit !== undefined && pending.minimumVaultUsd !== undefined && (
                 <p>
-                  Maximum close price {usd(pending.closeLimit)} · Minimum vault cash{" "}
-                  {usd(pending.minimumVaultUsd)}
+                  Maximum close price {usd(pending.closeLimit)}
+                  {pending.toleranceBps !== undefined ? `, ${pending.toleranceBps} bps above the mid` : ""} ·
+                  Minimum vault cash {usd(pending.minimumVaultUsd)}
+                </p>
+              )}
+              {Boolean(pending.refusals) && (
+                <p>
+                  Phoenix refused {pending.refusals === 1 ? "one fill" : `${pending.refusals} fills`} outside
+                  the approved price. The proposal stays approved.
                 </p>
               )}
               {pending.recovering && <p>Resume checking the existing transaction receipt.</p>}
@@ -590,7 +721,7 @@ function App() {
                 });
               }}
             >
-              Execute proposal
+              {pending.refusals ? "Execute again" : "Execute proposal"}
             </button>
           </section>
         )}
@@ -602,8 +733,42 @@ function App() {
                 {team ? "DEMO TEAM · 3 OF 5" : "SOLANA TREASURY"}
               </p>
               <h1>Dollar runway, backed by SOL.</h1>
-              <p>Lock a payroll budget with a Phoenix short controlled by your Squads vault.</p>
+              <p className="lede">
+                Lock a payroll budget with a Phoenix short controlled by your Squads vault.
+              </p>
+              <div className="mast-actions">
+                <button className="primary" onClick={readSampleVault}>
+                  Plan a real Squads vault
+                </button>
+                <span>Reads a census treasury from mainnet. No wallet needed.</span>
+              </div>
             </div>
+            {census && mark > 0 && (
+              <section className="problem" aria-label="The payroll problem">
+                <p>
+                  The median Squads treasury above 1,000 SOL holds {number.format(Math.round(medianSol))} SOL.
+                  Months of a $10,000 payroll it pays:
+                </p>
+                {[
+                  {
+                    months: (medianSol * census.valuations.januaryHigh.usdPerSol) / 10_000,
+                    note: `at the January 2025 intraday high, ${usd(census.valuations.januaryHigh.usdPerSol)}`,
+                  },
+                  { months: (medianSol * mark) / 10_000, note: `at the Phoenix mark, ${usd(mark)}` },
+                ].map(({ months, note }) => (
+                  <div className="bar-row" key={note}>
+                    <span
+                      className="bar"
+                      style={{
+                        width: `${(months / ((medianSol * census.valuations.januaryHigh.usdPerSol) / 10_000)) * 100}%`,
+                      }}
+                    />
+                    <strong>{Math.round(months)} months</strong>
+                    <small>{note}</small>
+                  </div>
+                ))}
+              </section>
+            )}
             {plan && entry ? (
               <>
                 <div className="metrics">
@@ -699,45 +864,54 @@ function App() {
                         <dd>{usd(markMargin.unrealizedUsd)}</dd>
                       </div>
                       <div>
-                        <dt>
-                          {unsettledFunding === undefined
-                            ? "Effective collateral before unsettled funding"
-                            : "Effective collateral with recorded unsettled funding"}
-                        </dt>
-                        <dd>{usd(markMargin.effectiveUsd)}</dd>
-                      </div>
-                      <div>
-                        <dt>Maintenance margin</dt>
-                        <dd>{usd(markMargin.maintenanceUsd)}</dd>
-                      </div>
-                      <div>
-                        <dt>Funding settled on the open position</dt>
-                        <dd>{usd(Number(current?.result.accruedFundingQuoteLots ?? 0) / 1e6)}</dd>
-                      </div>
-                      <div>
-                        <dt>Estimated upside threshold at this checkpoint</dt>
-                        <dd>{threshold && threshold > 0 ? usd(threshold) : "No finite upside crossing"}</dd>
-                      </div>
-                      {threshold !== null && threshold > 0 && (
-                        <div>
-                          <dt>Distance to estimated threshold</dt>
-                          <dd>{number.format((threshold / mark - 1) * 100)}%</dd>
-                        </div>
-                      )}
-                      <div>
-                        <dt>Threshold with the index 5% below the mark</dt>
+                        <dt>Upside threshold at this checkpoint</dt>
                         <dd>
-                          {basisThreshold && basisThreshold > 0
-                            ? usd(basisThreshold)
+                          {threshold && threshold > 0
+                            ? `${usd(threshold)} · ${number.format(threshold / entry)}× entry`
                             : "No finite upside crossing"}
                         </dd>
                       </div>
                     </dl>
-                    <p className="chart-caption">
-                      SOL index {usd(index)}. The first threshold holds the index-to-mark ratio, quote balance
-                      and position size fixed. The second values the SOL collateral at an index 5% below the
-                      mark.
-                    </p>
+                    <details className="risk-details">
+                      <summary>Risk details</summary>
+                      <dl className="detail-grid">
+                        <div>
+                          <dt>
+                            {unsettledFunding === undefined
+                              ? "Effective collateral before unsettled funding"
+                              : "Effective collateral with recorded unsettled funding"}
+                          </dt>
+                          <dd>{usd(markMargin.effectiveUsd)}</dd>
+                        </div>
+                        <div>
+                          <dt>Maintenance margin</dt>
+                          <dd>{usd(markMargin.maintenanceUsd)}</dd>
+                        </div>
+                        <div>
+                          <dt>Funding settled on the open position</dt>
+                          <dd>{usd(Number(current?.result.accruedFundingQuoteLots ?? 0) / 1e6)}</dd>
+                        </div>
+                        {threshold !== null && threshold > 0 && (
+                          <div>
+                            <dt>Distance to the upside threshold</dt>
+                            <dd>{number.format((threshold / mark - 1) * 100)}%</dd>
+                          </div>
+                        )}
+                        <div>
+                          <dt>Threshold with the index 5% below the mark</dt>
+                          <dd>
+                            {basisThreshold && basisThreshold > 0
+                              ? usd(basisThreshold)
+                              : "No finite upside crossing"}
+                          </dd>
+                        </div>
+                      </dl>
+                      <p className="chart-caption">
+                        SOL index {usd(index)}. The upside threshold holds the index-to-mark ratio, quote
+                        balance and position size fixed. The second threshold values the SOL collateral at an
+                        index 5% below the mark.
+                      </p>
+                    </details>
                   </section>
                 )}
               </>
@@ -855,13 +1029,37 @@ function App() {
                 </button>
               )}
             </div>
-            <form className="inspect" onSubmit={readVault} aria-busy={inspecting}>
+            <form
+              className="inspect"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void readVault(address);
+              }}
+              aria-busy={inspecting}
+            >
               <label>
-                Squads multisig address{" "}
-                <input name="address" required autoComplete="off" spellCheck={false} />
+                Squads multisig or vault address{" "}
+                <input
+                  name="address"
+                  required
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={address}
+                  onChange={(event) => setAddress(event.target.value)}
+                />
               </label>
               <button disabled={inspecting}>{inspecting ? "Reading mainnet…" : "Read mainnet vault"}</button>
             </form>
+            <p className="inspect-hint">
+              <button
+                className="text-button"
+                disabled={inspecting}
+                onClick={() => void readVault(sampleVault)}
+              >
+                Try a census vault
+              </button>{" "}
+              One of the {Object.keys(knownVaults).length} Squads vaults above 1,000 SOL on 1 December 2026.
+            </p>
             {inspectionError && <p role="alert">{inspectionError}</p>}
             {inspection && (
               <dl className="detail-grid">
@@ -901,20 +1099,37 @@ function App() {
                 </div>
               </dl>
             )}
+            {inspection && (
+              <div className="row inspect-next">
+                <p>
+                  {monthlyPayments(inspection.vault)
+                    ? `Stablecoins sent: ${monthlyPayments(inspection.vault)!
+                        .months.map(
+                          (month, i) =>
+                            `${monthName(month)} ${usd(monthlyPayments(inspection.vault)!.values[i])}`,
+                        )
+                        .join(" · ")}.`
+                    : "The planner starts from a $10,000 monthly payroll."}
+                </p>
+                <button className="primary" onClick={planInspected}>
+                  Plan this vault&apos;s runway
+                </button>
+              </div>
+            )}
           </section>
         )}
         {screen === "Plan lock" && (
           <section className="subpage">
             <p className="eyebrow">TREASURY PLANNER</p>
             <h1>Plan a runway lock.</h1>
-            <form className="planner" onSubmit={calculate}>
+            <form className="planner" onSubmit={calculate} key={planDefaults.key}>
               <label>
                 Monthly payroll (USD)
                 <input
                   ref={burnField}
                   name="burn"
                   type="number"
-                  defaultValue="10000"
+                  defaultValue={planDefaults.burn}
                   min=".01"
                   step=".01"
                   required
@@ -926,7 +1141,7 @@ function App() {
                   ref={monthsField}
                   name="months"
                   type="number"
-                  defaultValue="6"
+                  defaultValue={planDefaults.months}
                   min="1"
                   max="24"
                   required
@@ -954,6 +1169,14 @@ function App() {
                 {preview.status === "ready" ? (
                   <>
                     <h2>{usd(preview.contractedUsd)} in projected payroll</h2>
+                    {requested && requested.usdcMonths > 0 && (
+                      <p className="runway-line">
+                        {requested.months} months of dollar runway: {preview.paydays.length}{" "}
+                        {preview.paydays.length === 1 ? "month" : "months"} locked from SOL, then{" "}
+                        {requested.usdcMonths} {requested.usdcMonths === 1 ? "month" : "months"} paid from the
+                        vault&apos;s {usd(requested.usdc)} of USDC.
+                      </p>
+                    )}
                     <dl className="detail-grid">
                       <div>
                         <dt>Short</dt>
@@ -975,6 +1198,12 @@ function App() {
                         <dt>Expected impact</dt>
                         <dd>{number.format(preview.impactBps)} bps</dd>
                       </div>
+                      {requested && (
+                        <div>
+                          <dt>Price tolerance, lock and paydays</dt>
+                          <dd>{requested.impactBps} bps from the mid</dd>
+                        </div>
+                      )}
                       <div>
                         <dt>Upside threshold</dt>
                         <dd>
@@ -1022,24 +1251,40 @@ function App() {
                 ) : (
                   <>
                     <p>{preview.message}</p>
+                    {preview.status === "covered" && requested && (
+                      <div className="alternatives">
+                        <div>
+                          <p>
+                            The vault&apos;s {usd(requested.usdc)} of USDC pays{" "}
+                            {usdcMonths(requestedBalances(requested))}{" "}
+                            {usdcMonths(requestedBalances(requested)) === 1 ? "month" : "months"} of{" "}
+                            {usd(requested.monthlyBurn)} and keeps the {usd(requested.buffer)} funding buffer.
+                          </p>
+                          {usdcMonths(requestedBalances(requested)) < 24 && (
+                            <button
+                              onClick={() =>
+                                chooseMonths(Math.min(24, usdcMonths(requestedBalances(requested)) + 6))
+                              }
+                            >
+                              Extend the runway to{" "}
+                              {Math.min(24, usdcMonths(requestedBalances(requested)) + 6)} months
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    )}
                     {(alternative || shorter) && requested && (
                       <div className="alternatives">
                         {shorter && (
                           <div>
                             <p>
-                              Keep {usd(requested.monthlyBurn)} per month and lock the next{" "}
-                              {shorter.months === 1 ? "month" : `${shorter.months} months`}.
+                              {requested.usdcMonths
+                                ? `Keep ${usd(requested.monthlyBurn)} per month: lock ${shorter.months === 1 ? "one month" : `${shorter.months} months`} from SOL, for ${requested.usdcMonths + shorter.months} months of runway.`
+                                : `Keep ${usd(requested.monthlyBurn)} per month and lock the next ${shorter.months === 1 ? "month" : `${shorter.months} months`}.`}
                             </p>
-                            <button
-                              onClick={() => {
-                                const field = monthsField.current;
-                                if (field) {
-                                  field.value = String(shorter.months);
-                                  field.form?.requestSubmit();
-                                }
-                              }}
-                            >
-                              Use {shorter.months} {shorter.months === 1 ? "month" : "months"}
+                            <button onClick={() => chooseMonths(requested.usdcMonths + shorter.months)}>
+                              Use {requested.usdcMonths + shorter.months}{" "}
+                              {requested.usdcMonths + shorter.months === 1 ? "month" : "months"}
                             </button>
                           </div>
                         )}
@@ -1129,7 +1374,7 @@ function App() {
                     <dd>{usd(scenarioFunding)}</dd>
                   </div>
                   <div>
-                    <dt>Vault cash shortfall</dt>
+                    <dt>Lot rounding</dt>
                     <dd>{usd(Math.max(0, target - scenario.unhedgedUsd - scenario.realizedPnlUsd))}</dd>
                   </div>
                   <div>
@@ -1155,7 +1400,7 @@ function App() {
                       <th scope="col">Short PnL to vault</th>
                       <th scope="col">Funding settled</th>
                       <th scope="col">Phoenix buffer change</th>
-                      <th scope="col">Vault shortfall</th>
+                      <th scope="col">Costs and rounding</th>
                     </tr>
                   </thead>
                   <tbody>

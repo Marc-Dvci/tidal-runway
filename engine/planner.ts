@@ -371,3 +371,45 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
     paydays,
   };
 }
+
+/** Whole months of payroll the vault's USDC pays while it keeps the funding buffer. */
+export function usdcMonths(input: Pick<LockInput, "monthlyBurn" | "vaultUsdc" | "fundingBuffer">) {
+  const spare = new Decimal(input.vaultUsdc).minus(input.fundingBuffer);
+  if (!(input.monthlyBurn > 0) || spare.lte(0)) return 0;
+  return spare.div(input.monthlyBurn).floor().toNumber();
+}
+
+export interface RunwayDecision {
+  /** Months of the runway the vault's USDC pays, after the funding buffer. */
+  usdcMonths: number;
+  /** The lock's own input: the months USDC leaves uncovered, and the USDC left once those months are set aside. */
+  input: LockInput;
+  decision: LockDecision;
+}
+
+/**
+ * Plans a dollar runway of `input.months`. The vault's USDC pays the whole months it can while keeping the
+ * funding buffer, and the lock covers the remaining months from SOL. Dollars are interchangeable, so the
+ * lock's paydays come first and the set-aside USDC pays the months after them.
+ */
+export function planRunway(input: LockInput, market: MarketParameters): RunwayDecision {
+  if (!validInput(input)) return { usdcMonths: 0, input, decision: refuse("input") };
+  const covered = Math.min(input.months, usdcMonths(input));
+  if (covered === input.months) {
+    return {
+      usdcMonths: covered,
+      input,
+      decision: {
+        status: "covered",
+        requestedUsd: new Decimal(input.monthlyBurn).times(input.months).toNumber(),
+        message: "Vault USDC covers the requested payroll.",
+      },
+    };
+  }
+  const lockInput = {
+    ...input,
+    months: input.months - covered,
+    vaultUsdc: new Decimal(input.vaultUsdc).minus(new Decimal(input.monthlyBurn).times(covered)).toNumber(),
+  };
+  return { usdcMonths: covered, input: lockInput, decision: planLock(lockInput, market) };
+}

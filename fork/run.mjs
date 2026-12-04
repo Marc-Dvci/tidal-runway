@@ -5,10 +5,10 @@ import { forkUrl, mainnetUrl, rpc, stringify } from "../chain/fork.mjs";
 import { newDemo } from "../chain/demo.mjs";
 import { SOL } from "../chain/market.ts";
 
-// BALLAST_HOLD=funding holds the position until Phoenix's next hourly funding interval starts on mainnet,
-// so the refreshed accumulator settles real funding on each close. BALLAST_HOLD_MINUTES holds for a fixed time.
-const holdForFunding = process.env.BALLAST_HOLD === "funding";
-const holdMinutes = Number(process.env.BALLAST_HOLD_MINUTES ?? 0);
+// TIDAL_HOLD=funding holds the position until Phoenix's next hourly funding interval starts on mainnet,
+// so the refreshed accumulator settles real funding on each close. TIDAL_HOLD_MINUTES holds for a fixed time.
+const holdForFunding = process.env.TIDAL_HOLD === "funding";
+const holdMinutes = Number(process.env.TIDAL_HOLD_MINUTES ?? 0);
 // A refused fill is retried every 20 seconds for up to 20 minutes on a refreshed book.
 const retries = 60;
 const evidence = {
@@ -80,7 +80,7 @@ try {
   process.exitCode = 1;
 } finally {
   demo?.phoenix.dispose();
-  const folder = evidence.failure ? ".ballast" : "runs";
+  const folder = evidence.failure ? ".tidal" : "runs";
   await mkdir(folder, { recursive: true });
   const file = `${folder}/${evidence.startedAt.replaceAll(":", "-")}-${evidence.transactions[0]?.slot ?? "setup"}.json`;
   await writeFile(file, `${stringify(evidence)}\n`);

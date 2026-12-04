@@ -6,7 +6,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 
 FROM workspace AS fork-web
-ENV BALLAST_FORK=1
+ENV TIDAL_FORK=1
 CMD ["pnpm", "dev"]
 
 FROM workspace AS build

@@ -14,6 +14,8 @@ I read the USDC, USDT, PYUSD and USDG history of the 88 vaults' associated token
 
 Among the monthly payers that also sold SOL, the vault closest to the census median held 2,025 SOL. It sent $10,080 in total to the same three recipients in each of the three months. It sold SOL for about two months of those payments at a time: 202.60 SOL for $20,178 of stablecoins in September and 255.50 SOL for $20,165 in November. The November sale took 26% more SOL for about the same dollars. A six-month lock lets a team in that position fix the dollars once and close one slice each payday.
 
+The [vault index](../data/vault-index-2026-12-01.json) maps each of the 88 census vaults to its Squads multisig and lists the stablecoins it sent in each scanned month. `tools/vault-index.mjs` derives it from the census discovery file with no RPC, and `pnpm check:evidence` derives every vault from its multisig again and compares the payments with the scan. The replay uses it to read a census vault from its vault address and to start that vault's plan from its own monthly payments.
+
 ## Funding reserve
 
 The planner read 8,736 hourly Phoenix SOL funding rates covering the 364 days before the lock. It replayed the six-month schedule from each day with complete hourly data, closing one slice a month. The 182 windows overlap, so they describe one year of funding from 182 starting days. Of the 182 windows, 103 paid the short and 79 cost it. Applied to the locked notional, net funding ranged from a $444.16 cost at the 5th percentile to $1,517.19 of income at the 95th. The planner set the reserve estimate to $444.16, and the recorded lock posted a $500 USDC buffer. The recorded run held the short across Phoenix's hourly funding updates, and the two paydays settled $0.78 and $0.58 of funding to the short. [Funding windows](../engine/funding.ts) · [Phoenix funding](https://docs.phoenix.trade/phoenix/margin-and-risk/funding-rate)
@@ -46,5 +48,6 @@ pnpm backtest
 pnpm backtest --windows
 pnpm census
 pnpm payroll
+node tools/vault-index.mjs
 pnpm check:evidence
 ```

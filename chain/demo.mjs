@@ -11,7 +11,7 @@ import { createLocalChain, account, connection, forkUrl, fund, local, readData, 
 import { buildSpotSale } from "./jupiter.mjs";
 import { connectPhoenix } from "./phoenix.mjs";
 import { fetchMarket } from "./market.ts";
-import { closeBound, planLock, shorterPlan, smallerPlan } from "../engine/planner.ts";
+import { closeBound, planRunway, shorterPlan, smallerPlan, usdcMonths } from "../engine/planner.ts";
 import { eligibleGainRelease, paydaySettlement } from "../engine/payday.ts";
 
 const lamports = (sol) => BigInt(Math.round(sol * 1e9));
@@ -61,19 +61,29 @@ export async function newDemo(evidence) {
         startAt: new Date().toISOString(),
         ...overrides,
       };
-      const { market, ...source } = await fetchMarket(requested.months);
-      const input = {
+      const balances = {
         ...requested,
         vaultSol: ((await connection.getBalance(multisig.vaultPda)) - 100_000_000) / 1e9,
         vaultUsdc: usd(await vaultUsdc()),
       };
-      const decision = planLock(input, market);
+      // The vault's USDC pays the months it can; the lock and its funding windows cover the rest.
+      const covered = Math.min(balances.months, usdcMonths(balances));
+      const { market, ...source } = await fetchMarket(Math.max(1, balances.months - covered));
+      const { usdcMonths: paidInUsdc, input, decision } = planRunway(balances, market);
       const capacity =
         decision.status === "refused" &&
         ["spot-cap", "book-depth", "market-size", "vault-sol"].includes(decision.reason);
-      const alternative = capacity ? smallerPlan(input, market) : null;
+      const alternative = capacity && !paidInUsdc ? smallerPlan(input, market) : null;
       const shorter = capacity ? shorterPlan(input, market) : null;
-      return { input, market, source, decision, alternative, shorter };
+      return {
+        input,
+        market,
+        source,
+        decision,
+        alternative,
+        shorter,
+        runway: { months: balances.months, usdcMonths: paidInUsdc },
+      };
     };
     const proposeLock = async (planned) => {
       const { decision } = planned;
@@ -137,16 +147,21 @@ export async function newDemo(evidence) {
       const proposal = await chain.propose(label, multisig, instructions, sale.lookupTables);
       return { label, proposal, sale: sale.quote, closeLimit, settlement, prior };
     };
-    // Phoenix refuses a buy-back that cannot fill inside the approved limit, and the proposal stays approved.
-    // With retries, the run executes the same proposal again on a refreshed book, so the approved bound still
-    // applies, and every refused attempt stays in the evidence.
+    // Phoenix refuses an order that cannot fill inside the approved bound, and the proposal stays approved. Each
+    // new attempt executes the same proposal on a refreshed book under its own label, so the approved bound still
+    // applies and every refused attempt stays in the evidence. The app offers the next attempt after a refusal;
+    // with retries, the recorded run makes it itself.
     const executeWithinBound = async (proposal, refresh, retries) => {
-      for (let attempt = 0; ; attempt += 1) {
-        if (attempt) await refresh();
+      for (let tries = 0; ; tries += 1) {
+        const attempt = proposal.refusals ?? 0;
+        const suffix = attempt ? `execute-${attempt + 1}` : "execute";
+        if (attempt && !proposal.executions?.[suffix]?.receipt) await refresh();
         try {
-          return await chain.execute(proposal, attempt ? { suffix: `execute-${attempt + 1}` } : undefined);
+          return await chain.execute(proposal, { suffix });
         } catch (error) {
-          if (attempt >= retries || !String(error.message).includes("OrderIocMinimumNotMet")) throw error;
+          if (!String(error.message).includes("OrderIocMinimumNotMet")) throw error;
+          proposal.refusals = attempt + 1;
+          if (tries >= retries) throw error;
           await delay(20_000);
         }
       }

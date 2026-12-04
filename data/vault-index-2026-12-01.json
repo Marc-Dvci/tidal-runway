@@ -1,0 +1,714 @@
+{
+ "census": "2026-12-01",
+ "months": [
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "vaults": {
+  "2meZWGwvZFSriiZ2VKPNqCF2o2qLpHBTebn5SMRtXPzg": {
+   "multisig": "9Pm2TWGAhxipnsHtS5D2ziWTSo1GnKYGxooUE637NquQ",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "2qLopQ1io2rJrtu15sUCMF3PnL943qSkLjTxLMAFAfXh": {
+   "multisig": "5BWNUxvXry65D2vHcfcUMuq4wvWMaN53L3BbN482xDGc",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "2x1YnEPrc1GuXy3sXEmhhN1w13fcCWzdLkTKHgjPH5Ds": {
+   "multisig": "6jJiHQ78S47CsEAKqEdtTgL5MBvdqj2pLGyR1hrJqYbo",
+   "stableOutflowUsd": {
+    "2026-09": 1600000,
+    "2026-10": 110000,
+    "2026-11": 600000
+   }
+  },
+  "3CytNAHc8AMAr6ydurZp7jPtVRrYENktVL5uFjzQ7Mco": {
+   "multisig": "iY5KkqxBuT7P1W2VAuR214NX5UymT6NCMshjqEYKtCt",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "3tY9cGqpaViiX9YwPzkn4qdEKgMMsR6GHphxTVMF5VyX": {
+   "multisig": "FEUC5xTaaaQ9wLiZUHJzyzEaMRA9fWHrKZHJXyggduwt",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "3YtdHj6fyWtxax9mEcyXsah5Gff2E8C9cBPLa6DSDLcy": {
+   "multisig": "8jEdwjqYbou9BB1tGAtbqgKyVZa47AQNMJ5aFiArJoiu",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "4ch9u8xZSaCvREUkDzo2XLztDPdtb88TT6PaChwkeQx5": {
+   "multisig": "2NctntdN5EMQV4uCK1jgRm8v5BBtqRAWyrqhSignjUgP",
+   "stableOutflowUsd": {
+    "2026-09": 175511.427112,
+    "2026-10": 50000,
+    "2026-11": 2518678.238602
+   }
+  },
+  "4MAKqX9CWuGmz2BTpMHcpHt8VkSgwzQyRUJbJozjvA2m": {
+   "multisig": "8HNi8m9qDiAyh9hDRFq6JqEptNUEBvCSFcZScrXNc8aX",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "4VULyn2PoqzF6EyQ9acJqeAwg7pwmQPppM56NRJyQ1Fi": {
+   "multisig": "7T4fG7i74caXRDLW8zDg2n4de3bJKoQB6fVsHg6C2j7j",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "4zrwtW1pa5CJPSaVpkqy7vQwBYr5esnPg4DkVwtjpUSw": {
+   "multisig": "7hjUqFGb5hk28U1XCmUsF4dJqVBgKiV6V3wJV3QmKsjT",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "5DH2e3cJmFpyi6mk65EGFediunm4ui6BiKNUNrhWtD1b": {
+   "multisig": "G5FgCSZTLvbYbQDsKhYo28EBsxxhgc8Q2xwsrztZSr5A",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "5dnKpqshFNSU4JW7MXuAvh7ZU5HrgsQ1eg74hatNmEEY": {
+   "multisig": "5q3DRb9JqRQj5KBRs73asRJswQtCAea2Cm8iVgPzynTJ",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "5GrfxJKB5xjUBBc9tWr53R4uR56m1d5dXcoZzUvCNCBy": {
+   "multisig": "CUu24wdL7MyVRQTWx2y1SNmstAGMR4EmJDx6Vpmm6ciA",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "5wQULuzRkYe4KAttSD1L1fuxavjepcMn1PycNMmPchna": {
+   "multisig": "EoEfJSjkpVaN3kdsc9BozRT7c4boYnN9STd47y57zn8b",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV": {
+   "multisig": "EZofFXqnE3Cr18jAWbyvRpFDrYq65j3MXr2MT7tP7QPi",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "69bTeArRtQ5n1Fot4fv7rE1HYb6CVVe6i77BkSdpUTj8": {
+   "multisig": "EwuqMxhk6ZtmFwDkojKWtFGakDo8aQ3WuLS8455KCKh6",
+   "stableOutflowUsd": {
+    "2026-09": 3606.11,
+    "2026-10": 1784.39,
+    "2026-11": 3464.4800000000005
+   }
+  },
+  "69xpHRvBFzG5UooTszUEEcNvdEvKZeUdbxLE2wXUbLar": {
+   "multisig": "EgTTCekdANdRJmgzqLgVv7TDxquFVYjpb26S1NTNSSQu",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "6HhpYSuYEaewocJ3d89UdNu9gwSjRSUoE6dW1DcwaNas": {
+   "multisig": "MwqhtBndMQFp1phVfGuxc3WQhAPVjxqmGH8M2FbkvKx",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "6vYu3KkLMGdPYiuMAiV9EeHUmuQ6ghzctonKztiytNAg": {
+   "multisig": "CBbB2tTEenz6o4NH8CENmyg3n9pCU4gwTofEv3tkjzJG",
+   "stableOutflowUsd": {
+    "2026-09": 2724841.0705,
+    "2026-10": 1000000,
+    "2026-11": 0
+   }
+  },
+  "6WrUDCvHt2NNPmH8iaRszKn9RsfJe6S9kedTbGUGTnuQ": {
+   "multisig": "4wx2G9Qyrpfc1nq3iPd5uWPs2RHTS7F1wYNTFHL4e9nj",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "6wspq3nz3qPQ9X6rbLM5bEDHK525yPSNqyqeABXcSMHQ": {
+   "multisig": "82xSGUK7xahCq8geSPKiCvqXgH38n5ok6PBsjYMeer36",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7hTckgnGnLQR6sdH7YkqFTAA7VwTfYFaZ6EhEsU3saCX": {
+   "multisig": "627P9wzmruDCqxZuZJM9WGiKB3Uyc5XXSgpLhNEaj3LE",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7JMV587s8PCAoaqzsDcsdqkTw1ZomZNVCpt9SpQSgL8r": {
+   "multisig": "8d7s6hDGjBdQNFA1jh8V8Hs5b9BxFrAgei6g3D4GbHEe",
+   "stableOutflowUsd": {
+    "2026-09": 490000,
+    "2026-10": 35712.656598,
+    "2026-11": 0
+   }
+  },
+  "7k4yuDNQLebcXEqzyLoTJxpViuoRH6rfy8X7RhAaQJ4Y": {
+   "multisig": "37zKNb6ziV5HvueQUcyejByHR98tmmeoJG3XrUU75sSv",
+   "stableOutflowUsd": {
+    "2026-09": 100887.263259,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7muKsqJwrWczBKE5ZNvApvdsku6ZVjaWT6w5ZbzbxrfY": {
+   "multisig": "8qPJ7s89ABZ4pV6fHnHyEF6FWnwSgcT41tjUrBJSdaH",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7QbKZt6Gi7pjaW1jJvKsKGquKxFjwUXiLDYVWKXPYQfz": {
+   "multisig": "3njXiSKkv6Kd5tumj3jw8N3ebAk6o7Avb5Gx2vTtdKjp",
+   "stableOutflowUsd": {
+    "2026-09": 1,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7vi6ZaeRRNpd3aymcGXz2afJCGuSA7JV7D4sG9Fp91Vm": {
+   "multisig": "DWtE6HBidirwTF2YZcxftveTwgJmVjLw4kupxby6b5g8",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7VtfL8fvgNfhz17qKRMjzQEXgbdpnHHHQRh54R9jP2RJ": {
+   "multisig": "HFd61mYz8JCZXp28E8bVmaPC9CF3kd6Rm4w5JkSTwNos",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "7wYfWMD6wfDNxAzzRz9zf5odvYdB76EjNGVfXWtsDmMf": {
+   "multisig": "CC7vADWZWsASbUQusKSRjDaVFBGaSFg1taLb5i5uuNWn",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "8JS6XsMPo2u3EyeeY3p2jvzHEhdUtCKgarHpJ3PAonyv": {
+   "multisig": "8EamQU8L2ubwC4FHMxf5BfinEkUFknboK7gpPzvshWyo",
+   "stableOutflowUsd": {
+    "2026-09": 3000,
+    "2026-10": 700000,
+    "2026-11": 0
+   }
+  },
+  "8JyHnPymJTAjGrWmvCkjpNJGoiGfKYV118Kzyotg7Mik": {
+   "multisig": "8CHSjwE5GcngyNBE53z5anHSBYpqDGzSXRYEeNTDtwfY",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "8pYTu2xY1WemzLMhiuM7UyxHvweEmJVPRfbjDKghMViG": {
+   "multisig": "EjEyRL2yABCDojmkXbtnh3NPsFqTzLUTu9zjYk7Ex9sz",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 200,
+    "2026-11": 0
+   }
+  },
+  "8QwU16Xe4BPyUD9MktHtgVjQQ5fAwywb9Zd5Hg1YTauF": {
+   "multisig": "EifPPBJvH5rM98WWQiR7rJt6GQRLZTh8qjc4AxBQcafx",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "8x5dFCtYjb3E5QLjouHKhDm2MQxFX3SrgkRwxw3kcUE7": {
+   "multisig": "FPLpxA6UCYdDkxRFpu1T5CRRJgPpLf5ZHBTwnXHRR8V1",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "8Xjuu3MeV4uQ72F67PEaYNomQ4bzEsgvf3Qe3pvDKMsq": {
+   "multisig": "betXAvbcLj1ohswg2y6Cp3xcg8USYXk4vU4BnXtoxFe",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "8YvyEEjbfF4gLbPdro6oGyNz8XJ1DwKPRgwJkE5dzpQd": {
+   "multisig": "BihuJH9ARdAh45qdTEGkxJ6LNiamvmihXivJ1hJXGMkM",
+   "stableOutflowUsd": {
+    "2026-09": 500,
+    "2026-10": 9990,
+    "2026-11": 124052
+   }
+  },
+  "96Te6Bv7StZuK9eH8qjnABGLYcdetV5uVjTN6ud3eSA9": {
+   "multisig": "DPpwoT6iV1e21ZZV5f1jmiyJm118wA1EV3qh3LLoogSa",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "9cFn29bGVLzR6Vw3ehxw7ZpahwXFGKtKAHRDhDsCvsdo": {
+   "multisig": "2EyS5iZCx95gUDsLRXbEzbYjs7mnBf4eTXxLfDrQbrFh",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "9e5r3uhoFoUdVH1yVhAcGqQmzZee9F8QkaX2p9Wt828d": {
+   "multisig": "ETSdXoB2rAC5Q9siHQjeLzoL2neaLdhBVbfE9sDToVuv",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "9NJmj9VaTU9D7ytdzy5RHMrfAgw2pYwqnUhuMqatcsr": {
+   "multisig": "76hFAsuHyXCCaWNiXeTF2HDvZEqEsQF3yE3xJu7gx8hW",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "9rPYyANsfQZw3DnDmKE3YCQF5E8oD89UXoHn9JFEhJUz": {
+   "multisig": "fSZU4JzapZmpZesXC8RHnGTdfCRunSBubRWt3N2KJSf",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "9u39MPZNRB78FnYDYSt2hTLJpUzRr1KZLbNJqdwPpZAr": {
+   "multisig": "AK58dXKvg5WQShapDLbzKk29PenLDkMp2F5PDMbVg4Cd",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "AvaiJNg6THjw9SB532bp9k8vWyumf89kZWRJUx15sapR": {
+   "multisig": "2KymMJkRdH3QkwMy7642GvVB1wgrVKNAHN2f3wvQ8Rs8",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "AVmoTthdrX6tKt4nDjco2D775W2YK3sDhxPcMmzUAmTY": {
+   "multisig": "8yPLgHL9g5u5pmkKeFJug2VoSATav4DCwRDHDuFhFuDm",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "AXLF2FXUP61XsKe5w53B4SSBHiDvqRDheb6YKkxoToGc": {
+   "multisig": "j6GtqYzoEe2rwc5ytad7b2a3NSAyJRBv1vSJYttj6Tp",
+   "stableOutflowUsd": {
+    "2026-09": 5000,
+    "2026-10": 84798,
+    "2026-11": 10000
+   }
+  },
+  "AymQ9acgGZH5AvbADq7SLBK8begnVz3BzDyrbx8Vpqut": {
+   "multisig": "BusQpiMiYL1mYpgD6M36hjE94TqCPw3eYfY9BPnP3DCC",
+   "stableOutflowUsd": {
+    "2026-09": 6000,
+    "2026-10": 6990,
+    "2026-11": 3200
+   }
+  },
+  "BkJup1SCb3fVXDP4L6g9aJEPJbDNzYsbZJr9xpDJteXv": {
+   "multisig": "Ec9DsTz2PirABLtw6uV2yjX3Uz4hzi7PUG3A8G2UvYPM",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "ByvBYWA19GaufT5xNoy48jPTTjhGGFVkvv8RYNTVEDcm": {
+   "multisig": "5rZWgxrB88xv8sWah7eug8dXc6gQteJiLigDp5YNX527",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "CcvuaPyjhCc9yEvTNLpSTggR59aSvi1ejFn9gbVALbb6": {
+   "multisig": "4pQdF2Sp44ivAJxYyNy3UtkeQtwxipthUApg5RJ7kPMw",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "CMkTKeMwkNyPT5kZ1etLdeFhvCSnnf9CgyYjZ5LQeABp": {
+   "multisig": "6tXxKH195Jz2qHzF8q4ncReDB7rea7HNg15z43KiP8SE",
+   "stableOutflowUsd": {
+    "2026-09": 424884.350097,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "cPUtmyb7RZhCaTusCb4qnPJjVTbwpJ6SpXUCvnBDU4a": {
+   "multisig": "4vNrgJd4ncPBLMFYsBx6QrYFXnYCgsLN5xM9xCRHVwDU",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "CV9tVRkUmnSDmHxTN4Rz6AZKA34FDUeYquCxuomHEzqW": {
+   "multisig": "F95JruSAkVokhAvkKGwBznWTeoXcX5QqbBy78jWkaWnD",
+   "stableOutflowUsd": {
+    "2026-09": 81978.58,
+    "2026-10": 86500,
+    "2026-11": 402511.40437400003
+   }
+  },
+  "CvdzGdvw9P4eo1wHFCESKqKCtZ3yMaKVydfMJpyKv4pr": {
+   "multisig": "EtGeM2nZs4nFdKdnFZz2rVFPbiMCyBQxs5WNrwFG1s7F",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "CZYoFKtZvBTFA4MRp2vZ774QPtV4svHWgcLVGtmEBiS9": {
+   "multisig": "6d9tMovyfDF59qpw36RLU5L8nprW5EConfeCRqJJsJsw",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "D2HR1yMJtCHrf3sD14LwEawqKXC17XeNKrk1v51C5Coc": {
+   "multisig": "GP1i3RTfY2u28XYaqbAjPFBrjs8sEbZaBnZitdgxeC6J",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "De755Bbp5ZrZthH4fLPUvWzZaQqm44iNV2Gb24S4yuVh": {
+   "multisig": "FdbvUogx8Lgaumt96twGnVDdcASFjaw8P1Hm6Ax3Setj",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "DePwjGgLM5zjjxm24QjgsJrp3RpM2o4mYDVQWwnBXcKT": {
+   "multisig": "E2qXsRkpbgfTDrEJtesZpd3FwEMLSCNf4gBMZSMrhdJA",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "DkPYEECBc28iute8vWvAuAU4xiM91Sht59p7FHZbmNQv": {
+   "multisig": "EZPXST7gtAGkMjoYY7sLzBg1CZWMurVaHwhiWF2rGpfM",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "DParHFKtmwR5yBcyeVpcSWVG4JE6MRaXKUkKZ1TAQmgY": {
+   "multisig": "7kvymZiXHwitsiguGKrSYsXdQLcKibCggNvtzdwhVnFh",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "DTAQmw8p8zhfF4DtEimjGm5JNGdK6xFp2g8wuat9WN76": {
+   "multisig": "Fs6tWJPSeUDh3iA7Rz1V6LMcTWcg5XgGjDXV2VAbRTqx",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "DwDNPuEo4Ra2vJE8xpKhQxvdELVRgfmh4sinKtyDLwfB": {
+   "multisig": "3T5Km8w7KEiUzYrrVwLen5hyrqc4p6QxTHhF3QBqaxME",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "Ed2bw8TP3Lf3UVyv3RMikBkiVYZn5R31akcE5zj2vX6D": {
+   "multisig": "9cMrrC5wkaerqL33sH6sUSNXCAZVBYsgtvrWpsXDzSWp",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "EFsWQbVPfuNccf7L4kVFbUEb8AXom3ZCvYbp5pXrzT3Y": {
+   "multisig": "CaeCAUcLaJMzwtYeKnafMnLSCA4NDSXj2knppLzBYk8H",
+   "stableOutflowUsd": {
+    "2026-09": 2584990,
+    "2026-10": 207603.034737,
+    "2026-11": 0
+   }
+  },
+  "EQZv5y5y9Wg4MMoTXzPoctXT4QKS3ZMGpEgQcWYgvaeL": {
+   "multisig": "GewDdsxxzfRJdnCtuecGr5jUgsJUsFApj8zUZVMMTPGb",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "Eueeb9FKXpk7duw7jKeYm1NNWmTeFN7fGKYMmasY7C9x": {
+   "multisig": "2apQ8XXWm6PWKpamZEKuZWbwEaNZixnYmHaHZThbBE1Q",
+   "stableOutflowUsd": {
+    "2026-09": 2082000,
+    "2026-10": 1734000,
+    "2026-11": 900000
+   }
+  },
+  "F51cE9o2HAZsfj1AFx1jhApGQg9Lj2dEboqF11sP1So8": {
+   "multisig": "2cwXeBnpsW2VDKHogpaNEUGA5rDG92gTiug1y4oz49PW",
+   "stableOutflowUsd": {
+    "2026-09": 10080,
+    "2026-10": 10080,
+    "2026-11": 10080
+   }
+  },
+  "Fc4VR59QEXZcyzoGfS3Q2r12GbXnwT9kovs9KUDoP56S": {
+   "multisig": "H1DR9vFwr16t1Z3p6MBZd7c5bKWhRaiD61a1hCJDGedj",
+   "stableOutflowUsd": {
+    "2026-09": 4259.96,
+    "2026-10": 3045,
+    "2026-11": 29251.05
+   }
+  },
+  "FGTZ3hiZwsQ75MFCw36sAG17asd4Tp7r3E5AWSJ1FLom": {
+   "multisig": "13TokHyXoksmeEmNndWwwWvETQUrdyyeFcYNVp1SWS4X",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 218779
+   }
+  },
+  "FhTtxoWPze25MdLZE7mzAwThtU8dgx6mEBtcoeK9puQr": {
+   "multisig": "5yV9zFzHVo9KR4Wbiuj5t1oVyuSnFCDgTfzZH82oPpUp",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "FpPwFTp9v3xBsqphy9jJniW96EThpmsVg68gc2H1XW6S": {
+   "multisig": "EDDvWALoETXd1LXc92tWrc9ZMb7iwhdE8XHQRGC4yRXy",
+   "stableOutflowUsd": {
+    "2026-09": 8803.56,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "FWsW1xNtWscwNmKv6wVsU1iTzRN6wmmk3MjxRP5tT7hz": {
+   "multisig": "3ghjimNFQWfnLCQKSpUEGXyy9xTgnvmez8WXhNsMEQZ9",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "G5UZAVbAf46s7cKWoyKu8kYTip9DGTpbLZ2qa9Aq69dP": {
+   "multisig": "FShMZtb5Qq6nzigUWEppFcVuNRKgPG6ndjo5HgLz257B",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "G8LpYfKv5wU2tBX1mDfHEhTaB9YX7LpzNTU5TR5rvoGd": {
+   "multisig": "2T5ghDZb2Qsbfw1fybmtyQsYVgDfyREKYCCkeUumkw5D",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "G8xWS7vXoCQ1WS2HUuaBJcisvoX1VXCav4AmbBZKbWgN": {
+   "multisig": "7BBNk8Gk46Zixu85EWJdGF9EGnbVzaCdDBS6bSmmMUnC",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "GaBebmrnPqPsnZT2KVv1kdGPEML26CPvogR6XqcEpzzm": {
+   "multisig": "5ZZYsY3HxcnResVQuLPTp72QpFQYPhKP1dFjPgrDM3k1",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "GaPzsiFGz3YEzjv4CWs8VuAax5EHLBkuBEyjrzU21vCm": {
+   "multisig": "G3xMKNDoBGSAdhrJZCtytbc9jhACVLzEmhFDKXCy4a4Z",
+   "stableOutflowUsd": {
+    "2026-09": 517329.05000000005,
+    "2026-10": 245116.4,
+    "2026-11": 301769.66000000003
+   }
+  },
+  "GKFwoagcyRMbgTurc11uSkzrh79AgrL72bF6M7JJaMvu": {
+   "multisig": "13sLrRAFgVtf8StMv5km5b5CX8VBqARxPp18oWSxtd3T",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "GnJ7vjun5sgt8is79LHAwFf6vPk47hncFPWNfeuYMjVP": {
+   "multisig": "HXbCwdAcZSNu8bgHJDbJauuNgEbREsSsshPJKFWPLj5N",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "Gnu5CKAaLDjtx89NALzxVZTmPYskgWg8mDM9PWohVBK4": {
+   "multisig": "H1tAxALyxQhQYMuCr5V1ZHNWN8dwiwf6FEPPwk8iknh4",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "H92ygHitDwkVTtTmxWRNa3KCVJ8sUrMQeCY79vFjn9QM": {
+   "multisig": "7Tocya7trXiQXkkfVoQEVzi6MEAiEZ3W2xWZ7ZZQtzaV",
+   "stableOutflowUsd": {
+    "2026-09": 32759.468864,
+    "2026-10": 37000,
+    "2026-11": 46000
+   }
+  },
+  "HB7FE9QiEySi4cW7qqrDVjc76YerZhZdFWaFNTvVbSpb": {
+   "multisig": "HpWBeHXmd9fpe42yzHJDDqwpXynjeJNud5VdADsStjrL",
+   "stableOutflowUsd": {
+    "2026-09": 51600,
+    "2026-10": 20561,
+    "2026-11": 0
+   }
+  },
+  "HCHX9L8JeUMQUGisbGqAkhDXbya5p9ssXo29567pEPzE": {
+   "multisig": "J17eQHCoL1yqMm5uHsvc8qGF1qUqFrQTSW4Ae3QPwVR8",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "HEMJzexU6pgm7Vo3LnXVWuhNCGAyhyS1dbavNyKS8MqD": {
+   "multisig": "HsaiePbMDQp7P1es2dg13CbNCXXf2dzxX1xPk2fNWad2",
+   "stableOutflowUsd": {
+    "2026-09": 1049010,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "J16ovD5x6kZLYDYAa6CqfrwacHdM7fcKD9iKG5EoNeGR": {
+   "multisig": "9XinwD7CYwv4tEyCV6pY2mWqX3hK4kNqDAmjAxWYawUi",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "J39MmJjXPDBsALwWYRu3mqnVRbBstxiGku82uJmiwP1C": {
+   "multisig": "H1XpUfEokUt6vqQeGgVS2Ad4U43DQ5rwMeYn4uPWsA4f",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "JCRGumoE9Qi5BBgULTgdgTLjSgkCMSbF62ZZfGs84JeU": {
+   "multisig": "RwvG8Nu8yVS71BbCqh2qc6AbtK7KtKLCxKGcLoRm9cE",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "k9nmkzGVVtNKDKXzGRi8u3Y2pbaBLSVbaRjfmbh8zGV": {
+   "multisig": "8oqY73NcWf39MuXxxDX8MX3yB5MovRAWWzy6FFRALvLZ",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  },
+  "QR7US76WP3D4Hk65DuvF8ZPWb9E65MBgBk25j7f9TtY": {
+   "multisig": "AfvKyANbtZY7rDdvn21fnrGPSDErHRN23EHn7h1kLCWf",
+   "stableOutflowUsd": {
+    "2026-09": 0,
+    "2026-10": 0,
+    "2026-11": 0
+   }
+  }
+ }
+}

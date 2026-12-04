@@ -9,7 +9,7 @@ const endpoints = {
   history: "https://api.mainnet-beta.solana.com",
 };
 const associatedTokenProgram = new PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
-const cache = ".ballast/payroll";
+const cache = ".tidal/payroll";
 const census = JSON.parse(await readFile(process.argv[2] ?? "data/census-2026-12-01.json", "utf8"));
 const months = ["2026-09", "2026-10", "2026-11"];
 const from = Date.parse(`${months[0]}-01T00:00:00Z`) / 1000;

@@ -7,7 +7,7 @@ import * as rise from "@ellipsis-labs/rise";
 import * as squads from "@sqds/multisig";
 
 const endpoint = "https://api.mainnet-beta.solana.com";
-const root = resolve(process.env.BALLAST_SVM_FIXTURE ?? ".ballast/litesvm");
+const root = resolve(process.env.TIDAL_SVM_FIXTURE ?? ".tidal/litesvm");
 const loader = "BPFLoaderUpgradeab1e11111111111111111111111";
 const clock = "SysvarC1ock11111111111111111111111111111111";
 const restart = "SysvarLastRestartS1ot1111111111111111111111";

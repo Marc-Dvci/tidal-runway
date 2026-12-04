@@ -157,7 +157,7 @@ nav .selected {
 .mast h1 {
   font-size: clamp(2.5rem, 5.2vw, 4.65rem);
 }
-.mast p:last-child {
+.mast .lede {
   font-size: clamp(1rem, 2vw, 1.25rem);
 }
 .eyebrow {
@@ -597,4 +597,78 @@ footer.shell {
 }
 .cell-note {
   display: block;
+}
+.mast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1.15rem;
+}
+.mast-actions span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.problem {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.95rem 0 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.problem p {
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.5rem minmax(11rem, 17rem);
+  align-items: center;
+  gap: 1rem;
+}
+.bar-row .bar {
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--sea);
+}
+.bar-row + .bar-row .bar {
+  background: var(--amber);
+}
+.bar-row strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+}
+.bar-row small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.risk-details summary {
+  cursor: pointer;
+  color: var(--sea);
+}
+.risk-details[open] summary {
+  margin-bottom: 0.2rem;
+}
+.inspect-hint {
+  margin-top: 0.6rem;
+  color: var(--muted);
+}
+.inspect-next {
+  margin-top: 0.4rem;
+}
+.runway-line {
+  color: var(--amber);
+  margin: 0.35rem 0 0.2rem;
+}
+@media (max-width: 760px) {
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+  }
+  .bar-row small {
+    grid-column: 1 / -1;
+    margin-top: -0.5rem;
+  }
+  .inspect-next {
+    flex-direction: column;
+    align-items: start;
+  }
 }

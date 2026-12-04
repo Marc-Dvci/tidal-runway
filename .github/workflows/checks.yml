@@ -24,8 +24,8 @@ jobs:
       - run: pnpm coverage && pnpm check:evidence && node --test chain/recovery.test.mjs
       - name: Score prewritten cases
         run: |
-          pnpm exec vitest run engine --reporter=json --outputFile=/tmp/ballast-tests.json
-          node --input-type=module -e 'import fs from "node:fs"; const result=JSON.parse(fs.readFileSync("/tmp/ballast-tests.json")); const cases=JSON.parse(fs.readFileSync("engine/cases/core.json")).length+JSON.parse(fs.readFileSync("engine/cases/held-out.json")).length; fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Case score\n\n${cases} / ${cases} prewritten cases passed. ${result.numPassedTests} engine tests passed.\n`);'
+          pnpm exec vitest run engine --reporter=json --outputFile=/tmp/tidal-tests.json
+          node --input-type=module -e 'import fs from "node:fs"; const result=JSON.parse(fs.readFileSync("/tmp/tidal-tests.json")); const cases=JSON.parse(fs.readFileSync("engine/cases/core.json")).length+JSON.parse(fs.readFileSync("engine/cases/held-out.json")).length; fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Case score\n\n${cases} / ${cases} prewritten cases passed. ${result.numPassedTests} engine tests passed.\n`);'
           node --input-type=module -e 'import fs from "node:fs"; const { total } = JSON.parse(fs.readFileSync("coverage/coverage-summary.json")); fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n## Decision core coverage\n\nLines ${total.lines.pct}% (${total.lines.covered}/${total.lines.total}) · Branches ${total.branches.pct}% (${total.branches.covered}/${total.branches.total}) for engine/planner.ts, engine/funding.ts and engine/payday.ts.\n`);'
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium && pnpm test:web
@@ -48,9 +48,9 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const res=await fetch("https://api.mainnet-beta.solana.com",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getSlot",params:[{commitment:"finalized"}]})}); const {result}=await res.json(); if (!Number.isInteger(result)) process.exit(1); fs.appendFileSync(process.env.GITHUB_OUTPUT, `window=${Math.floor(result/2500)*2500}\n`);'
       - uses: actions/cache@v4
         with:
-          path: .ballast/litesvm
-          key: ballast-mainnet-${{ runner.os }}-${{ steps.slot.outputs.window }}-${{ hashFiles('tools/svm-fixture.mjs') }}
-      - run: test -s .ballast/litesvm/fixture.json || pnpm fixture:svm
+          path: .tidal/litesvm
+          key: tidal-mainnet-${{ runner.os }}-${{ steps.slot.outputs.window }}-${{ hashFiles('tools/svm-fixture.mjs') }}
+      - run: test -s .tidal/litesvm/fixture.json || pnpm fixture:svm
       - run: pnpm test:svm
 
   container:
@@ -59,8 +59,8 @@ jobs:
       - uses: actions/checkout@v6
       - name: Build and verify replay container
         run: |
-          docker build --target demo -t ballast-ci .
-          container="$(docker run -d -p 127.0.0.1:4174:4173 ballast-ci)"
+          docker build --target demo -t tidal-ci .
+          container="$(docker run -d -p 127.0.0.1:4174:4173 tidal-ci)"
           trap 'docker rm -f "$container" >/dev/null' EXIT
           page="$RUNNER_TEMP/tidal-runway-replay.html"
           curl --retry 12 --retry-all-errors --retry-delay 1 --max-time 5 -fsS -o "$page" http://127.0.0.1:4174/ || { docker logs "$container"; exit 1; }

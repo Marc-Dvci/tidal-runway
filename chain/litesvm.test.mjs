@@ -16,7 +16,7 @@ import * as p from "@ellipsis-labs/rise";
 import * as s from "@sqds/multisig";
 import { asWeb3, toAddress, toKey } from "./fork.mjs";
 
-const root = resolve(process.env.BALLAST_SVM_FIXTURE ?? ".ballast/litesvm");
+const root = resolve(process.env.TIDAL_SVM_FIXTURE ?? ".tidal/litesvm");
 
 test("mainnet programs enforce the vault approvals, price floor and delegated withdrawal on SOL collateral", async () => {
   const { rows, exchange, market, versions, clock, restart } = JSON.parse(

@@ -301,8 +301,8 @@ try {
   process.exitCode = 1;
 } finally {
   client.dispose();
-  await mkdir(".ballast", { recursive: true });
-  const file = `.ballast/probe-${evidence.startedAt.replaceAll(":", "-")}.json`;
+  await mkdir(".tidal", { recursive: true });
+  const file = `.tidal/probe-${evidence.startedAt.replaceAll(":", "-")}.json`;
   await writeFile(file, `${stringify(evidence)}\n`);
   console.log("Evidence", file);
 }

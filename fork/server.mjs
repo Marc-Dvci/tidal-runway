@@ -21,6 +21,8 @@ function view() {
       orderFloor: pending.action === "lock" ? plan.decision.limitPrice : undefined,
       closeLimit: pending.prepared?.closeLimit,
       minimumVaultUsd: pending.prepared?.sale ? Number(pending.prepared.sale.minMicroUsdc) / 1e6 : undefined,
+      toleranceBps: ["lock", "payday", "unlock"].includes(pending.action) ? plan?.input.impactBps : undefined,
+      refusals: pending.proposal.refusals ?? 0,
     },
   };
 }
@@ -156,8 +158,11 @@ export async function handleFork(req, res) {
             }
             state.pending = undefined;
           } catch (error) {
-            const tracked = pending.proposal.executions?.execute;
-            if (tracked?.receipt?.error || tracked?.expired) state.pending = undefined;
+            // A refused fill leaves the proposal approved, and the team can execute it again on a fresh book.
+            if (!String(error.message).includes("OrderIocMinimumNotMet")) {
+              const latest = Object.values(pending.proposal.executions ?? {}).at(-1);
+              if (latest?.receipt?.error || latest?.expired) state.pending = undefined;
+            }
             throw error;
           }
         } else {
@@ -172,7 +177,7 @@ export async function handleFork(req, res) {
     res.statusCode = 400;
     const message = error.message;
     const summary = message.includes("OrderIocMinimumNotMet")
-      ? "Phoenix could not fill the full order at the approved price. Build a new proposal from the current book."
+      ? "Phoenix could not fill the full order at the approved price. The proposal stays approved: execute it again on a fresh book."
       : message.includes("OracleMarkPriceUnavailable")
         ? "Phoenix rejected the order because the SOL price was stale. Recalculate with a fresh mark."
         : message.includes("SlippageToleranceExceeded")

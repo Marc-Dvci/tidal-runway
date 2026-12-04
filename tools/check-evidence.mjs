@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
+import { PublicKey } from "@solana/web3.js";
+import { getVaultPda } from "@sqds/multisig";
 import { simulate, windowSensitivity } from "./backtest.mjs";
 
 const load = async (path) => JSON.parse(await readFile(path, "utf8"));
@@ -49,6 +51,17 @@ for (const name of (await readdir("data")).filter((file) => file.startsWith("pay
     }
   }
 }
+for (const name of (await readdir("data")).filter((file) => file.startsWith("vault-index-"))) {
+  const index = await load(`data/${name}`);
+  const census = await load(`data/census-${index.census}.json`);
+  const activity = await load(`data/payroll-${index.census}.json`);
+  assert.deepEqual(Object.keys(index.vaults).sort(), census.matches.map(([vault]) => vault).sort());
+  for (const row of activity.rows) {
+    const { multisig, stableOutflowUsd } = index.vaults[row.vault];
+    assert.equal(getVaultPda({ multisigPda: new PublicKey(multisig), index: 0 })[0].toBase58(), row.vault);
+    for (const month of index.months) assert.equal(stableOutflowUsd[month], row.monthly[month].outflowUsd);
+  }
+}
 for (const name of (await readdir("runs")).filter((file) => file.endsWith(".json"))) {
   const run = await load(`runs/${name}`);
   const { lock, unlock, releaseBuffer } = run.actions;
@@ -81,4 +94,4 @@ for (const name of (await readdir("runs")).filter((file) => file.endsWith(".json
     }
   }
 }
-console.log("Verified the historical result, census totals and recorded fork balance deltas.");
+console.log("Verified the historical result, census totals, vault index and recorded fork balance deltas.");

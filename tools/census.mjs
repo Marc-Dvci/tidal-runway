@@ -7,7 +7,7 @@ import { getVaultPda, PROGRAM_ID } from "@sqds/multisig";
 
 const endpoint = "https://api.mainnet-beta.solana.com";
 const config = { commitment: "finalized", dataSlice: { offset: 0, length: 0 }, encoding: "base64" };
-const cache = ".ballast/census";
+const cache = ".tidal/census";
 const threshold = 1_000_000_000_000;
 let nextAt = Date.now();
 
