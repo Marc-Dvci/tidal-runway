@@ -72,6 +72,7 @@ test("three members authorize a lock, paydays, a top-up and an unlock, and the k
   await expect(page.getByText(/^Posts [\d,.]+ SOL from the vault to Phoenix$/)).toBeVisible({
     timeout: 20_000,
   });
+  await expect(page.getByText(/requested from Phoenix/)).toHaveCount(0);
   await vote();
   await expect(page.getByText("Backs the whole open short")).toBeVisible();
   await expect(page.getByRole("button", { name: "Propose top-up" })).toHaveCount(0);

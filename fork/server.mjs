@@ -51,7 +51,10 @@ function view() {
       approved: pending.approved,
       threshold: pending.proposal.threshold,
       recovering: Boolean(pending.proposal.executions?.execute?.receipt),
-      amountUsd: pending.prepared?.amount === undefined ? undefined : Number(pending.prepared.amount) / 1e6,
+      amountUsd:
+        pending.action === "payday-release" && pending.prepared?.amount !== undefined
+          ? Number(pending.prepared.amount) / 1e6
+          : undefined,
       transactionIndex: String(pending.proposal.transactionIndex),
       orderFloor: pending.action === "lock" ? plan.decision.limitPrice : undefined,
       closeLimit: pending.prepared?.closeLimit,
