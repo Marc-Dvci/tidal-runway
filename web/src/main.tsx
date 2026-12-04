@@ -763,7 +763,7 @@ function App() {
                         width: `${(months / ((medianSol * census.valuations.januaryHigh.usdPerSol) / 10_000)) * 100}%`,
                       }}
                     />
-                    <strong>{Math.round(months)} months</strong>
+                    <strong>{Math.floor(months)} months</strong>
                     <small>{note}</small>
                   </div>
                 ))}
