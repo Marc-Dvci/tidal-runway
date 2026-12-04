@@ -217,6 +217,8 @@ function Chart({
   const ref = useRef<HTMLCanvasElement>(null);
   const [picked, setPicked] = useState<number>();
   const markerKey = markers.map(({ price, label }) => `${price}:${label}`).join("|");
+  // Past the top-up price the plan posts the kept SOL, and the fully posted short holds the hedged line.
+  const topUp = markers.find(({ label }) => label.startsWith("Top-up"))?.price;
   const low = Math.max(1, Math.floor(entry * 0.35));
   const high = Math.ceil(Math.max(mark * 1.15, entry * 1.8));
   const selected = Math.min(high, Math.max(low, picked ?? mark * 0.75));
@@ -326,7 +328,8 @@ function Chart({
       </div>
       <p className="chart-caption">
         At this price{move ? `, ${Math.abs(move)}% ${move < 0 ? "below" : "above"} the mark` : ""}, the locked
-        slice covers <strong>{number.format(runway(selected, true))} months</strong> with the hedge and{" "}
+        slice covers <strong>{number.format(runway(selected, true))} months</strong> with the hedge
+        {topUp !== undefined && selected >= topUp ? ", once a top-up posts the kept SOL," : ""} and{" "}
         <strong>{number.format(runway(selected, false))} months</strong> unhedged, before fees and funding.
       </p>
     </section>
