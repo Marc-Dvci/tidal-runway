@@ -23,7 +23,9 @@ I built the runway planner, posted-share and payday release rules, top-up, keepe
 
 **Links**  
 GitHub: https://github.com/Marc-Dvci/tidal-runway  
-Live replay: https://marc-dvci.github.io/tidal-runway/
+Live replay: https://marc-dvci.github.io/tidal-runway/  
+Pitch video: https://youtu.be/lutEzfJ_hy8  
+Technical video: https://youtu.be/4WSoOmIl6bo
 
 **Track**  
 Main track.

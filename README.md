@@ -1,6 +1,6 @@
 # Tidal Runway
 
-![Tidal Runway treasury runway](web/public/cover.png)
+[![Watch the Tidal Runway pitch film (2:57)](docs/film-thumbnail.jpg)](https://youtu.be/lutEzfJ_hy8)
 
 [![Checks](https://github.com/Marc-Dvci/tidal-runway/actions/workflows/checks.yml/badge.svg)](https://github.com/Marc-Dvci/tidal-runway/actions/workflows/checks.yml)
 
@@ -10,6 +10,8 @@ An exporter fixes next year's revenue with a currency forward instead of selling
 
 |                  |                                                                                                                        |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Pitch film       | [2:57 on YouTube](https://youtu.be/lutEzfJ_hy8)                                                                        |
+| Technical film   | [3:48 on YouTube](https://youtu.be/4WSoOmIl6bo), a walkthrough of the code and the recorded run                        |
 | Live replay      | [marc-dvci.github.io/tidal-runway](https://marc-dvci.github.io/tidal-runway/)                                          |
 | Your own vault   | **Plan a real Squads vault** reads a multisig's default vault from mainnet and plans its runway on Phoenix's live book |
 | Interactive fork | `docker compose up`                                                                                                    |
