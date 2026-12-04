@@ -4,9 +4,9 @@
 
 The public Solana RPC returned 161,179 Squads v4 multisigs at finalized slot 476,214,096. I derived each default vault PDA and read its SOL balance in batches of 100. The [census](../data/census-2026-12-01.json) found 88 default vaults at or above 1,000 SOL, with a combined balance of 669,289.61 SOL. Their median balance was 2,410.97 SOL. The JSON includes the finalized slot range because the balance reads ran across multiple slots. [Solana RPC](https://solana.com/docs/rpc/http/getprogramaccounts) · [Squads source](https://github.com/Squads-Protocol/v4)
 
-Binance's 19 January 2025 SOLUSDT candle reached $295.83 intraday and closed at $252.42. At that high, a 2,411 SOL treasury had a value of $713,246, or 71 months of a $10,000 payroll. At the $68.79 Phoenix mark of the recorded lock on 3 December 2026, the same balance had a value of $165,853, or 16 months. [Binance spot candles](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market) · [Recorded lock](../runs/2026-12-03T16-17-57.001Z-477035074.json)
+Binance's 19 January 2025 SOLUSDT candle reached $295.83 intraday and closed at $252.42. At that high, a 2,411 SOL treasury had a value of $713,246, or 71 months of a $10,000 payroll. At the $65.00 Phoenix mark of the recorded lock on 4 December 2026, the same balance had a value of $156,715, or 15 months. [Binance spot candles](https://developers.binance.com/en/docs/catalog/core-trading-spot-trading/api/rest-api/market) · [Recorded lock](../runs/2026-12-04T14-53-59.301Z-477414625.json)
 
-Phoenix accepts up to 1,000 SOL of native SOL collateral per trader account. At the recorded lock, the exchange-wide headroom for native SOL collateral was 42,217 SOL. A six-month lock of a $10,000 payroll posted 872.21 SOL, which fits the per-trader limit. [Recorded market source](../runs/2026-12-03T16-17-57.001Z-477035074.json) · [Phoenix collateral](https://docs.phoenix.trade/phoenix/collateral-and-accounts/collateral)
+Phoenix accepts up to 1,000 SOL of native SOL collateral per trader account. At the recorded lock, the exchange-wide headroom for native SOL collateral was 41,169 SOL. A six-month lock of a $10,000 payroll shorted 923.07 SOL and posted 461.53 SOL, half of it. Posting half lets one trader account hedge up to 2,000 SOL, so a twelve-month lock of the same payroll also fits. [Recorded market source](../runs/2026-12-04T14-53-59.301Z-477414625.json) · [Phoenix collateral](https://docs.phoenix.trade/phoenix/collateral-and-accounts/collateral)
 
 ## Stablecoin payments from the same vaults
 
@@ -18,7 +18,21 @@ The [vault index](../data/vault-index-2026-12-01.json) maps each of the 88 censu
 
 ## Funding reserve
 
-The planner read 8,736 hourly Phoenix SOL funding rates covering the 364 days before the lock. It replayed the six-month schedule from each day with complete hourly data, closing one slice a month. The 182 windows overlap, so they describe one year of funding from 182 starting days. Of the 182 windows, 103 paid the short and 79 cost it. Applied to the locked notional, net funding ranged from a $444.16 cost at the 5th percentile to $1,517.19 of income at the 95th. The planner set the reserve estimate to $444.16, and the recorded lock posted a $500 USDC buffer. The recorded run held the short across Phoenix's hourly funding updates, and the two paydays settled $0.78 and $0.58 of funding to the short. [Funding windows](../engine/funding.ts) · [Phoenix funding](https://docs.phoenix.trade/phoenix/margin-and-risk/funding-rate)
+The planner read 8,736 hourly Phoenix SOL funding rates covering the 364 days before the lock. It replayed the six-month schedule from each day with complete hourly data, closing one slice a month. The 182 windows overlap, so they describe one year of funding from 182 starting days. Of the 182 windows, 104 paid the short and 78 cost it. Applied to the locked notional, net funding ranged from a $444.29 cost at the 5th percentile to $1,516.54 of income at the 95th. The planner rounded that cost up to a reserve estimate of $444.30, and the recorded lock posted a $500 USDC buffer. The recorded run held the short across Phoenix's hourly funding updates, and the paydays settled $0.74, $0.62, $0.49, $0.37 and $0.25 on the first five paydays, and the last payday settled its funding with the close of funding to the short. [Funding windows](../engine/funding.ts) · [Phoenix funding](https://docs.phoenix.trade/phoenix/margin-and-risk/funding-rate)
+
+## Posting half of the hedged SOL
+
+The recorded lock posted half of the hedged SOL and kept the other half in the vault. Phoenix returns posted SOL only once it backs the whole open short, so the first three paydays sold the SOL the vault kept and the upside threshold rose from $105.62 (1.62 times the entry) at the lock to $121.45 (1.87 times), $156.50 (2.41 times) and $299.74 (4.61 times). The lock posted half of the short rounded down to whole lots, 461.53 of 923.07 SOL, so the third payday also took back 0.01 SOL, and the last three each took back 153.84 SOL. The top-up price was $85.30, halfway from the entry to the threshold, and a top-up would have moved the threshold to $297.38 (4.57 times the entry).
+
+`pnpm backtest --top-ups` replays a six-month lock of a $10,000 payroll from every day with six whole months of SOL daily highs, from 19 January 2025 to 30 November 2026, with the recorded market's spot weight, maintenance factor and leverage. [Top-up windows](../data/topup-windows.json), checked by `pnpm check:evidence`:
+
+| Posted share and release rule              | Windows | Reached the top-up price | Reached the threshold with no top-up |
+| ------------------------------------------ | ------- | ------------------------ | ------------------------------------ |
+| All of the hedged SOL                      | 497     | 0                        | 0                                    |
+| Half, kept SOL sold first (the app's rule) | 497     | 79                       | 0                                    |
+| Half, posted SOL released in proportion    | 497     | 243                      | 92                                   |
+
+With a top-up on the day the high reached the top-up price, no window reached the threshold under either rule.
 
 ## Historical comparison
 
@@ -40,7 +54,7 @@ I also started eleven 365-day comparisons 30 days apart ([window results](../dat
 
 The replay compares selling the same initial SOL at entry, selling it on payday, and selling it on payday while closing a matched short. All three use the same SOL quantity and a common spot and futures price. The price scenario shows balances before trading fees and lets the reader add funding owed.
 
-In the recorded first slice, a 25% price drop gives $7,498.63 of spot proceeds and $2,499.57 of realized short gain before costs. The payday vote withdraws that gain to the vault, so the vault receives $9,998.20. Selling the same SOL upfront at the entry price gives $9,998.17 before costs. The 3-cent gap comes from rounding the short slice to whole Phoenix lots. In a rise, the same vote returns the short's loss to Phoenix from the larger sale. In the recorded run, SOL was lower at each payday than at the lock, and the votes withdrew $34.05 and $135.84 of realized gain. In the [rising-price run](../runs/2026-12-03T14-10-20.444Z-476999428.json), the votes returned $16.86 and $28.87 of realized loss to Phoenix, and the vault received $9,981.30 and $9,961.08. [Recorded run](../runs/2026-12-03T16-17-57.001Z-477035074.json)
+In the recorded first slice, a 25% price drop gives $7,506.97 of spot proceeds and $2,502.32 of realized short gain before costs. The payday vote withdraws that gain to the vault, so the vault receives $10,009.30, the same as selling that SOL upfront at the entry price. In a rise, the same vote returns the short's loss to Phoenix from the larger sale. In the recorded run, SOL was lower at each payday than at the lock, and all six payday votes withdrew $17.86 to $481.08 of short gain to the vault. Each vote valued the buy-back at its limit price, so what the fills realized beyond that bound stayed in the Phoenix quote balance and came back with the buffer release. In the [rising-price run](../runs/2026-12-03T14-10-20.444Z-476999428.json) of 3 December, which posted all the hedged SOL, the votes returned $16.86 and $28.87 of realized loss to Phoenix, and the vault received $9,981.30 and $9,961.08. [Recorded run](../runs/2026-12-04T14-53-59.301Z-477414625.json)
 
 ```sh
 pnpm history 2026-12-01
