@@ -214,7 +214,14 @@ test("a census vault opens a runway plan from its own balances and payments", as
   ).toBeVisible();
   await page.getByRole("button", { name: "Extend the runway to 18 months" }).click();
   await expect(page.getByText(/^18 months of dollar runway/)).toBeVisible();
+  // Posting half of the hedged SOL lets one trader account lock twelve months of this payroll.
   await page.getByLabel("Months").fill("24");
+  await page.getByRole("button", { name: "Calculate lock" }).click();
+  await expect(
+    page.getByText(/^24 months of dollar runway: 12 months locked from SOL, then 12 months/),
+  ).toBeVisible();
+  await expect(page.getByText(/The first paydays sell the [\d,.]+ SOL the vault keeps/)).toBeVisible();
+  await page.getByLabel("Share of the hedged SOL posted").fill("1");
   await page.getByRole("button", { name: "Calculate lock" }).click();
   await expect(
     page.getByText("The requested deposit exceeds Phoenix's available SOL collateral capacity."),

@@ -1,8 +1,10 @@
 import { Decimal } from "decimal.js";
+import { paydayRelease } from "./payday.ts";
 
 export interface LockInput {
   monthlyBurn: number;
   months: number;
+  /** The share of the hedged SOL posted to Phoenix. The vault keeps the rest and sells it on the paydays. */
   collateralRatio: number;
   fundingBuffer: number;
   vaultSol: number;
@@ -42,7 +44,7 @@ const reasons = {
   "vault-usdc": "The funding buffer exceeds the vault's USDC balance.",
   "spot-cap": "The requested deposit exceeds Phoenix's available SOL collateral capacity.",
   "book-depth": "The current bid book cannot fill the whole short within the selected price tolerance.",
-  "initial-margin": "Increase the SOL collateral ratio or add a USDC buffer to meet initial margin.",
+  "initial-margin": "Post a larger share of the hedged SOL or add a USDC buffer to meet initial margin.",
 } as const;
 
 export type RefusalReason = keyof typeof reasons;
@@ -57,15 +59,33 @@ export interface Payday {
   number: number;
   scheduledAt: string;
   closeLots: number;
+  /** The SOL the payday sells for USDC: the slice of the short it buys back. */
   sellSol: number;
+  /** The posted SOL Phoenix returns to the vault with the slice. */
+  releaseSol: number;
   referenceUsd: number;
+  /** The upside threshold of the short left open after this payday, with the USDC buffer unchanged. */
+  thresholdAfter: number | null;
+}
+
+/** A vote that posts the SOL the vault kept, so the whole hedge is backed by posted SOL. */
+export interface TopUp {
+  /** Halfway from the entry to the upside threshold, where half the margin cushion remains. */
+  price: number;
+  sol: number;
+  /** The upside threshold once the kept SOL is posted. */
+  threshold: number | null;
 }
 
 export interface LockPlan {
   status: "ready";
   shortLots: number;
   shortSol: number;
+  /** SOL posted to Phoenix at the lock. */
   collateralSol: number;
+  /** Hedged SOL the vault keeps outside Phoenix and sells on the paydays. */
+  keptSol: number;
+  topUp: TopUp | null;
   requestedUsd: number;
   contractedUsd: number;
   executionPrice: number;
@@ -249,8 +269,10 @@ function fundingEstimate(samples: readonly number[], exposure: number) {
 
 export function smallerPlan(input: LockInput, market: MarketParameters) {
   const scale = 10 ** market.baseLotDecimals;
+  // The vault holds the whole hedged SOL, and Phoenix's cap applies to the posted share.
   const lots = Math.min(
-    Math.floor((Math.min(input.vaultSol, market.nativeSolCap) * scale) / input.collateralRatio),
+    Math.floor((input.vaultSol * scale) / Math.max(1, input.collateralRatio)),
+    Math.floor((market.nativeSolCap * scale) / input.collateralRatio),
     market.leverageTiers.at(-1)?.maxLots ?? 0,
     walkBids(market, Number.MAX_SAFE_INTEGER, input.impactBps).filledLots,
   );
@@ -294,11 +316,10 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   if (!tier) return refuse("market-size");
 
   const shortSol = shortLots / scale;
-  const collateralSol = new Decimal(shortSol)
-    .times(input.collateralRatio)
-    .toDecimalPlaces(9, Decimal.ROUND_CEIL)
-    .toNumber();
-  if (collateralSol > input.vaultSol) return refuse("vault-sol");
+  // The posted SOL is a whole number of lots, so the kept SOL and every release are too.
+  const collateralSol = new Decimal(shortLots).times(input.collateralRatio).floor().div(scale).toNumber();
+  // The vault must hold every hedged SOL: what it posts and what it keeps for the paydays.
+  if (Math.max(collateralSol, shortSol) > input.vaultSol) return refuse("vault-sol");
   if (input.fundingBuffer > input.vaultUsdc) return refuse("vault-usdc");
   if (collateralSol > market.nativeSolCap) return refuse("spot-cap");
   const execution = walkBids(market, shortLots, input.impactBps);
@@ -322,30 +343,59 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
   });
   if (margin.effectiveUsd < margin.initialUsd) return refuse("initial-margin");
 
+  const risk = {
+    shortSol,
+    entryPrice: executionPrice,
+    quoteCollateral: input.fundingBuffer - entryFeeUsd,
+    spotWeight: market.spotWeight,
+    indexToMark: market.index / market.mark,
+    maintenanceFactor: market.maintenanceFactor,
+    leverage: tier.leverage,
+  };
+  const threshold = upsideThreshold({ ...risk, spotSol: collateralSol });
+
   const quotient = Math.floor(shortLots / input.months);
   const extraLots = shortLots % input.months;
-  const collateralLamports = new Decimal(collateralSol).times(1e9);
+  // Each payday sells the SOL of the slice it buys back. Phoenix returns posted SOL only beyond what the rest of
+  // the short needs, so a lock that keeps part of the hedged SOL in the vault sells that SOL first.
+  const lamportsPerLot = BigInt(10 ** (9 - market.baseLotDecimals));
+  let postedLamports = BigInt(new Decimal(collateralSol).times(1e9).toFixed(0));
+  let openLots = shortLots;
   const paydays = Array.from({ length: input.months }, (_, index): Payday => {
     const closeLots = quotient + Number(index < extraLots);
-    const cumulative = (n: number) => collateralLamports.times(n).div(input.months).floor();
-    const sellSol = cumulative(index + 1)
-      .minus(cumulative(index))
-      .div(1e9)
-      .toNumber();
+    const release = paydayRelease({ postedLamports, closeLots, openLots, lamportsPerLot });
+    postedLamports -= release;
+    openLots -= closeLots;
+    const sellSol = closeLots / scale;
     return {
       number: index + 1,
       scheduledAt: paydayDate(input.startAt, index + 1),
       closeLots,
       sellSol,
+      releaseSol: Number(release) / 1e9,
       referenceUsd: executionPrice * sellSol,
+      // A smaller short never sits in a lower leverage tier, so the lock's tier gives the conservative crossing.
+      thresholdAfter: openLots
+        ? upsideThreshold({ ...risk, shortSol: openLots / scale, spotSol: Number(postedLamports) / 1e9 })
+        : null,
     };
   });
+  const keptSol = Decimal.max(0, new Decimal(shortSol).minus(collateralSol)).toNumber();
 
   return {
     status: "ready",
     shortLots,
     shortSol,
     collateralSol,
+    keptSol,
+    topUp:
+      keptSol > 0 && threshold !== null
+        ? {
+            price: (executionPrice + threshold) / 2,
+            sol: keptSol,
+            threshold: upsideThreshold({ ...risk, spotSol: shortSol }),
+          }
+        : null,
     requestedUsd: requestedUsd.toNumber(),
     contractedUsd,
     executionPrice,
@@ -356,16 +406,7 @@ export function planLock(input: LockInput, market: MarketParameters): LockDecisi
     maintenanceUsd: margin.maintenanceUsd,
     effectiveCollateralUsd: margin.effectiveUsd,
     leverage: tier.leverage,
-    upsideThreshold: upsideThreshold({
-      shortSol,
-      spotSol: collateralSol,
-      entryPrice: executionPrice,
-      quoteCollateral: input.fundingBuffer - entryFeeUsd,
-      spotWeight: market.spotWeight,
-      indexToMark: market.index / market.mark,
-      maintenanceFactor: market.maintenanceFactor,
-      leverage: tier.leverage,
-    }),
+    upsideThreshold: threshold,
     fundingBuffer: input.fundingBuffer,
     ...fundingEstimate(market.fundingSamples, contractedUsd),
     paydays,

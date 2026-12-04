@@ -12,13 +12,17 @@ import { buildSpotSale } from "./jupiter.mjs";
 import { connectPhoenix } from "./phoenix.mjs";
 import { fetchMarket } from "./market.ts";
 import { closeBound, planRunway, shorterPlan, smallerPlan, usdcMonths } from "../engine/planner.ts";
-import { eligibleGainRelease, paydaySettlement } from "../engine/payday.ts";
+import { eligibleGainRelease, paydayRelease, paydaySettlement } from "../engine/payday.ts";
 
 const lamports = (sol) => BigInt(Math.round(sol * 1e9));
 const usd = (quoteLots) => Number(quoteLots) / 1e6;
 const starterUsdc = 2_000_000_000;
 /** The median SOL balance (2,410.97) of the default vaults in data/census-2026-12-01.json. */
 export const teamSol = 2_411;
+/** The share of the hedged SOL the lock posts to Phoenix. The vault keeps the rest and sells it first. */
+export const postedShare = 0.5;
+/** SOL the vault keeps outside every plan for rent and token-account setup. */
+const vaultReserve = 100_000_000n;
 
 export async function newDemo(evidence) {
   await local("surfnet_getStreamedAccounts");
@@ -28,8 +32,9 @@ export async function newDemo(evidence) {
   try {
     await phoenix.refresh({ date: evidence.startedAt });
     const members = Array.from({ length: 5 }, () => Keypair.generate());
-    for (const member of members) await fund(member.publicKey, 20_000_000_000);
-    const multisig = await chain.createMultisig(members, teamSol * 1e9);
+    const keeper = Keypair.generate();
+    for (const signer of [...members, keeper]) await fund(signer.publicKey, 20_000_000_000);
+    const multisig = await chain.createMultisig(members, teamSol * 1e9, keeper);
     const vault = toAddress(multisig.vaultPda);
     await local("surfnet_setTokenAccount", [vault, USDC_MINT_ADDRESS, { amount: starterUsdc }, null]);
     const trader = await phoenix.trader(vault);
@@ -55,7 +60,7 @@ export async function newDemo(evidence) {
       const requested = {
         monthlyBurn: 10_000,
         months: 6,
-        collateralRatio: 1,
+        collateralRatio: postedShare,
         fundingBuffer: 500,
         impactBps: 10,
         startAt: new Date().toISOString(),
@@ -63,7 +68,7 @@ export async function newDemo(evidence) {
       };
       const balances = {
         ...requested,
-        vaultSol: ((await connection.getBalance(multisig.vaultPda)) - 100_000_000) / 1e9,
+        vaultSol: Number(BigInt(await connection.getBalance(multisig.vaultPda)) - vaultReserve) / 1e9,
         vaultUsdc: usd(await vaultUsdc()),
       };
       // The vault's USDC pays the months it can; the lock and its funding windows cover the rest.
@@ -123,29 +128,46 @@ export async function newDemo(evidence) {
         throw new Error("The current ask book cannot buy back this slice within the plan's price tolerance.");
       return { limit: bound.limitPrice, market };
     };
-    // One proposal buys back the slice, sells the released SOL and settles the slice's PnL with the vault:
-    // it withdraws the short's realized gain, or returns its realized loss to Phoenix from the larger sale.
+    // One proposal buys back the slice, sells the slice's SOL and settles the slice's PnL with the vault: it
+    // withdraws the short's realized gain, or returns its realized loss to Phoenix from the larger sale. Phoenix
+    // returns posted SOL only beyond what the rest of the short needs, so a lock that kept part of the hedged SOL
+    // in the vault sells that SOL first. When the vault holds the slice outside Phoenix, the sale and settlement
+    // run before the release, so Phoenix checks the release after the realized loss is back in the account.
     const proposePayday = async (payday, impactBps = 10) => {
       const label = `payday-${payday.number}`;
       const prior = await read(`${label}-before`);
       const { limit: closeLimit, market } = await buyBackLimit(payday.closeLots, impactBps);
-      const shortSol = Number(-prior.baseLots) / 10 ** market.baseLotDecimals;
+      const openLots = Number(-prior.baseLots);
+      const shortSol = openLots / 10 ** market.baseLotDecimals;
       const settlement = paydaySettlement({
         closeSol: payday.closeLots / 10 ** market.baseLotDecimals,
         entryPrice: usd(prior.virtualQuoteLots) / shortSol,
         closeLimit,
         takerFee: market.takerFee,
       });
-      const sale = await buildSpotSale(vault, lamports(payday.sellSol));
-      const instructions = [
-        await phoenix.order(vault, Side.Bid, payday.closeLots, closeLimit.toFixed(7)),
-        phoenix.withdrawNative(vault, trader, lamports(payday.sellSol)),
-        ...sale.instructions,
+      const release = paydayRelease({
+        postedLamports: prior.nativeSolLamports,
+        closeLots: payday.closeLots,
+        openLots,
+        lamportsPerLot: BigInt(10 ** (9 - market.baseLotDecimals)),
+      });
+      const soldLamports = lamports(payday.sellSol);
+      const sale = await buildSpotSale(vault, soldLamports);
+      const settle = [
         ...(settlement > 0n ? await phoenix.withdrawQuote(vault, settlement) : []),
         ...(settlement < 0n ? await phoenix.depositQuote(vault, -settlement) : []),
       ];
+      const returned = release > 0n ? [phoenix.withdrawNative(vault, trader, release)] : [];
+      const fromVault = prior.vaultSolLamports - vaultReserve >= soldLamports;
+      const instructions = [
+        await phoenix.order(vault, Side.Bid, payday.closeLots, closeLimit.toFixed(7)),
+        ...(fromVault ? [] : returned),
+        ...sale.instructions,
+        ...settle,
+        ...(fromVault ? returned : []),
+      ];
       const proposal = await chain.propose(label, multisig, instructions, sale.lookupTables);
-      return { label, proposal, sale: sale.quote, closeLimit, settlement, prior };
+      return { label, proposal, sale: sale.quote, closeLimit, settlement, prior, release, soldLamports };
     };
     // Phoenix refuses an order that cannot fill inside the approved bound, and the proposal stays approved. Each
     // new attempt executes the same proposal on a refreshed book under its own label, so the approved bound still
@@ -182,7 +204,8 @@ export async function newDemo(evidence) {
       const receipt = await executeWithinBound(pending.proposal, refresh, retries);
       const result = await read(pending.label);
       assert.equal(result.baseLots - prior.baseLots, BigInt(payday.closeLots));
-      assert.equal(prior.nativeSolLamports - result.nativeSolLamports, lamports(payday.sellSol));
+      assert.equal(prior.nativeSolLamports - result.nativeSolLamports, pending.release);
+      assert.equal(result.vaultSolLamports - prior.vaultSolLamports, pending.release - pending.soldLamports);
       const depositedUsdc = result.vaultUsdc - prior.vaultUsdc;
       const settlement = pending.settlement ?? 0n;
       assert(
@@ -199,8 +222,33 @@ export async function newDemo(evidence) {
         realizedQuoteChange: usd(realizedQuoteChange),
         settlementUsd: usd(settlement),
         netDeliveredUsd: usd(depositedUsdc + realizedQuoteChange),
+        soldSol: Number(pending.soldLamports) / 1e9,
+        releasedSol: Number(pending.release) / 1e9,
         scheduledAt: payday.scheduledAt,
       };
+    };
+    // A top-up posts the SOL the vault kept for the open short, so every open SOL is backed by posted SOL.
+    const proposeTopUp = async () => {
+      const count = Object.keys(evidence.actions).filter((name) => name.startsWith("top-up")).length;
+      const label = `top-up-${count + 1}`;
+      const prior = await read(`${label}-before`);
+      const { market } = await fetchMarket(1);
+      const openLamports = -prior.baseLots * BigInt(10 ** (9 - market.baseLotDecimals));
+      const amount = openLamports - prior.nativeSolLamports;
+      if (amount <= 0n) throw new Error("Posted SOL already backs the whole open short.");
+      if (prior.vaultSolLamports - vaultReserve < amount)
+        throw new Error("The vault holds less SOL than the top-up.");
+      const proposal = await chain.propose(label, multisig, await phoenix.depositNative(vault, amount));
+      return { label, prior, amount, proposal };
+    };
+    const topUp = async (pending) => {
+      const receipt = await chain.execute(pending.proposal);
+      const result = await read(pending.label);
+      assert.equal(result.nativeSolLamports - pending.prior.nativeSolLamports, pending.amount);
+      // Phoenix may grow the trader account for the deposit, and the vault pays that rent.
+      const rent = pending.prior.vaultSolLamports - result.vaultSolLamports - pending.amount;
+      assert(rent >= 0n && rent < 10_000_000n, "The top-up moved more SOL than it posted");
+      return { receipt, result, postedSol: Number(pending.amount) / 1e9, rentSol: Number(rent) / 1e9 };
     };
     const proposeUnlock = async (impactBps = 10) => {
       const prior = await read("unlock-before");
@@ -286,6 +334,8 @@ export async function newDemo(evidence) {
       open,
       proposePayday,
       pay,
+      proposeTopUp,
+      topUp,
       proposeUnlock,
       unlock,
       sweep,

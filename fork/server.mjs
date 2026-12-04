@@ -4,6 +4,41 @@ import { forkUrl, stringify } from "../chain/fork.mjs";
 let state;
 let sending = false;
 
+/** The keeper executes a proposal once the members approve it. A refused fill leaves it approved for a retry. */
+async function executePending() {
+  const { demo, evidence, pending } = state;
+  try {
+    if (pending.action === "lock") evidence.actions.lock = await demo.open(state.plan, pending.proposal);
+    if (pending.action === "payday")
+      evidence.actions[pending.prepared.label] = await demo.pay(pending.payday, pending.prepared, true);
+    if (pending.action === "top-up")
+      evidence.actions[pending.prepared.label] = await demo.topUp(pending.prepared);
+    if (pending.action === "unlock") evidence.actions.unlock = await demo.unlock(pending.prepared);
+    if (pending.action === "payday-release")
+      evidence.actions[pending.prepared.label] = await demo.releasePayday(pending.prepared);
+    if (pending.action === "delegate") {
+      const receipt = await demo.chain.execute(pending.proposal);
+      const result = await demo.read("delegate");
+      if (!result.delegateSwapDisabled || result.positionAuthority !== pending.prepared.positionAuthority) {
+        throw new Error("Phoenix delegate state did not match the proposal.");
+      }
+      evidence.actions[`delegate-${receipt.signature}`] = { receipt, result };
+    }
+    if (pending.action === "release-buffer") {
+      const receipt = await demo.chain.execute(pending.proposal);
+      evidence.actions.releaseBuffer = { receipt, result: await demo.read("release-buffer") };
+    }
+    state.pending = undefined;
+  } catch (error) {
+    // A refused fill leaves the proposal approved, and the team can execute it again on a fresh book.
+    if (!String(error.message).includes("OrderIocMinimumNotMet")) {
+      const latest = Object.values(pending.proposal.executions ?? {}).at(-1);
+      if (latest?.receipt?.error || latest?.expired) state.pending = undefined;
+    }
+    throw error;
+  }
+}
+
 function view() {
   if (!state) return { available: true };
   const { evidence, pending, plan } = state;
@@ -21,6 +56,14 @@ function view() {
       orderFloor: pending.action === "lock" ? plan.decision.limitPrice : undefined,
       closeLimit: pending.prepared?.closeLimit,
       minimumVaultUsd: pending.prepared?.sale ? Number(pending.prepared.sale.minMicroUsdc) / 1e6 : undefined,
+      soldSol:
+        pending.prepared?.soldLamports === undefined
+          ? undefined
+          : Number(pending.prepared.soldLamports) / 1e9,
+      releasedSol:
+        pending.prepared?.release === undefined ? undefined : Number(pending.prepared.release) / 1e9,
+      postedSol:
+        pending.action === "top-up" && pending.prepared ? Number(pending.prepared.amount) / 1e9 : undefined,
       toleranceBps: ["lock", "payday", "unlock"].includes(pending.action) ? plan?.input.impactBps : undefined,
       refusals: pending.proposal.refusals ?? 0,
     },
@@ -85,6 +128,9 @@ export async function handleFork(req, res) {
             if (!payday) throw new Error("All paydays have settled.");
             prepared = await demo.proposePayday(payday, state.plan.input.impactBps);
             proposal = prepared.proposal;
+          } else if (action === "top-up" && evidence.actions.lock && !evidence.actions.unlock) {
+            prepared = await demo.proposeTopUp();
+            proposal = prepared.proposal;
           } else if (action === "unlock" && evidence.actions.lock && !evidence.actions.unlock) {
             prepared = await demo.proposeUnlock(state.plan?.input.impactBps);
             proposal = prepared.proposal;
@@ -125,46 +171,12 @@ export async function handleFork(req, res) {
           }
           await demo.chain.approve(pending.proposal, member);
           pending.approved.push(member);
+          if (pending.approved.length === pending.proposal.threshold) await executePending();
         } else if (path === "/execute") {
           const pending = state.pending;
           if (!pending || pending.approved.length < pending.proposal.threshold)
             throw new Error("Collect three approvals first.");
-          try {
-            if (pending.action === "lock")
-              evidence.actions.lock = await demo.open(state.plan, pending.proposal);
-            if (pending.action === "payday")
-              evidence.actions[pending.prepared.label] = await demo.pay(
-                pending.payday,
-                pending.prepared,
-                true,
-              );
-            if (pending.action === "unlock") evidence.actions.unlock = await demo.unlock(pending.prepared);
-            if (pending.action === "payday-release")
-              evidence.actions[pending.prepared.label] = await demo.releasePayday(pending.prepared);
-            if (pending.action === "delegate") {
-              const receipt = await demo.chain.execute(pending.proposal);
-              const result = await demo.read("delegate");
-              if (
-                !result.delegateSwapDisabled ||
-                result.positionAuthority !== pending.prepared.positionAuthority
-              ) {
-                throw new Error("Phoenix delegate state did not match the proposal.");
-              }
-              evidence.actions[`delegate-${receipt.signature}`] = { receipt, result };
-            }
-            if (pending.action === "release-buffer") {
-              const receipt = await demo.chain.execute(pending.proposal);
-              evidence.actions.releaseBuffer = { receipt, result: await demo.read("release-buffer") };
-            }
-            state.pending = undefined;
-          } catch (error) {
-            // A refused fill leaves the proposal approved, and the team can execute it again on a fresh book.
-            if (!String(error.message).includes("OrderIocMinimumNotMet")) {
-              const latest = Object.values(pending.proposal.executions ?? {}).at(-1);
-              if (latest?.receipt?.error || latest?.expired) state.pending = undefined;
-            }
-            throw error;
-          }
+          await executePending();
         } else {
           throw new Error("Unknown fork action.");
         }

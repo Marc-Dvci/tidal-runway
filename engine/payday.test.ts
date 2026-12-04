@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { eligibleGainRelease, paydaySettlement } from "./payday.ts";
+import { eligibleGainRelease, paydayRelease, paydaySettlement } from "./payday.ts";
 
 const payday = {
   target: 5_000_000_000n,
@@ -40,4 +40,20 @@ test("a settlement never pays out more than the fill realizes", () => {
     const realized = slice.closeSol * (slice.entryPrice - fill) - slice.closeSol * fill * slice.takerFee;
     expect(Number(settlement) / 1e6).toBeLessThanOrEqual(realized);
   }
+});
+
+test("a partial lock sells the kept SOL first and Phoenix returns posted SOL once it backs the open short", () => {
+  const lamportsPerLot = 10_000_000n;
+  const posted = 436_105_000_000n;
+  const release = (postedLamports: bigint, closeLots: number, openLots: number) =>
+    paydayRelease({ postedLamports, closeLots, openLots, lamportsPerLot });
+  // Half posted: the first three slices come from the vault, then each slice releases its own SOL.
+  expect(release(posted, 14_537, 87_221)).toBe(0n);
+  expect(release(436_100_000_000n, 14_537, 43_610)).toBe(145_370_000_000n);
+  expect(release(290_730_000_000n, 14_537, 29_073)).toBe(145_370_000_000n);
+  expect(release(posted, 14_536, 14_536)).toBe(posted);
+  // Fully posted: each slice releases exactly its SOL.
+  expect(release(872_210_000_000n, 14_537, 87_221)).toBe(145_370_000_000n);
+  // Posted beyond the short: the slice releases its share of the posted SOL.
+  expect(release(1_200n * lamportsPerLot, 100, 800)).toBe(150n * lamportsPerLot);
 });

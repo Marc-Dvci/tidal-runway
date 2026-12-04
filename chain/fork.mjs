@@ -15,7 +15,8 @@ import {
 } from "@solana/web3.js";
 import * as squads from "@sqds/multisig";
 
-export const forkUrl = "http://127.0.0.1:18899";
+// TIDAL_FORK_URL points a second local fork at its own port, so a browser session never shares a recorded run's clock.
+export const forkUrl = process.env.TIDAL_FORK_URL ?? "http://127.0.0.1:18899";
 export const mainnetUrl = "https://api.mainnet-beta.solana.com";
 export const connection = new Connection(forkUrl, "confirmed");
 export const stringify = (value) =>
@@ -182,22 +183,34 @@ export function createLocalChain(evidence, transport = connection) {
     return permissionAccount;
   }
 
-  async function createMultisig(members, vaultLamports = 15_000_000_000) {
+  /**
+   * Creates a three-of-five multisig. An optional keeper joins as a member that can only propose and execute:
+   * it prepares each payday on its date and executes what the voting members approved, but it cannot vote.
+   */
+  async function createMultisig(members, vaultLamports = 15_000_000_000, keeper) {
     const creator = members[0];
     const [multisigPda] = squads.getMultisigPda({ createKey: creator.publicKey });
     const [vaultPda] = squads.getVaultPda({ multisigPda, index: 0 });
     const [configAddress] = squads.getProgramConfigPda({});
     const config = await squads.accounts.ProgramConfig.fromAccountAddress(connection, configAddress);
+    const { Permission, Permissions } = squads.types;
     const create = squads.instructions.multisigCreateV2({
       treasury: config.treasury,
       creator: creator.publicKey,
       multisigPda,
       configAuthority: null,
       threshold: 3,
-      members: members.map(({ publicKey }) => ({
-        key: publicKey,
-        permissions: squads.types.Permissions.all(),
-      })),
+      members: [
+        ...members.map(({ publicKey }) => ({ key: publicKey, permissions: Permissions.all() })),
+        ...(keeper
+          ? [
+              {
+                key: keeper.publicKey,
+                permissions: Permissions.fromPermissions([Permission.Initiate, Permission.Execute]),
+              },
+            ]
+          : []),
+      ],
       timeLock: 0,
       createKey: creator.publicKey,
       rentCollector: null,
@@ -206,19 +219,25 @@ export function createLocalChain(evidence, transport = connection) {
     await fund(vaultPda, vaultLamports);
     const m = await squads.accounts.Multisig.fromAccountAddress(connection, multisigPda);
     assert.equal(m.threshold, 3);
-    assert.equal(m.members.length, 5);
+    assert.equal(m.members.length, members.length + (keeper ? 1 : 0));
     evidence.states.multisig = {
       address: toAddress(multisigPda),
       vault: toAddress(vaultPda),
       threshold: m.threshold,
-      members: m.members.map(({ key }) => toAddress(key)),
+      members: members.map(({ publicKey }) => toAddress(publicKey)),
+      ...(keeper && {
+        keeper: toAddress(keeper.publicKey),
+        permissions: Object.fromEntries(
+          m.members.map(({ key, permissions }) => [toAddress(key), permissions.mask]),
+        ),
+      }),
     };
-    return { multisigPda, vaultPda, members };
+    return { multisigPda, vaultPda, members, keeper };
   }
 
   async function propose(label, multisig, instructions, lookupTables = []) {
     const { multisigPda, vaultPda, members } = multisig;
-    const creator = members[0];
+    const creator = multisig.keeper ?? members[0];
     const state = await squads.accounts.Multisig.fromAccountAddress(connection, multisigPda);
     const transactionIndex = BigInt(state.transactionIndex.toString()) + 1n;
     const tableKeys = new Set(lookupTables.flatMap((table) => table.state.addresses.map(toAddress)));
@@ -299,7 +318,11 @@ export function createLocalChain(evidence, transport = connection) {
 
   async function execute(
     proposal,
-    { signer = proposal.multisig.members[0], allowError = false, suffix = "execute" } = {},
+    {
+      signer = proposal.multisig.keeper ?? proposal.multisig.members[0],
+      allowError = false,
+      suffix = "execute",
+    } = {},
   ) {
     const {
       label,

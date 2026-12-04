@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { PublicKey } from "@solana/web3.js";
+import * as squads from "@sqds/multisig";
 import {
   PHOENIX_PROGRAM_ADDRESS,
   USDC_MINT_ADDRESS,
@@ -22,6 +23,21 @@ const vault = run.states.multisig.vault;
 assert.equal(run.states.lock.authority, vault);
 assert.equal(run.states.lock.positionAuthority, vault);
 assert.equal(run.states.multisig.threshold, 3);
+// The keeper can propose and execute but not vote, and it signed every payday execution.
+const keeper = run.states.multisig.keeper;
+if (keeper) {
+  const multisig = await squads.accounts.Multisig.fromAccountAddress(
+    connection,
+    new PublicKey(run.states.multisig.address),
+  );
+  const { Permission } = squads.types;
+  const masks = Object.fromEntries(
+    multisig.members.map(({ key, permissions }) => [key.toBase58(), permissions.mask]),
+  );
+  assert.equal(masks[keeper], Permission.Initiate | Permission.Execute);
+  assert.equal(multisig.threshold, 3);
+  for (const member of run.states.multisig.members) assert(masks[member] & Permission.Vote);
+}
 const expected = new Map(run.transactions.map((row) => [row.signature, row]));
 assert.equal(expected.size, run.transactions.length);
 let checkedPaydays = 0;
@@ -39,6 +55,19 @@ for (const [sig, receipt] of expected) {
   )?.[1];
   if (expectedPayday) {
     checkedPaydays += 1;
+    const keys = [
+      ...actual.transaction.message.staticAccountKeys.map((key) => key.toBase58()),
+      ...(actual.meta.loadedAddresses?.writable ?? []).map(String),
+      ...(actual.meta.loadedAddresses?.readonly ?? []).map(String),
+    ];
+    if (keeper) assert.equal(keys[0], keeper, "The keeper signs each payday execution");
+    if (expectedPayday.soldSol !== undefined) {
+      // The vault's SOL moves by the posted SOL Phoenix returned less the SOL the payday sold.
+      const index = keys.indexOf(vault);
+      const change = BigInt(actual.meta.postBalances[index]) - BigInt(actual.meta.preBalances[index]);
+      const lamports = (sol) => BigInt(Math.round(sol * 1e9));
+      assert.equal(change, lamports(expectedPayday.releasedSol) - lamports(expectedPayday.soldSol));
+    }
     const before = actual.meta.preTokenBalances?.find(
       (x) => x.owner === vault && x.mint === USDC_MINT_ADDRESS,
     );
@@ -51,8 +80,10 @@ for (const [sig, receipt] of expected) {
     assert(Math.abs(actual.blockTime - Date.parse(expectedPayday.scheduledAt) / 1000) <= 35);
   }
 }
-assert.equal(checkedPaydays, 2);
-const ending = run.actions.releaseBuffer?.result ?? run.actions.unlock.result;
+const paydays = Object.keys(run.actions).filter((name) => /^payday-\d+$/.test(name)).length;
+assert(paydays >= 2);
+assert.equal(checkedPaydays, paydays);
+const ending = Object.values(run.actions).at(-1).result;
 const trader = await account(run.states.lock.address);
 assert.equal(trader.owner, PHOENIX_PROGRAM_ADDRESS);
 const decoded = decodeTrader(readData(trader));
@@ -64,5 +95,5 @@ const vaultToken = await account(await getPhoenixTraderTokenAccountAddress(vault
 assert.equal(decodeTokenAccount(readData(vaultToken)).amount, BigInt(ending.vaultUsdc));
 assert.equal(BigInt(await connection.getBalance(new PublicKey(vault))), BigInt(ending.vaultSolLamports));
 console.log(
-  `Verified ${expected.size} local receipts, both vault USDC credits, and the final Phoenix and Squads balances.`,
+  `Verified ${expected.size} local receipts, ${paydays} payday credits${keeper ? " signed by the keeper" : ""}, and the final Phoenix and Squads balances.`,
 );

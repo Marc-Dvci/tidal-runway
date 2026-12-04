@@ -35,6 +35,9 @@ type Result = {
   realizedQuoteChange?: number;
   settlementUsd?: number;
   immediateCredit?: boolean;
+  soldSol?: number;
+  releasedSol?: number;
+  postedSol?: number;
 };
 type Plan = {
   input: LockInput;
@@ -58,7 +61,7 @@ type PlanInput = Pick<Request, "monthlyBurn" | "months" | "impactBps"> & {
   fundingBuffer: number;
 };
 type SnapshotSource = { capturedAt: string; maxPerTraderSol?: number; globalSolHeadroom?: number };
-type Team = { address: string; vault: string; threshold: number; members: string[] };
+type Team = { address: string; vault: string; threshold: number; members: string[]; keeper?: string };
 type TraderRecord = {
   positions?: {
     entries: { value: { baseLotPosition: string; cumulativeFundingSnapshot: string } }[];
@@ -86,6 +89,9 @@ type ForkView = {
     minimumVaultUsd?: number;
     toleranceBps?: number;
     refusals?: number;
+    soldSol?: number;
+    releasedSol?: number;
+    postedSol?: number;
   };
   error?: string;
 };
@@ -183,33 +189,40 @@ function settledFunding(run: Run | undefined, label: string) {
   const change = BigInt(after.cumulativeFundingSnapshot) - BigInt(before.cumulativeFundingSnapshot);
   return Number(-change * BigInt(before.baseLotPosition)) / 1e6;
 }
+/** The share of the hedged SOL a new plan posts to Phoenix. The vault keeps the rest and sells it first. */
+const postedShare = 0.5;
 const fundingLabel = (count: number) => (count ? ` · ${count} historical funding windows` : "");
 const limitLabel = (source?: SnapshotSource) =>
   source?.maxPerTraderSol
     ? ` · Phoenix accepts up to ${number.format(source.maxPerTraderSol)} SOL of collateral per trader`
     : "";
 
+/** `heldSol` is the SOL set aside for the locked months: posted to Phoenix or kept in the vault. */
 function Chart({
   monthlyBurn,
   shortSol,
-  collateralSol,
+  heldSol,
   mark,
   entry,
+  markers = [],
 }: {
   monthlyBurn: number;
   shortSol: number;
-  collateralSol: number;
+  heldSol: number;
   mark: number;
   entry: number;
+  /** Prices to mark on the axis, such as the top-up price and the upside threshold. */
+  markers?: { price: number; label: string }[];
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [picked, setPicked] = useState<number>();
+  const markerKey = markers.map(({ price, label }) => `${price}:${label}`).join("|");
   const low = Math.max(1, Math.floor(entry * 0.35));
   const high = Math.ceil(Math.max(mark * 1.15, entry * 1.8));
   const selected = Math.min(high, Math.max(low, picked ?? mark * 0.75));
   const move = Math.round((selected / mark - 1) * 100);
   const runway = (price: number, hedge: boolean) =>
-    Math.max(0, (collateralSol * price + (hedge ? shortSol * (entry - price) : 0)) / monthlyBurn);
+    Math.max(0, (heldSol * price + (hedge ? shortSol * (entry - price) : 0)) / monthlyBurn);
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
@@ -259,8 +272,19 @@ function Chart({
         ctx.arc(x(selected), y(runway(selected, hedge)), 5, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.strokeStyle = "#d1e4ee";
       ctx.lineWidth = 1;
+      ctx.setLineDash([2, 4]);
+      ctx.textAlign = "right";
+      for (const marker of markers.filter(({ price }) => price > low && price < high)) {
+        ctx.strokeStyle = "#e07a5f";
+        ctx.beginPath();
+        ctx.moveTo(x(marker.price), pad.top);
+        ctx.lineTo(x(marker.price), y(0));
+        ctx.stroke();
+        ctx.fillStyle = "#f0a38c";
+        ctx.fillText(marker.label, x(marker.price) - 6, pad.top + 12);
+      }
+      ctx.strokeStyle = "#d1e4ee";
       ctx.setLineDash([3, 5]);
       ctx.beginPath();
       ctx.moveTo(x(selected), pad.top);
@@ -271,7 +295,7 @@ function Chart({
     observer.observe(canvas);
     draw();
     return () => observer.disconnect();
-  }, [monthlyBurn, shortSol, collateralSol, selected, entry, low, high]);
+  }, [monthlyBurn, shortSol, heldSol, selected, entry, low, high, markerKey]);
   return (
     <section className="chart" aria-labelledby="chart-heading">
       <div className="section-heading">
@@ -392,6 +416,22 @@ function App() {
         })
       : null;
   const threshold = thresholdAt(index / mark);
+  // SOL the vault keeps for the open short, outside Phoenix, and the crossing once a top-up posts it.
+  const keptSol = Math.max(0, shortSol - spotSol);
+  const toppedUp =
+    keptSol > 0 && markMargin && market && entry && leverage
+      ? upsideThreshold({
+          shortSol,
+          spotSol: shortSol,
+          entryPrice: entry,
+          quoteCollateral: quoteCollateral + (unsettledFunding ?? 0),
+          spotWeight: market.spotWeight,
+          indexToMark: index / mark,
+          maintenanceFactor: market.maintenanceFactor,
+          leverage,
+        })
+      : null;
+  const topUpPrice = keptSol > 0 && threshold && entry ? (entry + threshold) / 2 : undefined;
   // Collateral is valued at index, so an index below the mark lowers the crossing.
   const basisThreshold = thresholdAt((index / mark) * 0.95);
   const firstPayday = run?.actions["payday-1"];
@@ -526,7 +566,7 @@ function App() {
     setPlanDefaults((value) => ({ burn: String(monthlyBurn), months: String(months), key: value.key + 1 }));
     setPreview(undefined);
     navigate("Plan lock");
-    void computePlan({ monthlyBurn, months, collateralRatio: 1, fundingBuffer, impactBps: 10 });
+    void computePlan({ monthlyBurn, months, collateralRatio: postedShare, fundingBuffer, impactBps: 10 });
   }
 
   function chooseMonths(months: number) {
@@ -672,6 +712,17 @@ function App() {
               <p className="eyebrow">SQUADS PROPOSAL</p>
               <h2>{label(pending.action)}</h2>
               {pending.amountUsd !== undefined && <p>{usd(pending.amountUsd)} requested from Phoenix</p>}
+              {pending.postedSol !== undefined && (
+                <p>Posts {number.format(pending.postedSol)} SOL from the vault to Phoenix</p>
+              )}
+              {pending.soldSol !== undefined && pending.releasedSol !== undefined && (
+                <p>
+                  Sells {number.format(pending.soldSol)} SOL ·{" "}
+                  {pending.releasedSol
+                    ? `Phoenix returns ${number.format(pending.releasedSol)} posted SOL`
+                    : "All of it from SOL the vault kept"}
+                </p>
+              )}
               {pending.transactionIndex && <p>Vault transaction {pending.transactionIndex}</p>}
               {pending.orderFloor !== undefined && <p>Minimum short fill price {usd(pending.orderFloor)}</p>}
               {pending.closeLimit !== undefined && pending.minimumVaultUsd !== undefined && (
@@ -688,6 +739,7 @@ function App() {
                 </p>
               )}
               {pending.recovering && <p>Resume checking the existing transaction receipt.</p>}
+              {team?.keeper && <p>The keeper executes it after the third approval.</p>}
             </div>
             <p>
               <strong>
@@ -708,24 +760,29 @@ function App() {
             <button
               disabled={busy || pending.approved.includes(member)}
               onClick={() => {
-                void post("approve", { member }).then((view) =>
-                  setMember([0, 1, 2, 3, 4].find((i) => !view?.pending?.approved.includes(i)) ?? 0),
-                );
+                void post("approve", { member }).then((view) => {
+                  if (view && !view.pending)
+                    setScreen(pending.action.startsWith("payday") ? "Paydays" : "Overview");
+                  setMember([0, 1, 2, 3, 4].find((i) => !view?.pending?.approved.includes(i)) ?? 0);
+                });
               }}
             >
               Approve
             </button>
-            <button
-              className="primary"
-              disabled={busy || pending.approved.length < pending.threshold}
-              onClick={() => {
-                void post("execute").then((view) => {
-                  if (view) setScreen(pending.action.startsWith("payday") ? "Paydays" : "Overview");
-                });
-              }}
-            >
-              {pending.refusals ? "Execute again" : "Execute proposal"}
-            </button>
+            {pending.approved.length >= pending.threshold && (
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => {
+                  void post("execute").then((view) => {
+                    if (view && !view.pending)
+                      setScreen(pending.action.startsWith("payday") ? "Paydays" : "Overview");
+                  });
+                }}
+              >
+                {pending.refusals ? "Execute again" : "Execute proposal"}
+              </button>
+            )}
           </section>
         )}
         {screen === "Overview" && (
@@ -781,12 +838,16 @@ function App() {
                     <small>{plan.paydays.length} scheduled months</small>
                   </div>
                   <div>
-                    <span>SOL collateral</span>
+                    <span>SOL posted to Phoenix</span>
                     <strong>
                       {current ? sol(current.result.nativeSolLamports) : number.format(plan.collateralSol)}{" "}
                       SOL
                     </strong>
-                    <small>Accounted by Phoenix</small>
+                    <small>
+                      {(current ? keptSol : (plan.keptSol ?? 0)) > 0
+                        ? `${number.format(current ? keptSol : plan.keptSol)} SOL kept in the vault for paydays`
+                        : "Backs the whole open short"}
+                    </small>
                   </div>
                   <div>
                     <span>SOL mark</span>
@@ -828,7 +889,15 @@ function App() {
                   <Chart
                     monthlyBurn={target}
                     shortSol={current ? shortSol : plan.shortSol}
-                    collateralSol={current ? spotSol : plan.collateralSol}
+                    heldSol={
+                      current ? Math.max(shortSol, spotSol) : Math.max(plan.shortSol, plan.collateralSol)
+                    }
+                    markers={[
+                      ...(topUpPrice ? [{ price: topUpPrice, label: `Top-up ${usd(topUpPrice)}` }] : []),
+                      ...(threshold && threshold > 0
+                        ? [{ price: threshold, label: `Threshold ${usd(threshold)}` }]
+                        : []),
+                    ]}
                     entry={entry}
                     mark={mark}
                   />
@@ -874,6 +943,15 @@ function App() {
                             : "No finite upside crossing"}
                         </dd>
                       </div>
+                      {topUpPrice !== undefined && (
+                        <div>
+                          <dt>Top-up price</dt>
+                          <dd>
+                            {usd(topUpPrice)} · a top-up moves the threshold to{" "}
+                            {toppedUp && toppedUp > 0 ? usd(toppedUp) : "no finite crossing"}
+                          </dd>
+                        </div>
+                      )}
                     </dl>
                     <details className="risk-details">
                       <summary>Risk details</summary>
@@ -912,7 +990,8 @@ function App() {
                       <p className="chart-caption">
                         SOL index {usd(index)}. The upside threshold holds the index-to-mark ratio, quote
                         balance and position size fixed. The second threshold values the SOL collateral at an
-                        index 5% below the mark.
+                        index 5% below the mark. The top-up price is halfway from the entry to the threshold,
+                        where half the margin cushion remains.
                       </p>
                     </details>
                   </section>
@@ -927,15 +1006,28 @@ function App() {
               </section>
             )}
             {mode === "fork" && opened && !closedPosition && !pending && (
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => {
-                  void post("propose", { action: "unlock" });
-                }}
-              >
-                Propose unlock
-              </button>
+              <div className="mast-actions">
+                {keptSol > 0 && (
+                  <button
+                    className="primary"
+                    disabled={busy}
+                    onClick={() => {
+                      void post("propose", { action: "top-up" });
+                    }}
+                  >
+                    Propose top-up
+                  </button>
+                )}
+                <button
+                  className={keptSol > 0 ? "" : "primary"}
+                  disabled={busy}
+                  onClick={() => {
+                    void post("propose", { action: "unlock" });
+                  }}
+                >
+                  Propose unlock
+                </button>
+              </div>
             )}
             {mode === "fork" && opened && !closedPosition && team && (
               <details className="trade-authority spaced">
@@ -1151,8 +1243,16 @@ function App() {
                 />
               </label>
               <label>
-                SOL collateral ratio
-                <input name="ratio" type="number" defaultValue="1" min=".01" step=".01" required />
+                Share of the hedged SOL posted
+                <input
+                  name="ratio"
+                  type="number"
+                  defaultValue={String(postedShare)}
+                  min=".05"
+                  max="2"
+                  step=".05"
+                  required
+                />
               </label>
               <label>
                 USDC funding buffer
@@ -1186,12 +1286,12 @@ function App() {
                         <dd>{number.format(preview.shortSol)} SOL</dd>
                       </div>
                       <div>
-                        <dt>Collateral</dt>
+                        <dt>Posted to Phoenix</dt>
                         <dd>{number.format(preview.collateralSol)} SOL</dd>
                       </div>
                       <div>
-                        <dt>Posted SOL left unhedged</dt>
-                        <dd>{number.format(preview.collateralSol - preview.shortSol)} SOL</dd>
+                        <dt>Kept in the vault</dt>
+                        <dd>{number.format(preview.keptSol)} SOL</dd>
                       </div>
                       <div>
                         <dt>Order floor</dt>
@@ -1210,9 +1310,20 @@ function App() {
                       <div>
                         <dt>Upside threshold</dt>
                         <dd>
-                          {preview.upsideThreshold ? usd(preview.upsideThreshold) : "No finite threshold"}
+                          {preview.upsideThreshold
+                            ? `${usd(preview.upsideThreshold)} · ${number.format(preview.upsideThreshold / preview.executionPrice)}× entry`
+                            : "No finite threshold"}
                         </dd>
                       </div>
+                      {preview.topUp && (
+                        <div>
+                          <dt>Top-up price</dt>
+                          <dd>
+                            {usd(preview.topUp.price)} ·{" "}
+                            {number.format(preview.topUp.price / preview.executionPrice)}× entry
+                          </dd>
+                        </div>
+                      )}
                       <div>
                         <dt>Funding reserve estimate</dt>
                         <dd>
@@ -1232,6 +1343,20 @@ function App() {
                         <dd>{when(preview.paydays[0].scheduledAt)}</dd>
                       </div>
                     </dl>
+                    {preview.keptSol > 0 && (
+                      <p className="chart-caption">
+                        The first paydays sell the {number.format(preview.keptSol)} SOL the vault keeps.
+                        Phoenix returns posted SOL once it backs the whole open short, so the threshold rises
+                        after each payday:{" "}
+                        {preview.paydays
+                          .filter(({ thresholdAfter }) => thresholdAfter)
+                          .map(({ thresholdAfter }) => usd(thresholdAfter!))
+                          .join(", ")}
+                        .
+                        {preview.topUp &&
+                          ` If SOL reaches the top-up price first, one vote posts the kept SOL and the threshold moves to ${preview.topUp.threshold ? usd(preview.topUp.threshold) : "no finite crossing"}.`}
+                      </p>
+                    )}
                     {preview.recommendedBuffer !== null && (
                       <p className="chart-caption">
                         {preview.recommendedBuffer > preview.fundingBuffer
@@ -1398,7 +1523,8 @@ function App() {
                   <thead>
                     <tr>
                       <th scope="col">Date</th>
-                      <th scope="col">SOL slice</th>
+                      <th scope="col">SOL sold</th>
+                      <th scope="col">Posted SOL returned</th>
                       <th scope="col">Vault cash</th>
                       <th scope="col">Short PnL to vault</th>
                       <th scope="col">Funding settled</th>
@@ -1417,7 +1543,8 @@ function App() {
                       return (
                         <tr key={day.number}>
                           <th scope="row">{when(day.scheduledAt)}</th>
-                          <td>{number.format(day.sellSol)}</td>
+                          <td>{number.format(result?.soldSol ?? day.sellSol)}</td>
+                          <td>{number.format(result?.releasedSol ?? day.releaseSol ?? day.sellSol)}</td>
                           <td>
                             {cash === undefined ? "Scheduled" : usd(cash)}
                             {release && !release.immediateCredit && (
@@ -1426,9 +1553,11 @@ function App() {
                           </td>
                           <td>{result === undefined ? "Pending" : usd(result.settlementUsd ?? 0)}</td>
                           <td>
-                            {settledFunding(run, `payday-${day.number}`) === undefined
-                              ? "Pending"
-                              : usd(settledFunding(run, `payday-${day.number}`)!)}
+                            {settledFunding(run, `payday-${day.number}`) !== undefined
+                              ? usd(settledFunding(run, `payday-${day.number}`)!)
+                              : result && result.result.baseLots === "0"
+                                ? "In the close"
+                                : "Pending"}
                           </td>
                           <td>
                             {result?.realizedQuoteChange === undefined
@@ -1514,7 +1643,7 @@ function App() {
                     .map((action) => (
                       <p className="receipt-effects" key={action.receipt.signature}>
                         {number.format(Number(action.result.baseLots) / 10 ** (market?.baseLotDecimals ?? 2))}{" "}
-                        SOL net position · {sol(action.result.nativeSolLamports)} SOL held as collateral
+                        SOL net position · {sol(action.result.nativeSolLamports)} SOL posted to Phoenix
                         {action.usdcToVault === undefined
                           ? ""
                           : ` · ${usd(action.usdcToVault)} credited to vault`}

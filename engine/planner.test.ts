@@ -137,17 +137,22 @@ test("the analytic maintenance boundary matches a bisection over effective colla
       fc.integer({ min: 25, max: 85 }),
       fc.integer({ min: 2, max: 25 }),
       fc.integer({ min: 0, max: 500 }),
-      (shortSol, entryPrice, weightPercent, leverage, quoteCollateral) => {
+      fc.integer({ min: 25, max: 100 }),
+      (shortSol, entryPrice, weightPercent, leverage, quoteCollateral, postedPercent) => {
         const spotWeight = weightPercent / 100;
         const args = {
           shortSol,
-          spotSol: shortSol,
+          spotSol: (shortSol * postedPercent) / 100,
           entryPrice,
           quoteCollateral,
           spotWeight,
           maintenanceFactor: 0.5,
           leverage,
         };
+        // The planner only opens a lock that meets initial margin at the entry price.
+        fc.pre(
+          quoteCollateral + args.spotSol * entryPrice * spotWeight >= (shortSol * entryPrice) / leverage,
+        );
         const threshold = upsideThreshold({ ...args, indexToMark: 1 });
         expect(threshold).not.toBeNull();
         let low = entryPrice;
@@ -212,4 +217,101 @@ test("flat prices and zero funding conserve the locked proceeds and all lots", (
       },
     ),
   );
+});
+
+test("each payday sells its slice and Phoenix returns the slice's share of the posted SOL", () => {
+  fc.assert(
+    fc.property(
+      fc.integer({ min: 1, max: 24 }),
+      fc.integer({ min: 1, max: 250 }),
+      fc.integer({ min: 10, max: 150 }),
+      (months, monthlyBurn, postedPercent) => {
+        const collateralRatio = postedPercent / 100;
+        const decision = planLock({ ...fixture.input, months, monthlyBurn, collateralRatio }, fixture.market);
+        // A low share of a few lots rounds down to too little posted SOL for initial margin.
+        if (decision.status === "refused") expect(decision.reason).toBe("initial-margin");
+        fc.pre(decision.status === "ready");
+        if (decision.status !== "ready") return;
+        const lamports = (sol: number) => Math.round(sol * 1e9);
+        const sold = decision.paydays.reduce((acc, day) => acc + lamports(day.sellSol), 0);
+        const released = decision.paydays.reduce((acc, day) => acc + lamports(day.releaseSol), 0);
+        expect(sold).toBe(lamports(decision.shortSol));
+        expect(released).toBe(lamports(decision.collateralSol));
+        expect(decision.keptSol).toBeCloseTo(Math.max(0, decision.shortSol - decision.collateralSol), 9);
+        let posted = lamports(decision.collateralSol);
+        let open = decision.shortLots;
+        let threshold = decision.upsideThreshold!;
+        for (const day of decision.paydays) {
+          expect(day.sellSol).toBe(day.closeLots / 100);
+          if (collateralRatio === 1) expect(day.releaseSol).toBe(day.sellSol);
+          open -= day.closeLots;
+          if (collateralRatio <= 1) {
+            // Phoenix keeps the posted SOL the open short still needs and returns the rest.
+            expect(lamports(day.releaseSol)).toBe(Math.max(0, posted - open * 1e7));
+            if (open) expect(day.thresholdAfter!).toBeGreaterThanOrEqual(threshold - 1e-9);
+          }
+          posted -= lamports(day.releaseSol);
+          if (open) threshold = day.thresholdAfter!;
+          else expect(day.thresholdAfter).toBeNull();
+        }
+      },
+    ),
+  );
+});
+
+test("a partial lock keeps the rest of the hedged SOL and a top-up restores the fully posted threshold", () => {
+  fc.assert(
+    fc.property(
+      fc.integer({ min: 10, max: 99 }),
+      fc.integer({ min: 0, max: 50 }),
+      (postedPercent, buffer) => {
+        const input = { ...fixture.input, collateralRatio: postedPercent / 100, fundingBuffer: buffer };
+        const market = fixture.market;
+        const partial = planLock({ ...input, vaultUsdc: buffer }, market);
+        const full = planLock({ ...input, vaultUsdc: buffer, collateralRatio: 1 }, market);
+        expect(partial.status === "ready" && full.status === "ready").toBe(true);
+        if (partial.status !== "ready" || full.status !== "ready") return;
+        expect(partial.keptSol).toBeGreaterThan(0);
+        expect(partial.topUp?.sol).toBe(partial.keptSol);
+        expect(partial.topUp?.threshold).toBeCloseTo(full.upsideThreshold!, 9);
+        expect(partial.upsideThreshold!).toBeLessThan(full.upsideThreshold!);
+        // The top-up price is where half of the margin cushion above maintenance remains.
+        const cushion = (price: number) => {
+          const m = marginAtMark({
+            shortSol: partial.shortSol,
+            spotSol: partial.collateralSol,
+            entryPrice: partial.executionPrice,
+            mark: price,
+            index: price,
+            quoteCollateral: buffer - partial.entryFeeUsd,
+            funding: 0,
+            spotWeight: market.spotWeight,
+            positivePnlFactor: market.positivePnlFactor,
+            leverage: partial.leverage,
+            maintenanceFactor: market.maintenanceFactor,
+          });
+          return m.effectiveUsd - m.maintenanceUsd;
+        };
+        expect(cushion(partial.topUp!.price)).toBeCloseTo(cushion(partial.executionPrice) / 2, 6);
+        expect(full.keptSol).toBe(0);
+        expect(full.topUp).toBeNull();
+      },
+    ),
+  );
+});
+
+test("a partial lock still needs the whole hedged SOL in the vault", () => {
+  const input = { ...fixture.input, collateralRatio: 0.5 };
+  expect(planLock({ ...input, vaultSol: 11.99 }, fixture.market)).toMatchObject({ reason: "vault-sol" });
+  expect(planLock({ ...input, vaultSol: 12 }, fixture.market)).toMatchObject({
+    status: "ready",
+    collateralSol: 6,
+    keptSol: 6,
+  });
+  // Posting half the SOL halves the collateral each payday needs under Phoenix's cap.
+  const capped = { ...fixture.market, nativeSolCap: 6 };
+  expect(planLock({ ...fixture.input, collateralRatio: 1 }, capped)).toMatchObject({ reason: "spot-cap" });
+  expect(planLock(input, capped)).toMatchObject({ status: "ready", collateralSol: 6 });
+  const smaller = smallerPlan({ ...input, monthlyBurn: 1200, vaultSol: 50 }, fixture.market);
+  expect(smaller?.decision.shortSol).toBeLessThanOrEqual(50);
 });

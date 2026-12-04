@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { upsideThreshold } from "../engine/planner.ts";
+import { paydayRelease } from "../engine/payday.ts";
 
 export function simulate(
   rows,
@@ -125,9 +127,97 @@ export function windowSensitivity(rows) {
   };
 }
 
+/**
+ * Replays a six-month lock from every day with six whole months of history, for each posted share and release
+ * rule, against SOL's daily highs. With top-ups, the team posts the kept SOL on the day the high reaches the
+ * top-up price, and the result counts those windows and the windows that still reached the threshold. Without
+ * top-ups, it counts the windows whose high reached the upside threshold before the payday that lowers it. The
+ * market parameters are the recorded SOL market's: spot weight 0.8, maintenance factor 0.5, 25 times leverage and
+ * an index equal to the mark. "kept-first" is the app's release rule (paydayRelease); "proportional" releases each
+ * slice's share of the posted SOL, for comparison.
+ */
+export function topUpWindows(
+  rows,
+  { monthlyBurn = 10_000, months = 6, buffer = 500, shares = [1, 0.5] } = {},
+) {
+  const market = { spotWeight: 0.8, maintenanceFactor: 0.5, leverage: 25, indexToMark: 1, takerFee: 0.00035 };
+  const lamportsPerLot = 10_000_000n;
+  const day = 86_400_000;
+  const replay = (start, share, policy, topUps) => {
+    const opened = new Date(rows[start].date);
+    const paydays = Array.from({ length: months }, (_, k) => {
+      const date = new Date(opened);
+      date.setUTCMonth(date.getUTCMonth() + k + 1);
+      return (date.getTime() - opened.getTime()) / day;
+    });
+    if (start + paydays.at(-1) >= rows.length) return null;
+    const entry = rows[start].close;
+    const shortLots = Math.floor(((monthlyBurn * months) / entry) * 100);
+    const quoteCollateral = buffer - (shortLots / 100) * entry * market.takerFee;
+    const crossing = (openLots, posted) =>
+      upsideThreshold({
+        ...market,
+        shortSol: openLots / 100,
+        spotSol: Number(posted) / 1e9,
+        entryPrice: entry,
+        quoteCollateral,
+      });
+    let open = shortLots;
+    let posted = BigInt(Math.floor(shortLots * share)) * lamportsPerLot;
+    let toppedUp = false;
+    let crossed = false;
+    for (let k = 0, offset = 1; k < months; k += 1) {
+      for (; offset <= paydays[k]; offset += 1) {
+        const threshold = crossing(open, posted);
+        const high = rows[start + offset].high;
+        const matched = BigInt(open) * lamportsPerLot;
+        if (topUps && threshold !== null && posted < matched && high >= (entry + threshold) / 2) {
+          posted = matched;
+          toppedUp = true;
+        }
+        const after = crossing(open, posted);
+        if (after !== null && high >= after) crossed = true;
+      }
+      const closeLots = Math.floor(shortLots / months) + Number(k < shortLots % months);
+      const release =
+        policy === "kept-first"
+          ? paydayRelease({ postedLamports: posted, closeLots, openLots: open, lamportsPerLot })
+          : closeLots >= open
+            ? posted
+            : (posted * BigInt(closeLots)) / BigInt(open);
+      posted -= release;
+      open -= closeLots;
+    }
+    return { toppedUp, crossed };
+  };
+  const results = [];
+  for (const policy of ["kept-first", "proportional"]) {
+    for (const share of shares) {
+      const tally = { policy, share, windows: 0, topUps: 0, crossedAfterTopUp: 0, crossedWithoutTopUp: 0 };
+      for (let start = 0; ; start += 1) {
+        const withTopUps = replay(start, share, policy, true);
+        if (!withTopUps) break;
+        tally.windows += 1;
+        tally.topUps += Number(withTopUps.toppedUp);
+        tally.crossedAfterTopUp += Number(withTopUps.crossed);
+        tally.crossedWithoutTopUp += Number(replay(start, share, policy, false).crossed);
+      }
+      results.push(tally);
+    }
+  }
+  return {
+    assumptions: { monthlyBurn, months, buffer, ...market, from: rows[0].date, through: rows.at(-1).date },
+    results,
+  };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const history = JSON.parse(await readFile("data/history.json", "utf8"));
-  if (process.argv.includes("--windows")) {
+  if (process.argv.includes("--top-ups")) {
+    const result = topUpWindows(history.rows);
+    await writeFile("data/topup-windows.json", JSON.stringify(result) + "\n");
+    console.log(JSON.stringify(result, null, 2));
+  } else if (process.argv.includes("--windows")) {
     const windows = windowSensitivity(history.rows);
     await writeFile("data/backtest-windows.json", JSON.stringify(windows) + "\n");
     console.log(JSON.stringify(windows, null, 2));

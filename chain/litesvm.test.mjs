@@ -18,7 +18,7 @@ import { asWeb3, toAddress, toKey } from "./fork.mjs";
 
 const root = resolve(process.env.TIDAL_SVM_FIXTURE ?? ".tidal/litesvm");
 
-test("mainnet programs enforce the vault approvals, price floor and delegated withdrawal on SOL collateral", async () => {
+test("mainnet programs enforce the vault approvals, keeper role, price floor and delegated withdrawal on SOL collateral", async () => {
   const { rows, exchange, market, versions, clock, restart } = JSON.parse(
     await readFile(resolve(root, "fixture.json"), "utf8"),
   );
@@ -66,8 +66,9 @@ test("mainnet programs enforce the vault approvals, price floor and delegated wi
       assert.fail(`${JSON.stringify(result.err())}\n${result.meta().logs().join("\n")}`);
     }
   };
-  const [creator, voter, outsider] = Array.from({ length: 3 }, () => Keypair.generate());
-  for (const kp of [creator, voter, outsider]) svm.airdrop(toAddress(kp.publicKey), 25_000_000_000n);
+  // The keeper can propose and execute, but Squads refuses its vote.
+  const [creator, voter, outsider, keeper] = Array.from({ length: 4 }, () => Keypair.generate());
+  for (const kp of [creator, voter, outsider, keeper]) svm.airdrop(toAddress(kp.publicKey), 25_000_000_000n);
   const [multisigPda] = s.getMultisigPda({ createKey: creator.publicKey });
   const [vaultPda] = s.getVaultPda({ multisigPda, index: 0 });
   const vault = toAddress(vaultPda);
@@ -85,10 +86,19 @@ test("mainnet programs enforce the vault approvals, price floor and delegated wi
       threshold: 2,
       timeLock: 0,
       rentCollector: null,
-      members: [creator, voter].map(({ publicKey }) => ({
-        key: publicKey,
-        permissions: s.types.Permissions.all(),
-      })),
+      members: [
+        ...[creator, voter].map(({ publicKey }) => ({
+          key: publicKey,
+          permissions: s.types.Permissions.all(),
+        })),
+        {
+          key: keeper.publicKey,
+          permissions: s.types.Permissions.fromPermissions([
+            s.types.Permission.Initiate,
+            s.types.Permission.Execute,
+          ]),
+        },
+      ],
     }),
   ]);
   const connection = {
@@ -116,6 +126,13 @@ test("mainnet programs enforce the vault approvals, price floor and delegated wi
       }),
       s.instructions.proposalCreate(args),
     ]);
+    if (control === "member") {
+      submit(
+        keeper,
+        [s.instructions.proposalApprove({ multisigPda, transactionIndex, member: keeper.publicKey })],
+        /Unauthorized/,
+      );
+    }
     for (const member of [creator, voter]) {
       submit(member, [
         s.instructions.proposalApprove({ multisigPda, transactionIndex, member: member.publicKey }),
@@ -134,9 +151,9 @@ test("mainnet programs enforce the vault approvals, price floor and delegated wi
       connection,
       multisigPda,
       transactionIndex,
-      member: creator.publicKey,
+      member: keeper.publicKey,
     });
-    submit(creator, [executable.instruction], control instanceof RegExp ? control : undefined);
+    submit(keeper, [executable.instruction], control instanceof RegExp ? control : undefined);
   };
   const traderAccount = await p.getPhoenixTraderSubaccountAddress({
     authority: vault,
