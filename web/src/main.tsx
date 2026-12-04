@@ -492,6 +492,8 @@ function App() {
     setInspecting(true);
     setInspection(undefined);
     setInspectionError("");
+    // A plan belongs to the vault it was computed for.
+    setPreview(undefined);
     const vault = await import("../../chain/vault.ts");
     try {
       setInspection(await vault.inspectVault(entered, knownVaults));
@@ -522,6 +524,7 @@ function App() {
     const fundingBuffer = 500;
     const months = Math.min(24, usdcMonths({ monthlyBurn, vaultUsdc: inspection.usdc, fundingBuffer }) + 6);
     setPlanDefaults((value) => ({ burn: String(monthlyBurn), months: String(months), key: value.key + 1 }));
+    setPreview(undefined);
     navigate("Plan lock");
     void computePlan({ monthlyBurn, months, collateralRatio: 1, fundingBuffer, impactBps: 10 });
   }
