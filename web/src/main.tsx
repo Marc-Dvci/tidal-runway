@@ -702,7 +702,7 @@ function App() {
           </p>
         )}
         {busy && (
-          <p role="status" className="feedback">
+          <p role="status" className="feedback toast">
             Waiting for the local fork…
           </p>
         )}
@@ -1324,14 +1324,12 @@ function App() {
                           </dd>
                         </div>
                       )}
-                      <div>
-                        <dt>Funding reserve estimate</dt>
-                        <dd>
-                          {preview.recommendedBuffer === null
-                            ? "Insufficient history"
-                            : usd(preview.recommendedBuffer)}
-                        </dd>
-                      </div>
+                      {preview.recommendedBuffer !== null && (
+                        <div>
+                          <dt>Funding reserve estimate</dt>
+                          <dd>{usd(preview.recommendedBuffer)}</dd>
+                        </div>
+                      )}
                       {preview.fundingUsdRange && (
                         <div>
                           <dt>Historical net funding to the short</dt>

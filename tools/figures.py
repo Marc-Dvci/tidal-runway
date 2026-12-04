@@ -47,10 +47,10 @@ def architecture_figure():
     axis.set_ylim(0, 3.75)
     axis.axis("off")
     boxes = [
-        (0.25, 2.05, 2.30, "Payroll plan", "Sizing, risk and order floor"),
-        (2.91, 2.05, 2.30, "Squads vault", "Three approvals, one proposal"),
-        (5.57, 2.05, 2.30, "Phoenix", "Native SOL and bounded orders"),
-        (8.23, 2.05, 1.91, "Jupiter", "Payday SOL to USDC"),
+        (0.25, 2.05, 2.30, "Payroll plan", "Sizing, posted share, order floor"),
+        (2.91, 2.05, 2.30, "Squads vault", "Members approve, a keeper executes"),
+        (5.57, 2.05, 2.30, "Phoenix", "Half the SOL posted, bounded orders"),
+        (8.23, 2.05, 1.91, "Jupiter", "Vault SOL to USDC"),
         (5.57, 0.22, 2.30, "Run record", "Signatures and balance deltas"),
     ]
     for x, y, width, title, caption in boxes:
